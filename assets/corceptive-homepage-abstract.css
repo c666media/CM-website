@@ -1460,3 +1460,10 @@ body:has(.cm-contact-page) header span { color:#4a1e2b!important; }
   }
   body:has(.cm-contact-page) header>div:first-child { padding:0 14px!important; }
 }
+/* Footer accessibility contrast correction */
+
+footer a[href*="instagram.com"],
+footer a[href*="linkedin.com"],
+footer b {
+    color: #000000 !important;
+}
