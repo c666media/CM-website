@@ -164,3 +164,98 @@ body header.cm-careers-header nav.navlinks .cm-services-dropdown > a {
         justify-content: space-between !important;
     }
 }
+/* Accessible Careers navigation targets */
+
+body header .cm-careers-target-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-shrink: 0;
+}
+
+body header .cm-careers-target-group > a.cm-careers-overview {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-height: 48px !important;
+    min-width: 48px !important;
+
+    padding: 0 4px !important;
+    margin: 0 !important;
+    border: 0 !important;
+
+    font: 800 10px/1.5 Inter, Arial, sans-serif !important;
+    letter-spacing: .14em !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    color: #554747 !important;
+}
+
+body header .cm-careers-target-group > details.cm-careers-menu {
+    position: static !important;
+}
+
+body header .cm-careers-target-group > details > summary {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 48px !important;
+    min-height: 48px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+}
+
+body header .cm-careers-target-group > details > summary::after {
+    margin: 0 !important;
+}
+
+body header .cm-careers-target-group > a:hover {
+    color: #e9632b !important;
+}
+
+body header .cm-careers-target-group > a:focus-visible,
+body header .cm-careers-target-group summary:focus-visible {
+    outline: 2px solid #e9632b;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+@media (min-width: 901px) {
+    body header .cm-careers-target-group > a.cm-careers-overview {
+        font-size: 12px !important;
+        letter-spacing: .16em !important;
+    }
+}
+
+/* Mobile navigation */
+
+@media (max-width: 767px) {
+    body header .cm-careers-target-group {
+        display: grid !important;
+        grid-template-columns: 1fr 48px;
+        width: 100%;
+        border-bottom: 1px solid #eadfd4;
+    }
+
+    body header .cm-careers-target-group > a.cm-careers-overview {
+        justify-content: flex-start !important;
+        padding: 0 !important;
+    }
+
+    body header .cm-careers-target-group > details {
+        display: contents !important;
+    }
+
+    body header .cm-careers-target-group .cm-services-dropdown {
+        grid-column: 1 / -1;
+        position: static !important;
+        transform: none !important;
+        width: 100%;
+        margin: 8px 0 !important;
+    }
+}
