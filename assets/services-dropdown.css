@@ -102,3 +102,65 @@ body header nav .cm-services-dropdown > a[href] {
         justify-content: space-between;
     }
 }
+/* Final Careers header typography correction */
+
+body header.cm-careers-header nav.navlinks > a,
+body header.cm-careers-header nav.navlinks > details > summary,
+body header.cm-careers-header nav.navlinks > details > summary > a {
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: .14em !important;
+    line-height: 1.5 !important;
+    text-transform: uppercase !important;
+    color: #554747 !important;
+    text-decoration: none !important;
+}
+
+body header.cm-careers-header nav.navlinks > details > summary {
+    gap: 6px !important;
+    padding: 4px 0 !important;
+}
+
+body header.cm-careers-header nav.navlinks > details > summary > a {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+}
+
+body header.cm-careers-header nav.navlinks > a:hover,
+body header.cm-careers-header nav.navlinks > details > summary:hover,
+body header.cm-careers-header nav.navlinks > details > summary:hover > a {
+    color: #e9632b !important;
+}
+
+@media (min-width: 901px) {
+
+    body header.cm-careers-header nav.navlinks {
+        gap: 40px !important;
+        align-items: center !important;
+    }
+
+    body header.cm-careers-header nav.navlinks > a,
+    body header.cm-careers-header nav.navlinks > details > summary,
+    body header.cm-careers-header nav.navlinks > details > summary > a {
+        font-size: 12px !important;
+        letter-spacing: .16em !important;
+    }
+}
+
+body header.cm-careers-header nav.navlinks .cm-services-dropdown > a {
+    font: 600 13px/1.5 Inter, Arial, sans-serif !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    padding: 11px 13px !important;
+    border: 0 !important;
+}
+
+@media (max-width: 680px) {
+    body header.cm-careers-header nav.navlinks > details > summary {
+        padding: 13px 0 !important;
+        border-bottom: 1px solid #eadfd4 !important;
+        justify-content: space-between !important;
+    }
+}
