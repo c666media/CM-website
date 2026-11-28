@@ -1,4 +1,5 @@
 /* Shared Services disclosure; no changes to other navigation items. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap");
 header .cm-services-menu{position:relative;flex-shrink:0;color:#554747;margin:0;padding:0}
 header .cm-services-menu>summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;padding:4px 0;color:#554747;font-family:Inter,Arial,sans-serif;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
 header .cm-services-menu>summary::-webkit-details-marker{display:none}
@@ -40,4 +41,64 @@ header .cm-home-menu-toggle,header .cm-home-mobile-nav{display:none!important}
  body:has(.cm-homepage) header>div:first-child>a img{width:37px!important;height:37px!important;object-fit:contain}
  body:has(.cm-homepage) header>div:first-child>a span{font-size:clamp(15px,4.4vw,22px)!important}
  header .navlinks.open .cm-services-menu>summary,header .about-nav-links.open .cm-services-menu>summary,header .service-nav.open .cm-services-menu>summary,header .mobile-nav .cm-services-menu>summary{justify-content:space-between}
+}
+/* Uniform header navigation across all pages */
+
+body header nav:has(> .cm-services-menu) > a,
+body header nav:has(> .cm-services-menu) > details > summary,
+body header nav:has(> .cm-services-menu) > details > summary > a {
+    font-family: Inter, Arial, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: .14em !important;
+    line-height: 1.5 !important;
+    text-transform: uppercase !important;
+    color: #554747 !important;
+    text-decoration: none !important;
+}
+
+body header nav .cm-services-menu > summary {
+    gap: 6px !important;
+    padding: 4px 0 !important;
+}
+
+body header nav .cm-careers-menu > summary > a {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+}
+
+@media (min-width: 901px) {
+    body header nav:has(> .cm-services-menu):not(.mobile-nav):not(.cm-home-mobile-nav) {
+        gap: 40px !important;
+        align-items: center !important;
+    }
+
+    body header nav:has(> .cm-services-menu) > a,
+    body header nav:has(> .cm-services-menu) > details > summary,
+    body header nav:has(> .cm-services-menu) > details > summary > a {
+        font-size: 12px !important;
+        letter-spacing: .16em !important;
+    }
+}
+
+body header nav:has(> .cm-services-menu) > a:hover,
+body header nav .cm-services-menu > summary:hover,
+body header nav .cm-services-menu > summary:hover > a {
+    color: #e9632b !important;
+}
+
+body header nav .cm-services-dropdown > a[href] {
+    font: 600 13px/1.5 Inter, Arial, sans-serif !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+@media (max-width: 767px) {
+    body header nav.open .cm-services-menu > summary,
+    body header nav.mobile-nav .cm-services-menu > summary {
+        padding: 13px 0 !important;
+        border-bottom: 1px solid #eadfd4 !important;
+        justify-content: space-between;
+    }
 }
