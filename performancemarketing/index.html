@@ -111,6 +111,127 @@
 .philosophy-featured>.shine{border-color:rgba(238,126,65,.9);box-shadow:0 0 0 1px rgba(238,126,65,.28),0 0 18px rgba(244,105,43,.22),0 -6px 17px -7px rgba(244,105,43,.22),0 14px 27px -10px rgba(244,105,43,.32)}
 .philosophy-featured::before{content:"";position:absolute;left:-7px;right:-7px;top:-9px;bottom:-17px;z-index:-1;pointer-events:none;border-radius:22px;background:radial-gradient(ellipse at 50% 70%,rgba(244,105,43,.2) 0%,rgba(244,105,43,.13) 42%,rgba(244,105,43,.05) 68%,transparent 84%);filter:blur(15px);opacity:.95}
 .philosophy-featured::after{left:2%;right:2%;height:88px;bottom:-46px;background:radial-gradient(ellipse at center,rgba(244,105,43,.62) 0%,rgba(244,105,43,.4) 30%,rgba(244,105,43,.2) 54%,rgba(244,105,43,.08) 70%,transparent 86%);filter:blur(18px);opacity:1}
+/* OUR CAPABILITIES — Peach Glass Design */
+
+.capabilities .cap {
+    border-radius: 16px;
+    border: 1px solid #fff9e9;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 0%,
+            #fffef1c9,
+            transparent 51%
+        ),
+        radial-gradient(
+            ellipse at 82% 100%,
+            #fff5d1b8,
+            transparent 46%
+        ),
+        linear-gradient(
+            140deg,
+            #fff7ed96,
+            #edbf9f35 56%,
+            #fff5db8c
+        );
+
+    box-shadow:
+        inset 0 1px 3px #fffdf4,
+        inset 0 -2px 7px #fff2c6a8,
+        0 9px 24px #ba71332b,
+        0 0 15px #fff7d0a0;
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease;
+}
+
+/* Rounded image edges */
+
+.capabilities .cap .shine {
+    border-radius: 14px;
+    border-color: #ffe4ae;
+    box-shadow: none;
+}
+
+.capabilities .cap .shine::after {
+    background: none;
+    box-shadow:
+        inset 0 1px 2px #fff8de,
+        inset 0 -2px 5px #f9dba480;
+}
+
+/* Permanent illuminated glass edges */
+
+.capabilities .cap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    border-radius: inherit;
+    pointer-events: none;
+
+    -webkit-mask: none;
+    mask: none;
+
+    background:
+        linear-gradient(
+            100deg,
+            transparent,
+            #fffdf5,
+            transparent
+        ) top 0 left 15% / 70% 1px no-repeat,
+
+        linear-gradient(
+            100deg,
+            transparent,
+            #fff5c4,
+            transparent
+        ) bottom 0 right 8% / 65% 2px no-repeat;
+
+    opacity: .9;
+}
+
+/* Preserve original image colours */
+
+.capabilities .cap .shine img {
+    filter: none;
+    transition: transform .6s ease;
+}
+
+/* Soft golden hover effect */
+
+@media (hover: hover) {
+    .capabilities .cap:hover {
+        transform: translateY(-5px);
+        border-color: #fff9e9;
+
+        box-shadow:
+            inset 0 1px 3px #fffdf4,
+            inset 0 -2px 7px #fff2c6,
+            0 15px 30px #ba71333d,
+            0 0 20px #fff6c9;
+    }
+
+    .capabilities .cap:hover .shine img {
+        transform: scale(1.055);
+        filter: none;
+    }
+
+    .capabilities .cap:hover::after {
+        opacity: .9;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .capabilities .cap,
+    .capabilities .cap .shine img {
+        transition: none !important;
+        transform: none !important;
+    }
+}
 </style>
 <link rel="stylesheet" href="/assets/services-dropdown.css?v=2">
 <script defer src="/assets/services-dropdown.js?v=2"></script>
