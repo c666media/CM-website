@@ -340,18 +340,21 @@ body header.cm-careers-header .menu{display:none!important;background:transparen
 <link rel="stylesheet" href="/careers/careers-typography.css?v=20261108-1">
 <link rel="stylesheet" href="/assets/services-dropdown.css?v=2">
 <script defer src="/assets/services-dropdown.js?v=2"></script>
+<link rel="preload" as="image" href="/careers/career-hero.webp">
+<link rel="stylesheet" href="/careers/career-detail-glass.css?v=1">
 </head>
 
 <body>
 
-    <header class="cm-careers-header"><div class="nav"><a class="brand" href="/" aria-label="Corceptive Media home"><img src="/Corceptive_Media_Logo.png" alt=""><span>Corceptive Media</span></a><button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button><nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="/">Home</a><a href="/about">About</a><details class="cm-services-menu cm-careers-menu"><summary aria-label="Careers options"><a class="cm-careers-overview" href="/careers/">Careers</a></summary><div class="cm-services-dropdown"><a href="/careers/internships/">Internships</a><a href="/careers/projects/">Learnings &amp; Certification</a><a href="/careers/early-career/">Career Opportunities</a></div></details><details class="cm-services-menu"><summary>Services</summary><div class="cm-services-dropdown"><a href="/digitalmarketing/">Digital Marketing</a><a href="/performancemarketing/">Performance Marketing</a></div></details><a href="/contact">Contact</a></nav></div></header>
+    <header class="cm-careers-header"><div class="nav"><a class="brand" href="/" aria-label="Corceptive Media home"><img src="/Corceptive_Media_Logo.png" alt=""><span>Corceptive Media</span></a><button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button><nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="/">Home</a><details class="cm-services-menu"><summary>Services</summary><div class="cm-services-dropdown"><a href="/digitalmarketing/">Digital Marketing</a><a href="/performancemarketing/">Performance Marketing</a></div></details><a href="/about">About</a><details class="cm-services-menu cm-careers-menu"><summary aria-label="Careers options"><a class="cm-careers-overview" href="/careers/">Careers</a></summary><div class="cm-services-dropdown"><a href="/careers/internships/">Internships</a><a href="/careers/projects/">Learnings &amp; Certification</a><a href="/careers/early-career/">Career Opportunities</a></div></details><a href="/contact">Contact</a></nav></div></header>
 
-    <main id="root">
+    <main id="root" class="career-detail">
         <div class="state">
             <h2>Loading opportunity…</h2>
             <p>Retrieving the latest published details.</p>
         </div>
     </main>
+<footer class="career-detail-footer">© Corceptive Media. All rights reserved.</footer>
 
     <script>
         (function () {
@@ -587,7 +590,7 @@ body header.cm-careers-header .menu{display:none!important;background:transparen
 
                 root.innerHTML =
                     '<section class="hero">' +
-                        '<div class="wrap">' +
+                        '<div class="wrap"><div class="hero-copy">' +
                             '<p class="eyebrow">Careers / ' +
                                 esc(category) +
                             '</p>' +
@@ -614,7 +617,7 @@ body header.cm-careers-header .menu{display:none!important;background:transparen
                                     esc(item.effective_status || 'Open') +
                                 '</span>' +
                             '</div>' +
-                        '</div>' +
+                        '</div></div>' +
                     '</section>' +
 
                     '<section class="content">' +
@@ -657,6 +660,10 @@ body header.cm-careers-header .menu{display:none!important;background:transparen
                                 '</p>' +
                             '</aside>' +
 
+                        '</div>' +
+                        '<div class="wrap">' +
+                            '<a class="back" href="/careers/' + esc(type) + '/">← Return to opportunities</a>' +
+                            '<section class="closing"><h2>Ready to take the next step?</h2><p>Explore more opportunities or get in touch with our team.</p><a class="btn" href="/careers/' + esc(type) + '/">Browse opportunities →</a></section>' +
                         '</div>' +
                     '</section>';
 

@@ -1,0 +1,65 @@
+/* Approved compact opportunity detail preview */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap");
+body:has(main.career-detail){background:#fbefe4;color:#40251f;font:15px/1.65 Inter,Arial,sans-serif}
+main.career-detail{min-height:calc(100vh - 50px)}
+main.career-detail .wrap{width:min(88%,1240px);margin:auto}
+main.career-detail .hero{position:relative;isolation:isolate;min-height:390px;display:flex;align-items:center;padding:132px 0 52px;background:#f5d7bf;overflow:hidden;border:0}
+main.career-detail .hero:before{content:"";position:absolute;inset:0;background:url(/careers/career-hero.webp) right 54%/cover no-repeat;z-index:-2;mask-image:linear-gradient(#000 65%,transparent);-webkit-mask-image:linear-gradient(#000 65%,transparent)}
+main.career-detail .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#fbefe4,transparent 30%),linear-gradient(90deg,#fff1e4 2%,#fff1e4e8 34%,#fff1e455 63%,transparent 82%)}
+main.career-detail .hero-copy{width:62%;margin:0;padding:0}
+main.career-detail h1,main.career-detail h2,main.career-detail h3{font-family:'Libre Baskerville',Georgia,serif;font-weight:400;letter-spacing:-.04em;line-height:1.16;color:#49251b}
+main.career-detail .hero h1{font-size:clamp(32px,3.5vw,56px);max-width:21ch;margin:14px 0 10px;overflow-wrap:anywhere}
+main.career-detail .eyebrow{font:700 11px/1.55 Inter,Arial,sans-serif!important;letter-spacing:.18em;text-transform:uppercase;color:#a85423}
+main.career-detail .hero .lead{max-width:55ch;font-size:15px;line-height:1.65;margin:15px 0;color:#49382e}
+main.career-detail .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}
+main.career-detail .chip{background:#fff7e9ba;border:1px solid #e7c7a7;border-radius:20px;color:#74492f;padding:5px 12px;font-size:11px}
+main.career-detail .content{padding:24px 0 60px;background:radial-gradient(ellipse at 12% 0%,#fff9ef,transparent 55%),radial-gradient(ellipse at 90% 50%,#f3d4b8,transparent 58%),linear-gradient(#fbefe4,#fae5d5,#fff1e5)}
+main.career-detail .layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:28px;align-items:start}
+main.career-detail .main-card,main.career-detail .side-card,main.career-detail .state{position:relative;isolation:isolate;min-width:0;min-height:0;padding:32px;border:1px solid #fff7dd;border-radius:21px;background:radial-gradient(ellipse at 12% 0%,#fffef1c9,transparent 52%),radial-gradient(ellipse at 82% 100%,#fff5d1b8,transparent 46%),linear-gradient(140deg,#fff7ed96,#edbf9f55 56%,#fff5db8c);box-shadow:inset 0 1px 3px #fffdf4,inset 0 -2px 7px #fff2c6a8,0 12px 26px #ba71333b,0 0 15px #fff7d0a0;overflow-wrap:anywhere}
+main.career-detail .main-card:after{content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;background:linear-gradient(100deg,transparent,#fffdf5,transparent) top 0 left 15%/70% 2px no-repeat,linear-gradient(100deg,transparent,#fff5c4,transparent) bottom 0 right 8%/65% 2px no-repeat;z-index:-1}
+main.career-detail .main-card h2{font-size:25px;margin:0 0 14px}
+main.career-detail .main-card section+section{margin-top:24px;padding-top:24px;border-top:1px solid #dfbfa4}
+main.career-detail .main-card p,main.career-detail .main-card li{font-size:14px;color:#59463d;line-height:1.8;margin:0}
+main.career-detail .main-card ul{padding-left:21px;margin:0}
+main.career-detail .main-card li+li{margin-top:5px}
+main.career-detail .side-card{position:sticky;top:115px}
+main.career-detail .side-card h3{font-size:27px;margin:0 0 10px}
+main.career-detail .side-card p{font-size:13px!important;line-height:1.75!important;color:#59463d}
+main.career-detail .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(115deg,#a65431,#bd783f,#98451e);border:1px solid #f8d49d;border-radius:9px;padding:13px 20px;color:#fff;font:700 12px/1.5 Inter,Arial,sans-serif!important;letter-spacing:.05em;box-shadow:inset 0 1px 2px #ffe7b9,0 5px 15px #aa632833;text-align:center}
+main.career-detail .btn:hover{filter:brightness(1.06)}
+main.career-detail .side-card .btn{width:100%;margin-top:12px}
+main.career-detail .source-link,main.career-detail .tiny{font-size:11px!important;color:#8c5637!important}
+main.career-detail .back{display:inline-block;margin:20px 0;font-size:12px;color:#a85423}
+main.career-detail .closing{display:grid;grid-template-columns:1.1fr 1fr auto;align-items:center;gap:25px;margin-top:32px;padding:32px;border:1px solid #fff8df;border-radius:20px;background:linear-gradient(135deg,#fff8e7c9,#efc49d80,#fff4df);box-shadow:0 10px 25px #b978382b,inset 0 1px 3px #fff}
+main.career-detail .closing h2{font-size:clamp(23px,2.4vw,35px);margin:0}
+main.career-detail .closing p{font-size:14px;margin:0}
+main.career-detail .closing .btn{margin:0}
+main.career-detail .state{width:min(88%,680px);margin:145px auto 55px}
+.career-detail-footer{padding:15px 0;background:#fff1e5;color:#786157;font:11px/1.6 Inter,Arial,sans-serif;text-align:center}
+body:has(main#root.career-detail) header.cm-careers-header{position:fixed!important;top:14px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(1380px,94vw)!important;height:76px!important;min-height:76px!important;margin:0!important;border-radius:16px!important;background:rgba(255,250,244,.82)!important;z-index:1000!important}
+body:has(main#root.career-detail) header.cm-careers-header .nav{width:100%!important;padding:0 28px!important;margin:0!important}
+body:has(main#root.career-detail) header.cm-careers-header .brand img{width:48px!important;height:48px!important}
+body:has(main#root.career-detail) header.cm-careers-header .brand span{font:400 20px/1.4 'Libre Baskerville',Georgia,serif!important;letter-spacing:-.025em!important;color:#4a1e2b!important}
+body:has(main#root.career-detail) header.cm-careers-header nav.navlinks>a,body:has(main#root.career-detail) header.cm-careers-header nav.navlinks>details>summary,body:has(main#root.career-detail) header.cm-careers-header nav.navlinks>details>summary>a{font:800 10px/1.5 Inter,Arial,sans-serif!important;letter-spacing:.14em!important;color:#554747!important;text-transform:uppercase!important}
+body:has(main#root.career-detail) header.cm-careers-header nav.navlinks>details>summary>a{padding:0!important;border:0!important}
+body:has(main#root.career-detail) header.cm-careers-header nav.navlinks>details>summary{gap:6px!important}
+body:has(main#root.career-detail) header.cm-careers-header nav.navlinks .cm-services-dropdown>a[href]{font:600 13px/1.5 Inter,Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;padding:11px 13px!important;border:0!important}
+@media(min-width:901px){body:has(main#root.career-detail) header.cm-careers-header{width:min(1760px,94vw)!important;height:82px!important;min-height:82px!important;top:18px!important}body:has(main#root.career-detail) header.cm-careers-header .nav{padding:0 38px!important}body:has(main#root.career-detail) header.cm-careers-header nav.navlinks{gap:40px!important}body:has(main#root.career-detail) header.cm-careers-header nav.navlinks>a,body:has(main#root.career-detail) header.cm-careers-header nav.navlinks>details>summary,body:has(main#root.career-detail) header.cm-careers-header nav.navlinks>details>summary>a{font-size:12px!important;letter-spacing:.16em!important}}
+@media(min-width:768px) and (max-width:900px){body:has(main#root.career-detail) header.cm-careers-header nav.navlinks{gap:clamp(12px,2vw,22px)!important}}
+@media(max-width:767px){
+ main#root.career-detail .hero p.desc{font-size:14px!important}
+ body:has(main#root.career-detail) header.cm-careers-header{top:8px!important;height:68px!important;min-height:68px!important;border-radius:13px!important}
+ body:has(main#root.career-detail) header.cm-careers-header .nav{padding:0 3vw!important;gap:10px!important}
+ body:has(main#root.career-detail) header.cm-careers-header .brand img{width:37px!important;height:37px!important}
+ body:has(main#root.career-detail) header.cm-careers-header .brand span{font-size:clamp(15px,4.4vw,22px)!important;white-space:nowrap}
+ body:has(main#root.career-detail) header.cm-careers-header .menu{display:block!important;flex-shrink:0}
+ body:has(main#root.career-detail) header.cm-careers-header nav.navlinks{display:none!important;position:absolute!important;top:calc(100% + 8px)!important;left:0!important;right:0!important;width:100%!important;padding:13px 6vw 20px!important;background:rgba(255,250,244,.97)!important;border:1px solid #eadfd4!important;border-radius:12px!important;box-shadow:0 12px 28px #1c0a1524!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;max-height:calc(100dvh - 100px);overflow-y:auto}
+ body:has(main#root.career-detail) header.cm-careers-header nav.navlinks.open{display:flex!important}
+ body:has(main#root.career-detail) header.cm-careers-header nav.navlinks>a,body:has(main#root.career-detail) header.cm-careers-header nav.navlinks>details>summary{padding:13px 0!important;border-bottom:1px solid #eadfd4!important;justify-content:space-between!important}
+ body:has(main#root.career-detail) header.cm-careers-header nav.navlinks>details>.cm-services-dropdown{position:static!important;transform:none!important;margin:8px 0!important;min-width:0!important;box-shadow:none!important}
+}
+
+body:has(main.career-detail) header.cm-careers-header nav.navlinks>a:hover,body:has(main.career-detail) header.cm-careers-header nav.navlinks>details>summary:hover,body:has(main.career-detail) header.cm-careers-header nav.navlinks>details>summary:hover>a{color:#e9632b!important}
+@media(max-width:1000px){main.career-detail .closing{grid-template-columns:1fr 1fr}main.career-detail .closing .btn{justify-self:start}}
+@media(max-width:900px){main.career-detail .layout{grid-template-columns:minmax(0,1fr) 265px;gap:16px}main.career-detail .main-card,main.career-detail .side-card{padding:23px}}
+@media(max-width:767px){main.career-detail .hero{min-height:390px;padding:100px 0 95px}main.career-detail .hero:before{background-position:right center}main.career-detail .hero:after{background:linear-gradient(0deg,#fbefe4,transparent 30%),linear-gradient(90deg,#fff1e4f5,#fff1e4d9 55%,#fff1e466)}main.career-detail .hero-copy{width:100%}main.career-detail .hero h1{font-size:34px}main.career-detail .layout{grid-template-columns:1fr}main.career-detail .side-card{position:static}main.career-detail .main-card h2{font-size:23px}main.career-detail .content{padding:15px 0 40px}main.career-detail .wrap{width:90%}main.career-detail .closing{grid-template-columns:1fr;gap:15px;padding:24px;margin-top:20px}}
