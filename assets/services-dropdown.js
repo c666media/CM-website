@@ -29,3 +29,52 @@
         normalizeNavigation();
     }
 })();
+/* Separate Careers navigation touch targets */
+
+(() => {
+    function fixCareersTargets() {
+        document.querySelectorAll(
+            "header details.cm-careers-menu"
+        ).forEach(menu => {
+            const summary = menu.querySelector("summary");
+            const link = summary?.querySelector(
+                "a.cm-careers-overview"
+            );
+
+            if (!link) return;
+
+            const group = document.createElement("div");
+            group.className = "cm-careers-target-group";
+
+            menu.before(group);
+            group.appendChild(link);
+            group.appendChild(menu);
+
+            summary.setAttribute(
+                "aria-label",
+                "Show Careers options"
+            );
+        });
+    }
+
+    function init() {
+        fixCareersTargets();
+
+        const observer = new MutationObserver(
+            fixCareersTargets
+        );
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener(
+            "DOMContentLoaded", init, { once: true }
+        );
+    } else {
+        init();
+    }
+})();
