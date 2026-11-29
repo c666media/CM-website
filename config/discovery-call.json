@@ -1,6 +1,6 @@
 
 {
-  "enabled": false,
+  "enabled": true,
   "price": 55,
   "currency": "USD",
   "duration_minutes": 45,
