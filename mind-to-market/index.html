@@ -1,1 +1,1671 @@
-somee code
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Mind to Market | Corceptive Media</title>
+
+<meta name="description" content="Explore human psychology, consumer behaviour, perception and market intelligence with Mind to Market by Corceptive Media.">
+
+<meta name="robots" content="noindex, follow">
+
+<link rel="canonical" href="https://corceptivemedia.com/mind-to-market/">
+<link rel="icon" href="/cmfavicon.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/services-dropdown.css?v=2">
+<script defer src="/assets/services-dropdown.js?v=2"></script>
+
+<style>
+
+/* BASE */
+
+:root {
+    --cream: #fcf4ec;
+    --wine: #4a1e2b;
+    --copper: #ad532b;
+    --gold: #c9a16d;
+    --muted: #685951;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--wine);
+    font-family: 'Manrope', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.03;
+    letter-spacing: -.035em;
+}
+
+em {
+    color: var(--copper);
+    font-weight: 500;
+}
+
+.wrap {
+    width: min(1320px, 88vw);
+    margin-inline: auto;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--copper);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+}
+
+.eyebrow::after {
+    content: "";
+    width: 42px;
+    height: 1px;
+    background: var(--gold);
+}
+
+
+/* FLOATING HEADER */
+
+header {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1760px, 94vw);
+    height: 82px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 38px;
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 16px;
+    background: rgba(255,250,244,.84);
+    backdrop-filter: blur(20px) saturate(145%);
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+    box-shadow: 0 12px 34px rgba(45,20,29,.10);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.brand img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.brand span {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: 28px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+nav a,
+nav summary {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: #554747;
+}
+
+nav a:hover,
+nav summary:hover {
+    color: var(--copper);
+}
+
+.menu {
+    display: none;
+    border: 1px solid #dac5b5;
+    border-radius: 8px;
+    background: transparent;
+    padding: 10px 13px;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--wine);
+    letter-spacing: .12em;
+}
+
+
+/* HERO */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: clamp(650px, 52vw, 880px);
+    display: flex;
+    align-items: center;
+    background: var(--cream);
+    padding: 135px 0 90px;
+}
+
+/* Full hero image with soft blending */
+
+.hero-art {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right center;
+    z-index: -2;
+    pointer-events: none;
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 78%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 78%,
+        transparent 100%
+    );
+}
+
+/* Soft left-side gradient for text clarity */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        #fcf4ec 0%,
+        rgba(252,244,236,.95) 15%,
+        rgba(252,244,236,.65) 33%,
+        rgba(252,244,236,.15) 49%,
+        transparent 62%
+    );
+}
+
+/* Seamless bottom fade */
+
+.hero::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--cream)
+    );
+}
+
+.hero-content {
+    position: relative;
+    width: 55%;
+    max-width: 670px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 6.5vw, 100px);
+    margin: 23px 0;
+    line-height: .98;
+}
+
+.hero p {
+    max-width: 490px;
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--muted);
+}
+
+.hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 28px;
+    color: var(--copper);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.hero-link:hover {
+    gap: 20px;
+}
+
+.mobile-hero-art {
+    display: none;
+}
+
+
+/* SECTION HEADINGS */
+
+.section {
+    position: relative;
+    padding: 65px 0;
+    scroll-margin-top: 110px;
+}
+
+.section h2 {
+    font-size: clamp(40px, 4.3vw, 62px);
+}
+
+.section-heading {
+    margin-bottom: 32px;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    margin-top: 10px;
+    color: var(--muted);
+    max-width: 650px;
+}
+
+
+/* FEATURED ARTICLE */
+
+.featured-section {
+    padding-top: 12px;
+    background: var(--cream);
+}
+
+.featured-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 24px;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,.72),
+        rgba(241,218,196,.35)
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.featured-art {
+    position: relative;
+    min-height: 330px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 65% 32%,
+            rgba(255,239,205,.85),
+            transparent 40%
+        ),
+        linear-gradient(
+            145deg,
+            #f6e8d8,
+            #d9a978,
+            #eed5ba
+        );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.featured-art::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 50%;
+    transform: translate(-30px, -18px);
+    background: rgba(255,255,255,.15);
+    box-shadow: inset 0 0 30px rgba(255,255,255,.45);
+}
+
+.featured-art::after {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.8);
+    transform: translate(65px, 35px);
+    background: rgba(255,244,221,.22);
+}
+
+.featured-art span {
+    position: relative;
+    z-index: 2;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 100px;
+    font-style: italic;
+    color: rgba(255,255,255,.85);
+}
+
+.featured-copy {
+    padding: clamp(28px, 4vw, 60px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.meta {
+    font-size: 10px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--copper);
+    font-weight: 800;
+}
+
+.featured-copy h3 {
+    font-size: clamp(35px, 3.8vw, 56px);
+    margin: 18px 0;
+}
+
+.featured-copy p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.read-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    background: none;
+    padding: 0;
+    margin-top: 24px;
+    color: var(--copper);
+    font-weight: 800;
+    font-size: 12px;
+}
+
+
+/* ARTICLE LIBRARY */
+
+.insights {
+    background:
+        radial-gradient(
+            ellipse at 50% 55%,
+            rgba(230,174,125,.22),
+            transparent 65%
+        ),
+        var(--cream);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 30px;
+}
+
+.filter {
+    border: 1px solid #e4ceba;
+    border-radius: 30px;
+    background: rgba(255,255,255,.45);
+    color: #685951;
+    padding: 10px 17px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: all .2s ease;
+}
+
+.filter:hover,
+.filter.active {
+    border-color: #aa633b;
+    background: #a55b34;
+    color: white;
+}
+
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 22px;
+}
+
+.article-card {
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,.96);
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.77),
+        rgba(255,248,240,.35)
+    );
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: transform .25s ease;
+}
+
+.article-card:hover {
+    transform: translateY(-4px);
+}
+
+.article-card[hidden] {
+    display: none;
+}
+
+.article-art {
+    height: 195px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(
+        145deg,
+        #f9ebdc,
+        #e4bc94,
+        #c18e69
+    );
+}
+
+.article-art::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,.75),
+        rgba(255,255,255,.05)
+    );
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 50%;
+    box-shadow: inset 0 0 25px rgba(255,255,255,.4);
+}
+
+.article-art::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 70px;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 50%;
+    transform: rotate(-32deg);
+}
+
+.art-two {
+    background: linear-gradient(
+        135deg,
+        #f7e7d7,
+        #b98a6d,
+        #e6c7ad
+    );
+}
+
+.art-three {
+    background: linear-gradient(
+        135deg,
+        #f7e6c9,
+        #d9a363,
+        #ecd5b9
+    );
+}
+
+.art-four {
+    background: linear-gradient(
+        135deg,
+        #e8c6b9,
+        #f9e9d7,
+        #c9aa91
+    );
+}
+
+.art-five {
+    background: linear-gradient(
+        135deg,
+        #f8ead8,
+        #c9ac8d,
+        #e9d2b9
+    );
+}
+
+.art-six {
+    background: linear-gradient(
+        135deg,
+        #d7b398,
+        #f7e7d6,
+        #bb8c66
+    );
+}
+
+.article-body {
+    padding: 24px;
+}
+
+.article-body h3 {
+    font-size: 30px;
+    margin: 13px 0 10px;
+    line-height: 1.08;
+}
+
+.article-body p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* DISCOVERY CALL */
+
+.discovery-section {
+    padding: 50px 0 65px;
+}
+
+.discovery {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 45px;
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 26px;
+    padding: clamp(28px, 5vw, 70px);
+
+    background:
+        radial-gradient(
+            ellipse at 90% 25%,
+            rgba(218,164,111,.48),
+            transparent 55%
+        ),
+        linear-gradient(
+            125deg,
+            #fff9f2,
+            #f1d9c1
+        );
+}
+
+.discovery h2 {
+    font-size: clamp(42px, 4.8vw, 70px);
+    margin: 15px 0;
+}
+
+.discovery-copy p {
+    max-width: 530px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.booking-card {
+    padding: 32px;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 20px;
+    background: rgba(255,250,244,.56);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.price {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 64px;
+    font-weight: 600;
+    line-height: 1;
+    margin: 15px 0 8px;
+}
+
+.price span {
+    font-family: 'Manrope', Arial, sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.booking-details {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+.booking-button {
+    display: block;
+    width: 100%;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.5);
+    padding: 16px 18px;
+    border-radius: 11px;
+    color: white;
+    background: linear-gradient(
+        135deg,
+        #c58a60,
+        #955031
+    );
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+.booking-button:hover {
+    background: #955031;
+}
+
+
+/* PREVIEW ARTICLE DIALOG */
+
+dialog {
+    width: min(680px, 92vw);
+    max-height: 85vh;
+    overflow-y: auto;
+    border: 1px solid white;
+    border-radius: 22px;
+    background: #fff9f2;
+    padding: 36px;
+    color: var(--wine);
+}
+
+dialog::backdrop {
+    background: rgba(45,24,24,.35);
+    backdrop-filter: blur(6px);
+}
+
+dialog h2 {
+    font-size: 42px;
+    margin: 20px 0;
+}
+
+dialog p {
+    color: var(--muted);
+    line-height: 1.85;
+}
+
+.close-dialog {
+    display: block;
+    margin-left: auto;
+    border: 0;
+    background: none;
+    color: var(--wine);
+    font-size: 24px;
+}
+
+
+/* FOOTER */
+
+footer {
+    width: min(1320px,88vw);
+    margin: auto;
+    padding: 20px 0 28px;
+    border-top: 1px solid #e7d5c4;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 11px;
+    color: #5b4c44;
+}
+
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+
+    header {
+        padding: 0 20px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    nav a,
+    nav summary {
+        font-size: 10px;
+    }
+
+    .brand span {
+        font-size: 25px;
+    }
+
+    .hero {
+        min-height: 620px;
+    }
+
+    .hero h1 {
+        font-size: clamp(52px, 7vw, 75px);
+    }
+
+    .article-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+
+    header {
+        top: 8px;
+        height: 66px;
+        padding: 0 14px;
+    }
+
+    .brand img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .brand span {
+        font-size: 23px;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        padding: 22px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        border: 1px solid white;
+        border-radius: 13px;
+        background: #fffaf4;
+        box-shadow: 0 12px 28px rgba(45,20,29,.12);
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .wrap {
+        width: 90vw;
+    }
+
+    .hero {
+        display: block;
+        min-height: 0;
+        padding: 108px 0 0;
+        text-align: center;
+    }
+
+    .hero-art,
+    .hero::before,
+    .hero::after {
+        display: none;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: none;
+    }
+
+    .hero .eyebrow {
+        justify-content: center;
+        font-size: 9px;
+    }
+
+    .hero h1 {
+        font-size: clamp(43px, 11vw, 62px);
+        margin: 18px 0;
+        line-height: 1;
+    }
+
+    .hero p {
+        font-size: 13px;
+        max-width: 420px;
+        margin: auto;
+    }
+
+    .hero-link {
+        margin-top: 17px;
+    }
+
+    /* Full wing visible without cropping */
+
+    .mobile-hero-art {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+        margin-top: 12px;
+
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            transparent 0%,
+            #000 9%,
+            #000 81%,
+            transparent 100%
+        );
+
+        mask-image: linear-gradient(
+            to bottom,
+            transparent 0%,
+            #000 9%,
+            #000 81%,
+            transparent 100%
+        );
+    }
+
+    .section {
+        padding: 38px 0;
+        scroll-margin-top: 85px;
+    }
+
+    .featured-section {
+        padding-top: 0;
+    }
+
+    .section h2 {
+        font-size: 40px;
+    }
+
+    .section-heading {
+        margin-bottom: 22px;
+    }
+
+    .featured-card {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-art {
+        min-height: 210px;
+    }
+
+    .featured-copy {
+        padding: 24px;
+    }
+
+    .featured-copy h3 {
+        font-size: 36px;
+    }
+
+    .filters {
+        gap: 7px;
+        margin-bottom: 22px;
+    }
+
+    .filter {
+        font-size: 10px;
+        padding: 9px 12px;
+    }
+
+    .article-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .article-art {
+        height: 185px;
+    }
+
+    .article-body {
+        padding: 22px;
+    }
+
+    .discovery {
+        grid-template-columns: 1fr;
+        padding: 26px;
+        gap: 25px;
+    }
+
+    .discovery h2 {
+        font-size: 44px;
+    }
+
+    .booking-card {
+        padding: 24px;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    dialog {
+        padding: 24px;
+    }
+
+    dialog h2 {
+        font-size: 34px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <a class="brand" href="/">
+        <img src="/Corceptive_Media_Logo.png" alt="Corceptive Media logo">
+        <span>Corceptive Media</span>
+    </a>
+
+    <button class="menu"
+            type="button"
+            aria-expanded="false"
+            aria-controls="navigation">
+        MENU
+    </button>
+
+    <nav id="navigation" aria-label="Main navigation">
+
+        <a href="/">Home</a>
+
+        <details class="cm-services-menu">
+            <summary>Services</summary>
+            <div class="cm-services-dropdown">
+                <a href="/digitalmarketing/">Digital Marketing</a>
+                <a href="/performancemarketing/">Performance Marketing</a>
+            </div>
+        </details>
+
+        <a href="/about/">About</a>
+
+        <details class="cm-services-menu cm-careers-menu">
+            <summary aria-label="Careers options">
+                <a class="cm-careers-overview" href="/careers/">Careers</a>
+            </summary>
+
+            <div class="cm-services-dropdown">
+                <a href="/careers/internships/">Internships</a>
+                <a href="/careers/projects/">Learnings &amp; Certification</a>
+                <a href="/careers/early-career/">Career Opportunities</a>
+            </div>
+        </details>
+
+        <a href="/contact/">Contact</a>
+
+    </nav>
+
+</header>
+
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <img class="hero-art"
+         src="/mind-to-market/hero.webp"
+         alt=""
+         fetchpriority="high">
+
+    <div class="wrap">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                Mind to Market — By Corceptive
+            </div>
+
+            <h1>
+                Every market begins
+                <br>
+                in the <em>human mind.</em>
+            </h1>
+
+            <p>
+                An exploration of human psychology, cultural shifts,
+                market behaviour and the invisible forces behind
+                everyday choices.
+            </p>
+
+            <a class="hero-link" href="#insights">
+                Explore the Mind &nbsp; &darr;
+            </a>
+
+        </div>
+
+    </div>
+
+    <img class="mobile-hero-art"
+         src="/mind-to-market/hero.webp"
+         alt="Golden crystal wing refracting flowing waves of light">
+
+</section>
+
+
+<!-- FEATURED POST -->
+
+<section class="section featured-section">
+
+    <div class="wrap">
+
+        <div class="section-heading">
+
+            <div class="eyebrow">
+                The Corceptive Journal
+            </div>
+
+            <h2>The Featured <em>Perspective.</em></h2>
+
+        </div>
+
+        <article class="featured-card">
+
+            <div class="featured-art" aria-hidden="true">
+                <span>?</span>
+            </div>
+
+            <div class="featured-copy">
+
+                <div class="meta">
+                    Perception Engineering · 6 min read
+                </div>
+
+                <h3>
+                    Why do we trust expensive things more?
+                </h3>
+
+                <p>
+                    Price communicates more than cost. Explore how
+                    expectations, perception and social signals can
+                    influence the value we assign to a product.
+                </p>
+
+                <button class="read-link"
+                        data-article="featured">
+                    Read the perspective &rarr;
+                </button>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- ALL ARTICLES -->
+
+<section class="section insights" id="insights">
+
+    <div class="wrap">
+
+        <div class="section-heading">
+
+            <div class="eyebrow">
+                Perspectives &amp; Observations
+            </div>
+
+            <h2>Explore <em>the Mind.</em></h2>
+
+            <p>
+                Ideas that challenge assumptions and explore
+                the relationship between people and markets.
+            </p>
+
+        </div>
+
+
+        <!-- CATEGORY FILTERS -->
+
+        <div class="filters" aria-label="Filter articles">
+
+            <button class="filter active"
+                    data-filter="all"
+                    aria-pressed="true">
+                All Insights
+            </button>
+
+            <button class="filter"
+                    data-filter="human"
+                    aria-pressed="false">
+                The Human Mind
+            </button>
+
+            <button class="filter"
+                    data-filter="perception"
+                    aria-pressed="false">
+                Perception Engineering
+            </button>
+
+            <button class="filter"
+                    data-filter="desire"
+                    aria-pressed="false">
+                The Business of Desire
+            </button>
+
+            <button class="filter"
+                    data-filter="culture"
+                    aria-pressed="false">
+                Cultural Currents
+            </button>
+
+            <button class="filter"
+                    data-filter="market"
+                    aria-pressed="false">
+                Market Signals
+            </button>
+
+            <button class="filter"
+                    data-filter="attention"
+                    aria-pressed="false">
+                The Attention Economy
+            </button>
+
+        </div>
+
+
+        <!-- GENERIC ARTICLE CARDS -->
+
+        <div class="article-grid">
+
+
+            <article class="article-card" data-category="human">
+
+                <div class="article-art" aria-hidden="true"></div>
+
+                <div class="article-body">
+
+                    <div class="meta">
+                        The Human Mind · 4 min read
+                    </div>
+
+                    <h3>Why too many choices can kill a sale.</h3>
+
+                    <p>
+                        When more options create more uncertainty
+                        rather than greater freedom.
+                    </p>
+
+                    <button class="read-link"
+                            data-article="human">
+                        Read insight &rarr;
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <article class="article-card" data-category="perception">
+
+                <div class="article-art art-two" aria-hidden="true"></div>
+
+                <div class="article-body">
+
+                    <div class="meta">
+                        Perception Engineering · 5 min read
+                    </div>
+
+                    <h3>Why familiarity often wins over superiority.</h3>
+
+                    <p>
+                        Understanding the relationship between
+                        recognition, confidence and preference.
+                    </p>
+
+                    <button class="read-link"
+                            data-article="perception">
+                        Read insight &rarr;
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <article class="article-card" data-category="desire">
+
+                <div class="article-art art-three" aria-hidden="true"></div>
+
+                <div class="article-body">
+
+                    <div class="meta">
+                        The Business of Desire · 5 min read
+                    </div>
+
+                    <h3>The psychology of wanting what we cannot have.</h3>
+
+                    <p>
+                        How scarcity and exclusivity can shape
+                        desirability and perceived value.
+                    </p>
+
+                    <button class="read-link"
+                            data-article="desire">
+                        Read insight &rarr;
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <article class="article-card" data-category="culture">
+
+                <div class="article-art art-four" aria-hidden="true"></div>
+
+                <div class="article-body">
+
+                    <div class="meta">
+                        Cultural Currents · 6 min read
+                    </div>
+
+                    <h3>How products become symbols of social status.</h3>
+
+                    <p>
+                        Exploring consumption as an expression
+                        of identity, aspiration and belonging.
+                    </p>
+
+                    <button class="read-link"
+                            data-article="culture">
+                        Read insight &rarr;
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <article class="article-card" data-category="market">
+
+                <div class="article-art art-five" aria-hidden="true"></div>
+
+                <div class="article-body">
+
+                    <div class="meta">
+                        Market Signals · 5 min read
+                    </div>
+
+                    <h3>The opportunities hidden in changing habits.</h3>
+
+                    <p>
+                        What shifts in everyday behaviour can
+                        reveal about emerging commercial demand.
+                    </p>
+
+                    <button class="read-link"
+                            data-article="market">
+                        Read insight &rarr;
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <article class="article-card" data-category="attention">
+
+                <div class="article-art art-six" aria-hidden="true"></div>
+
+                <div class="article-body">
+
+                    <div class="meta">
+                        The Attention Economy · 6 min read
+                    </div>
+
+                    <h3>Does human taste become a luxury in the age of AI?</h3>
+
+                    <p>
+                        Exploring the changing value of originality,
+                        discernment and human judgement.
+                    </p>
+
+                    <button class="read-link"
+                            data-article="attention">
+                        Read insight &rarr;
+                    </button>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DISCOVERY CALL -->
+
+<section class="section discovery-section" id="discovery">
+
+    <div class="wrap">
+
+        <div class="discovery">
+
+            <div class="discovery-copy">
+
+                <div class="eyebrow">
+                    A Conversation for Businesses
+                </div>
+
+                <h2>
+                    What is your market
+                    <em>not telling you?</em>
+                </h2>
+
+                <p>
+                    Bring a business challenge, a positioning question
+                    or a growth ambition. Let's challenge assumptions
+                    and explore your next move.
+                </p>
+
+            </div>
+
+            <div class="booking-card">
+
+                <div class="meta">
+                    Private Discovery Session
+                </div>
+
+                <div class="price">
+                    $99 <span>USD</span>
+                </div>
+
+                <div class="booking-details">
+                    45 minutes · One-to-one consultation
+                </div>
+
+                <button class="booking-button"
+                        id="booking-button">
+                    Book a Discovery call &rarr;
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <span>
+        &copy; Corceptive Media. All rights reserved.
+    </span>
+
+    <a href="/">
+        Return to Corceptive Media &rarr;
+    </a>
+
+</footer>
+
+
+<!-- TEMPORARY ARTICLE READING WINDOW -->
+
+<dialog id="article-dialog">
+
+    <button class="close-dialog"
+            aria-label="Close reading window">
+        &times;
+    </button>
+
+    <div class="meta" id="dialog-category"></div>
+
+    <h2 id="dialog-title"></h2>
+
+    <p id="dialog-content"></p>
+
+</dialog>
+
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuButton = document.querySelector('.menu');
+const navigation = document.querySelector('#navigation');
+
+menuButton.addEventListener('click', function () {
+
+    const isOpen = navigation.classList.toggle('open');
+
+    menuButton.setAttribute(
+        'aria-expanded',
+        String(isOpen)
+    );
+
+    menuButton.textContent = isOpen ? 'CLOSE' : 'MENU';
+
+});
+
+navigation.querySelectorAll('a').forEach(link => {
+
+    link.addEventListener('click', function () {
+
+        navigation.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.textContent = 'MENU';
+
+    });
+
+});
+
+
+/* ARTICLE CATEGORY FILTERS */
+
+const filters = document.querySelectorAll('.filter');
+const cards = document.querySelectorAll('.article-card');
+
+filters.forEach(filter => {
+
+    filter.addEventListener('click', function () {
+
+        filters.forEach(button => {
+
+            button.classList.remove('active');
+            button.setAttribute('aria-pressed', 'false');
+
+        });
+
+        this.classList.add('active');
+        this.setAttribute('aria-pressed', 'true');
+
+        const selected = this.dataset.filter;
+
+        cards.forEach(card => {
+
+            card.hidden = !(
+                selected === 'all' ||
+                card.dataset.category === selected
+            );
+
+        });
+
+    });
+
+});
+
+
+/* SAMPLE ARTICLE DATA */
+
+const articles = {
+
+    featured: {
+        category: 'Perception Engineering',
+        title: 'Why do we trust expensive things more?',
+        content: 'Price can act as a signal of quality, particularly when customers have limited information about a product. Expectations, brand reputation and social context can influence perceived value. However, a higher price does not necessarily indicate a superior product.'
+    },
+
+    human: {
+        category: 'The Human Mind',
+        title: 'Why too many choices can kill a sale.',
+        content: 'Choice can be empowering, but under certain conditions an overwhelming number of alternatives can make decisions harder. A clear product structure and meaningful differentiation can help customers evaluate their options with greater confidence.'
+    },
+
+    perception: {
+        category: 'Perception Engineering',
+        title: 'Why familiarity often wins over superiority.',
+        content: 'Repeated exposure can increase recognition and sometimes preference. Familiar brands may feel easier to evaluate, particularly when consumers face uncertainty. Consistency plays an important role in building that familiarity.'
+    },
+
+    desire: {
+        category: 'The Business of Desire',
+        title: 'The psychology of wanting what we cannot have.',
+        content: 'Limited availability can influence perceived desirability when a product already holds value for a consumer. Understanding the relationship between scarcity, aspiration and identity can help explain why some products attract disproportionate attention.'
+    },
+
+    culture: {
+        category: 'Cultural Currents',
+        title: 'How products become symbols of social status.',
+        content: 'Products can communicate identity and belonging beyond their practical function. Cultural associations, social norms and individual aspirations influence the meanings that consumers attach to their purchases.'
+    },
+
+    market: {
+        category: 'Market Signals',
+        title: 'The opportunities hidden in changing habits.',
+        content: 'Changes in everyday routines can reveal emerging consumer needs. Observing these shifts and validating them through research can help businesses identify opportunities before committing substantial resources.'
+    },
+
+    attention: {
+        category: 'The Attention Economy',
+        title: 'Does human taste become a luxury in the age of AI?',
+        content: 'As generative technology makes content easier to produce, the ability to select, interpret and refine ideas may become increasingly valuable. Human judgement and creative direction remain important considerations in how businesses differentiate themselves.'
+    }
+
+};
+
+
+/* ARTICLE PREVIEW INTERACTION */
+
+const dialog = document.querySelector('#article-dialog');
+
+function openDialog(category, title, content) {
+
+    document.querySelector('#dialog-category').textContent = category;
+    document.querySelector('#dialog-title').textContent = title;
+    document.querySelector('#dialog-content').textContent = content;
+
+    dialog.showModal();
+
+}
+
+document.querySelectorAll('[data-article]').forEach(button => {
+
+    button.addEventListener('click', function () {
+
+        const article = articles[this.dataset.article];
+
+        if (!article) return;
+
+        openDialog(
+            article.category,
+            article.title,
+            article.content
+        );
+
+    });
+
+});
+
+document.querySelector('.close-dialog')
+    .addEventListener('click', function () {
+
+        dialog.close();
+
+    });
+
+dialog.addEventListener('click', function (event) {
+
+    if (event.target === dialog) {
+
+        dialog.close();
+
+    }
+
+});
+
+
+/* TEMPORARY DISCOVERY BOOKING */
+
+document.querySelector('#booking-button')
+    .addEventListener('click', function () {
+
+        openDialog(
+            'Private Discovery Session',
+            '$99 USD — 45 minutes',
+            'Online payment and appointment scheduling are not yet available. The booking system will be connected when the page is launched.'
+        );
+
+    });
+
+</script>
+
+</body>
+</html>
