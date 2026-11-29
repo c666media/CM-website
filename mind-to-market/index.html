@@ -1036,6 +1036,61 @@ footer {
 .featured-section[hidden] {
     display: none !important;
 }
+    
+/* DISCOVERY SESSION PAYMENT */
+
+.discovery-payment-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 16px 22px;
+    margin: 24px 0;
+    background: #4a1e2b;
+    color: #fffaf4;
+    border-radius: 8px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-decoration: none;
+    transition: background .25s ease;
+}
+
+.discovery-payment-button:hover {
+    background: #653044;
+}
+
+.discovery-payment-button[aria-disabled="true"] {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.discovery-instructions {
+    border-top: 1px solid #e5d8cb;
+    padding-top: 20px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.discovery-instructions strong {
+    display: block;
+    color: #4a1e2b;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.discovery-instructions p {
+    margin: 8px 0;
+    color: #796b63;
+}
+
+.discovery-instructions a {
+    color: #ad532b;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
 </style>
 </head>
 
@@ -1379,22 +1434,143 @@ dialog.addEventListener('click', function (event) {
 
 });
 
+
 document.querySelector('#booking-button')
-    .addEventListener('click', function () {
+    .addEventListener('click', async function () {
 
-        document.querySelector('#dialog-category')
-            .textContent = 'Private Discovery Session';
+        const category =
+            document.querySelector('#dialog-category');
 
-        document.querySelector('#dialog-title')
-            .textContent = '$99 USD — 45 minutes';
+        const title =
+            document.querySelector('#dialog-title');
 
-        document.querySelector('#dialog-content')
-            .textContent =
-            'Online payment and appointment scheduling are coming soon.';
+        const content =
+            document.querySelector('#dialog-content');
+
+        category.textContent = 'Private Discovery Session';
+
+        title.textContent = '$99 USD — 45 minutes';
+
+        content.textContent = 'Loading consultation details...';
 
         dialog.showModal();
 
+        try {
+
+            const response = await fetch(
+                '/config/discovery-call.json',
+                { cache: 'no-store' }
+            );
+
+            if (!response.ok) {
+                throw new Error('Configuration unavailable');
+            }
+
+            const config = await response.json();
+
+            title.textContent =
+                '$' + config.price + ' ' +
+                config.currency + ' — ' +
+                config.duration_minutes + ' minutes';
+
+            content.replaceChildren();
+
+            const introduction = document.createElement('p');
+
+            introduction.textContent =
+                'A private conversation about your business, marketing objectives and opportunities for growth.';
+
+            content.appendChild(introduction);
+
+            const payment = document.createElement('a');
+
+            payment.className = 'discovery-payment-button';
+
+            payment.textContent = 'Pay securely with PayPal ↗';
+
+            let paymentURL = null;
+
+            try {
+
+                const url = new URL(config.payment_url);
+
+                if (
+                    url.protocol === 'https:' &&
+                    (
+                        url.hostname === 'paypal.com' ||
+                        url.hostname.endsWith('.paypal.com')
+                    )
+                ) {
+                    paymentURL = url.href;
+                }
+
+            } catch (error) {}
+
+            if (config.enabled && paymentURL) {
+
+                payment.href = paymentURL;
+                payment.target = '_blank';
+                payment.rel = 'noopener noreferrer';
+
+            } else {
+
+                payment.textContent =
+                    'Payments opening soon';
+
+                payment.setAttribute(
+                    'aria-disabled', 'true'
+                );
+
+            }
+
+            content.appendChild(payment);
+
+            const instructions = document.createElement('div');
+
+            instructions.className = 'discovery-instructions';
+
+            const heading = document.createElement('strong');
+
+            heading.textContent = 'After your payment';
+
+            const message = document.createElement('p');
+
+            message.textContent =
+                'Please email your payment screenshot or PayPal transaction ID to:';
+
+            const email = document.createElement('a');
+
+            const address =
+                config.confirmation_email ||
+                'careers@corceptivemedia.com';
+
+            email.href = 'mailto:' + address;
+
+            email.textContent = address;
+
+            const followup = document.createElement('p');
+
+            followup.textContent =
+                'Our team will verify your payment and personally get in touch to coordinate a suitable date and time for your session.';
+
+            instructions.append(
+                heading,
+                message,
+                email,
+                followup
+            );
+
+            content.appendChild(instructions);
+
+        } catch (error) {
+
+            content.textContent =
+                'Consultation bookings are temporarily unavailable. Please try again later.';
+
+        }
+
     });
+
 
 </script>
 
