@@ -102,7 +102,79 @@ h1{font:400 clamp(29px,3.5vw,76px)/1.16 var(--serif);letter-spacing:-.045em;marg
 .dm-intro #dm-cap-title{font-size:clamp(22px,2.3vw,44px);margin:0}
 .dm-approach h2{text-align:center}
 @media(max-width:767px){.hero{background:linear-gradient(135deg,#fff4e7,#efd4bf)}.hero-stage{background:linear-gradient(to bottom,transparent 35%,#efd4bf 100%)}.hero-art{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 83%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 83%,transparent 100%)}.dm-capabilities{padding-top:28px}}
+/* Digital Marketing — Mobile Hero Refinement */
 
+@media (max-width: 767px) {
+
+    .hero {
+        padding-top: 90px;
+        background: linear-gradient(
+            180deg,
+            #fff4e7,
+            #efd4bf
+        );
+    }
+
+    .hero-copy {
+        text-align: center;
+        margin: 0 auto;
+        width: 100%;
+        padding: 24px 6vw 10px;
+        box-sizing: border-box;
+    }
+
+    .hero .eyebrow {
+        text-align: center;
+        margin-bottom: 16px;
+    }
+
+    .hero .eyebrow::after {
+        margin: 14px auto 0;
+        width: 42px;
+    }
+
+    .hero h1 {
+        font-size: clamp(30px, 7.8vw, 38px);
+        line-height: 1.13;
+        margin-bottom: 18px;
+        text-wrap: balance;
+    }
+
+    .hero-description {
+        font-size: 14px;
+        line-height: 1.7;
+        max-width: 42ch;
+        margin: 0 auto 20px;
+    }
+
+    .hero .cta {
+        margin: 0 auto;
+    }
+
+    .hero-art {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 925 / 831;
+        object-fit: cover;
+        object-position: 92% center;
+
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            transparent 0%,
+            #000 7%,
+            #000 85%,
+            transparent 100%
+        );
+
+        mask-image: linear-gradient(
+            to bottom,
+            transparent 0%,
+            #000 7%,
+            #000 85%,
+            transparent 100%
+        );
+    }
+}
 </style>
 <link rel="stylesheet" href="/assets/services-dropdown.css?v=2">
 <script defer src="/assets/services-dropdown.js?v=2"></script>
