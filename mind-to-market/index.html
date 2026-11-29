@@ -997,7 +997,33 @@ footer {
         transition: none !important;
     }
 }
+/* GOOGLE SHEETS CMS */
 
+.featured-art.has-cover::before,
+.featured-art.has-cover::after,
+.article-art.has-cover::before,
+.article-art.has-cover::after {
+    display: none;
+}
+
+.cms-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cms-message {
+    grid-column: 1 / -1;
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.featured-section[hidden] {
+    display: none !important;
+}
 </style>
 </head>
 
@@ -1115,36 +1141,8 @@ footer {
 
         </div>
 
-        <article class="featured-card">
 
-            <div class="featured-art" aria-hidden="true">
-                <span>?</span>
-            </div>
-
-            <div class="featured-copy">
-
-                <div class="meta">
-                    Perception Engineering · 6 min read
-                </div>
-
-                <h3>
-                    Why do we trust expensive things more?
-                </h3>
-
-                <p>
-                    Price communicates more than cost. Explore how
-                    expectations, perception and social signals can
-                    influence the value we assign to a product.
-                </p>
-
-                <button class="read-link"
-                        data-article="featured">
-                    Read the perspective &rarr;
-                </button>
-
-            </div>
-
-        </article>
+        <article class="featured-card"></article>
 
     </div>
 
@@ -1224,171 +1222,7 @@ footer {
 
         <!-- GENERIC ARTICLE CARDS -->
 
-        <div class="article-grid">
-
-
-            <article class="article-card" data-category="human">
-
-                <div class="article-art" aria-hidden="true"></div>
-
-                <div class="article-body">
-
-                    <div class="meta">
-                        The Human Mind · 4 min read
-                    </div>
-
-                    <h3>Why too many choices can kill a sale.</h3>
-
-                    <p>
-                        When more options create more uncertainty
-                        rather than greater freedom.
-                    </p>
-
-                    <button class="read-link"
-                            data-article="human">
-                        Read insight &rarr;
-                    </button>
-
-                </div>
-
-            </article>
-
-
-            <article class="article-card" data-category="perception">
-
-                <div class="article-art art-two" aria-hidden="true"></div>
-
-                <div class="article-body">
-
-                    <div class="meta">
-                        Perception Engineering · 5 min read
-                    </div>
-
-                    <h3>Why familiarity often wins over superiority.</h3>
-
-                    <p>
-                        Understanding the relationship between
-                        recognition, confidence and preference.
-                    </p>
-
-                    <button class="read-link"
-                            data-article="perception">
-                        Read insight &rarr;
-                    </button>
-
-                </div>
-
-            </article>
-
-
-            <article class="article-card" data-category="desire">
-
-                <div class="article-art art-three" aria-hidden="true"></div>
-
-                <div class="article-body">
-
-                    <div class="meta">
-                        The Business of Desire · 5 min read
-                    </div>
-
-                    <h3>The psychology of wanting what we cannot have.</h3>
-
-                    <p>
-                        How scarcity and exclusivity can shape
-                        desirability and perceived value.
-                    </p>
-
-                    <button class="read-link"
-                            data-article="desire">
-                        Read insight &rarr;
-                    </button>
-
-                </div>
-
-            </article>
-
-
-            <article class="article-card" data-category="culture">
-
-                <div class="article-art art-four" aria-hidden="true"></div>
-
-                <div class="article-body">
-
-                    <div class="meta">
-                        Cultural Currents · 6 min read
-                    </div>
-
-                    <h3>How products become symbols of social status.</h3>
-
-                    <p>
-                        Exploring consumption as an expression
-                        of identity, aspiration and belonging.
-                    </p>
-
-                    <button class="read-link"
-                            data-article="culture">
-                        Read insight &rarr;
-                    </button>
-
-                </div>
-
-            </article>
-
-
-            <article class="article-card" data-category="market">
-
-                <div class="article-art art-five" aria-hidden="true"></div>
-
-                <div class="article-body">
-
-                    <div class="meta">
-                        Market Signals · 5 min read
-                    </div>
-
-                    <h3>The opportunities hidden in changing habits.</h3>
-
-                    <p>
-                        What shifts in everyday behaviour can
-                        reveal about emerging commercial demand.
-                    </p>
-
-                    <button class="read-link"
-                            data-article="market">
-                        Read insight &rarr;
-                    </button>
-
-                </div>
-
-            </article>
-
-
-            <article class="article-card" data-category="attention">
-
-                <div class="article-art art-six" aria-hidden="true"></div>
-
-                <div class="article-body">
-
-                    <div class="meta">
-                        The Attention Economy · 6 min read
-                    </div>
-
-                    <h3>Does human taste become a luxury in the age of AI?</h3>
-
-                    <p>
-                        Exploring the changing value of originality,
-                        discernment and human judgement.
-                    </p>
-
-                    <button class="read-link"
-                            data-article="attention">
-                        Read insight &rarr;
-                    </button>
-
-                </div>
-
-            </article>
-
-        </div>
+        <div class="article-grid"></div>
 
     </div>
 
@@ -1485,9 +1319,8 @@ footer {
 </dialog>
 
 
-<script>
 
-/* MOBILE NAVIGATION */
+<script>
 
 const menuButton = document.querySelector('.menu');
 const navigation = document.querySelector('#navigation');
@@ -1517,122 +1350,7 @@ navigation.querySelectorAll('a').forEach(link => {
 
 });
 
-
-/* ARTICLE CATEGORY FILTERS */
-
-const filters = document.querySelectorAll('.filter');
-const cards = document.querySelectorAll('.article-card');
-
-filters.forEach(filter => {
-
-    filter.addEventListener('click', function () {
-
-        filters.forEach(button => {
-
-            button.classList.remove('active');
-            button.setAttribute('aria-pressed', 'false');
-
-        });
-
-        this.classList.add('active');
-        this.setAttribute('aria-pressed', 'true');
-
-        const selected = this.dataset.filter;
-
-        cards.forEach(card => {
-
-            card.hidden = !(
-                selected === 'all' ||
-                card.dataset.category === selected
-            );
-
-        });
-
-    });
-
-});
-
-
-/* SAMPLE ARTICLE DATA */
-
-const articles = {
-
-    featured: {
-        category: 'Perception Engineering',
-        title: 'Why do we trust expensive things more?',
-        content: 'Price can act as a signal of quality, particularly when customers have limited information about a product. Expectations, brand reputation and social context can influence perceived value. However, a higher price does not necessarily indicate a superior product.'
-    },
-
-    human: {
-        category: 'The Human Mind',
-        title: 'Why too many choices can kill a sale.',
-        content: 'Choice can be empowering, but under certain conditions an overwhelming number of alternatives can make decisions harder. A clear product structure and meaningful differentiation can help customers evaluate their options with greater confidence.'
-    },
-
-    perception: {
-        category: 'Perception Engineering',
-        title: 'Why familiarity often wins over superiority.',
-        content: 'Repeated exposure can increase recognition and sometimes preference. Familiar brands may feel easier to evaluate, particularly when consumers face uncertainty. Consistency plays an important role in building that familiarity.'
-    },
-
-    desire: {
-        category: 'The Business of Desire',
-        title: 'The psychology of wanting what we cannot have.',
-        content: 'Limited availability can influence perceived desirability when a product already holds value for a consumer. Understanding the relationship between scarcity, aspiration and identity can help explain why some products attract disproportionate attention.'
-    },
-
-    culture: {
-        category: 'Cultural Currents',
-        title: 'How products become symbols of social status.',
-        content: 'Products can communicate identity and belonging beyond their practical function. Cultural associations, social norms and individual aspirations influence the meanings that consumers attach to their purchases.'
-    },
-
-    market: {
-        category: 'Market Signals',
-        title: 'The opportunities hidden in changing habits.',
-        content: 'Changes in everyday routines can reveal emerging consumer needs. Observing these shifts and validating them through research can help businesses identify opportunities before committing substantial resources.'
-    },
-
-    attention: {
-        category: 'The Attention Economy',
-        title: 'Does human taste become a luxury in the age of AI?',
-        content: 'As generative technology makes content easier to produce, the ability to select, interpret and refine ideas may become increasingly valuable. Human judgement and creative direction remain important considerations in how businesses differentiate themselves.'
-    }
-
-};
-
-
-/* ARTICLE PREVIEW INTERACTION */
-
 const dialog = document.querySelector('#article-dialog');
-
-function openDialog(category, title, content) {
-
-    document.querySelector('#dialog-category').textContent = category;
-    document.querySelector('#dialog-title').textContent = title;
-    document.querySelector('#dialog-content').textContent = content;
-
-    dialog.showModal();
-
-}
-
-document.querySelectorAll('[data-article]').forEach(button => {
-
-    button.addEventListener('click', function () {
-
-        const article = articles[this.dataset.article];
-
-        if (!article) return;
-
-        openDialog(
-            article.category,
-            article.title,
-            article.content
-        );
-
-    });
-
-});
 
 document.querySelector('.close-dialog')
     .addEventListener('click', function () {
@@ -1644,28 +1362,32 @@ document.querySelector('.close-dialog')
 dialog.addEventListener('click', function (event) {
 
     if (event.target === dialog) {
-
         dialog.close();
-
     }
 
 });
 
-
-/* TEMPORARY DISCOVERY BOOKING */
-
 document.querySelector('#booking-button')
     .addEventListener('click', function () {
 
-        openDialog(
-            'Private Discovery Session',
-            '$99 USD — 45 minutes',
-            'Online payment and appointment scheduling are not yet available. The booking system will be connected when the page is launched.'
-        );
+        document.querySelector('#dialog-category')
+            .textContent = 'Private Discovery Session';
+
+        document.querySelector('#dialog-title')
+            .textContent = '$99 USD — 45 minutes';
+
+        document.querySelector('#dialog-content')
+            .textContent =
+            'Online payment and appointment scheduling are coming soon.';
+
+        dialog.showModal();
 
     });
 
 </script>
+
+<script src="/mind-to-market/articles.js?v=1" defer></script>
+
 
 </body>
 </html>
