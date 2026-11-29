@@ -232,6 +232,23 @@
         transform: none !important;
     }
 }
+ /* Seamless mobile hero image top fade */
+
+@media (max-width: 767px) {
+    .hero-art {
+        -webkit-mask-image: linear-gradient(
+            to bottom,
+            transparent 0%,
+            #000 25%
+        );
+
+        mask-image: linear-gradient(
+            to bottom,
+            transparent 0%,
+            #000 25%
+        );
+    }
+}
 </style>
 <link rel="stylesheet" href="/assets/services-dropdown.css?v=2">
 <script defer src="/assets/services-dropdown.js?v=2"></script>
