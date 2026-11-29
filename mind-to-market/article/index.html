@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Mind to Market | Corceptive Media</title>
+<meta name="description" content="Perspectives from Mind to Market by Corceptive Media.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#fcf4ec">
+
+<link rel="icon" href="/cmfavicon.ico">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --cream: #fcf4ec;
+    --wine: #4a1e2b;
+    --copper: #ad532b;
+    --muted: #685951;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--wine);
+    background:
+        radial-gradient(
+            ellipse at 90% 20%,
+            #ecd1b680,
+            transparent 45%
+        ),
+        var(--cream);
+    font-family: 'Manrope', Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.04;
+    margin: 0;
+}
+
+header {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1760px, 94vw);
+    height: 82px;
+    padding: 0 38px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    z-index: 100;
+    border: 1px solid white;
+    border-radius: 16px;
+    background: rgba(255,250,244,.84);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 12px 34px rgba(45,20,29,.10);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.brand img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.back-link {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--copper);
+}
+
+main {
+    width: min(1180px, 88vw);
+    margin: auto;
+    padding: 140px 0 70px;
+}
+
+.breadcrumb {
+    margin-bottom: 30px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.reader-heading {
+    max-width: 880px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.meta {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+    color: var(--copper);
+}
+
+.reader-heading h1 {
+    margin: 20px 0;
+    font-size: clamp(45px, 5.7vw, 82px);
+    letter-spacing: -.035em;
+}
+
+.excerpt {
+    max-width: 740px;
+    margin: 0 auto 20px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.byline {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.reader-cover {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    aspect-ratio: 16 / 7;
+    object-fit: cover;
+    border-radius: 22px;
+    margin-bottom: 32px;
+}
+
+.reader-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+    gap: 26px;
+}
+
+.reader-content,
+.reader-sidebar {
+    border: 1px solid white;
+    border-radius: 22px;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,.75),
+        rgba(255,248,240,.35)
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.reader-content {
+    padding: clamp(24px, 4vw, 55px);
+    font-size: 16px;
+    line-height: 1.95;
+    color: #463a34;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.reader-sidebar {
+    position: sticky;
+    top: 125px;
+    padding: 26px;
+}
+
+.reader-sidebar h2 {
+    margin: 15px 0;
+    font-size: 38px;
+}
+
+.reader-sidebar h3 {
+    font-size: 29px;
+}
+
+.reader-sidebar p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.share-button,
+.booking-button,
+.copy-button {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+    text-align: center;
+    padding: 13px;
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+.share-button,
+.booking-button {
+    color: white;
+    border: 1px solid #ffffff80;
+    background: linear-gradient(
+        135deg,
+        #b77a52,
+        #955031
+    );
+}
+
+.copy-button {
+    background: #fffaf4;
+    color: var(--wine);
+    border: 1px solid #dbc4b0;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #e3ceba;
+    margin: 26px 0;
+}
+
+footer {
+    width: min(1180px, 88vw);
+    margin: auto;
+    padding: 24px 0;
+    border-top: 1px solid #e5d1bf;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media (max-width: 760px) {
+
+    header {
+        top: 8px;
+        height: 66px;
+        padding: 0 14px;
+    }
+
+    .brand {
+        font-size: 21px;
+        gap: 8px;
+    }
+
+    .brand img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .back-link {
+        font-size: 10px;
+    }
+
+    main {
+        width: 90vw;
+        padding-top: 105px;
+    }
+
+    .reader-heading h1 {
+        font-size: clamp(40px, 10vw, 58px);
+    }
+
+    .excerpt {
+        font-size: 14px;
+    }
+
+    .reader-cover {
+        aspect-ratio: 16 / 10;
+        margin-bottom: 20px;
+        border-radius: 16px;
+    }
+
+    .reader-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .reader-content {
+        font-size: 15px;
+        padding: 23px;
+        line-height: 1.85;
+    }
+
+    .reader-sidebar {
+        position: static;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <a class="brand" href="/">
+        <img src="/Corceptive_Media_Logo.png"
+             alt="Corceptive Media">
+        <span>Corceptive Media</span>
+    </a>
+
+    <a class="back-link" href="/mind-to-market/">
+        &larr; All Insights
+    </a>
+
+</header>
+
+<main>
+
+    <div class="breadcrumb">
+        <a href="/">Home</a>
+        /
+        <a href="/mind-to-market/">Mind to Market</a>
+        /
+        Perspective
+    </div>
+
+    <div id="article-reader" aria-live="polite">
+        Loading perspective...
+    </div>
+
+</main>
+
+<footer>
+    &copy; Corceptive Media. All rights reserved.
+</footer>
+
+<script src="/mind-to-market/articles.js?v=1" defer></script>
+
+</body>
+</html>
