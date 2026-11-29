@@ -310,6 +310,205 @@ footer {
 
 }
 
+/* REFINED ARTICLE HERO */
+
+.reader-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 35px;
+}
+
+.reader-hero.has-image {
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(0, .85fr);
+}
+
+.reader-heading {
+    max-width: none;
+    margin: 0;
+    text-align: left;
+    min-width: 0;
+}
+
+.reader-heading h1 {
+    font-size: clamp(42px, 4.5vw, 72px);
+    line-height: 1.02;
+    margin: 18px 0;
+    overflow-wrap: anywhere;
+}
+
+.reader-heading .excerpt {
+    margin: 0 0 20px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.reader-cover-wrap {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,.9);
+    background: rgba(255,255,255,.25);
+}
+
+.reader-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    max-height: 330px;
+    object-fit: contain;
+    margin: 0;
+    border-radius: 0;
+}
+
+
+/* FORMATTED ARTICLE TYPOGRAPHY */
+
+.reader-content {
+    white-space: normal;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.reader-content p {
+    margin: 0 0 20px;
+}
+
+.reader-content h2 {
+    font-size: clamp(30px, 3vw, 42px);
+    line-height: 1.15;
+    color: var(--wine);
+    margin: 35px 0 16px;
+    letter-spacing: -.025em;
+}
+
+.reader-content h3 {
+    font-size: clamp(25px, 2.5vw, 32px);
+    line-height: 1.2;
+    margin: 28px 0 14px;
+    color: var(--wine);
+}
+
+.reader-content strong {
+    font-weight: 800;
+    color: var(--wine);
+}
+
+.reader-content em {
+    font-style: italic;
+}
+
+.reader-content a {
+    color: #955031;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 600;
+}
+
+.reader-content ul,
+.reader-content ol {
+    margin: 20px 0 25px;
+    padding-left: 25px;
+}
+
+.reader-content li {
+    margin-bottom: 10px;
+    padding-left: 4px;
+}
+
+.reader-content blockquote {
+    margin: 28px 0;
+    padding: 20px 24px;
+    border-left: 3px solid #bc8059;
+    border-radius: 0 12px 12px 0;
+    background: rgba(225,190,156,.18);
+    color: var(--wine);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 26px;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.reader-content hr {
+    border: 0;
+    height: 1px;
+    margin: 32px 0;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #c9a16d,
+        transparent
+    );
+}
+
+.reader-content > :first-child {
+    margin-top: 0;
+}
+
+.reader-content > :last-child {
+    margin-bottom: 0;
+}
+
+
+/* MOBILE ARTICLE EXPERIENCE */
+
+@media (max-width: 760px) {
+
+    .reader-hero,
+    .reader-hero.has-image {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+        margin-bottom: 22px;
+    }
+
+    .reader-heading {
+        text-align: center;
+    }
+
+    .reader-heading h1 {
+        font-size: clamp(38px, 10vw, 54px);
+        margin: 15px 0;
+    }
+
+    .reader-heading .excerpt {
+        font-size: 14px;
+    }
+
+    .reader-cover-wrap {
+        border-radius: 15px;
+    }
+
+    .reader-cover {
+        aspect-ratio: 16 / 10;
+        max-height: 260px;
+    }
+
+    .reader-content {
+        font-size: 15px;
+        line-height: 1.85;
+        padding: 23px;
+    }
+
+    .reader-content h2 {
+        font-size: 31px;
+    }
+
+    .reader-content h3 {
+        font-size: 26px;
+    }
+
+    .reader-content blockquote {
+        font-size: 23px;
+        padding: 16px 18px;
+    }
+
+}
+
 </style>
 
 </head>
@@ -350,7 +549,7 @@ footer {
     &copy; Corceptive Media. All rights reserved.
 </footer>
 
-<script src="/mind-to-market/articles.js?v=1" defer></script>
+<script src="/mind-to-market/articles.js?v=2" defer></script>
 
 </body>
 </html>
