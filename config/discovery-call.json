@@ -1,9 +1,9 @@
 
 {
   "enabled": false,
-  "price": 99,
+  "price": 55,
   "currency": "USD",
   "duration_minutes": 45,
-  "payment_url": "",
+  "payment_url": "https://www.paypal.com/ncp/payment/NL33MVCMVHZ82",
   "booking_url": ""
 }
