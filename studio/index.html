@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+
+<title>Corceptive Publishing Studio</title>
+
+<link rel="icon" href="/cmfavicon.ico">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(
+        ellipse at 80% 20%,
+        #ead0b5,
+        #fcf4ec 70%
+    );
+    color: #4a1e2b;
+    font-family: Georgia, serif;
+}
+
+.container {
+    width: min(440px, 90vw);
+    padding: 40px;
+    text-align: center;
+    border: 1px solid white;
+    border-radius: 24px;
+    background: rgba(255,255,255,.45);
+    backdrop-filter: blur(18px);
+}
+
+h1 {
+    font-size: 38px;
+    font-weight: 500;
+    margin: 20px 0;
+}
+
+p {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #685951;
+    line-height: 1.7;
+}
+
+img {
+    width: 60px;
+}
+
+a {
+    display: block;
+    padding: 15px;
+    margin-top: 25px;
+    border-radius: 10px;
+    background: #955031;
+    color: white;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="/Corceptive_Media_Logo.png"
+         alt="Corceptive Media">
+
+    <h1>Publishing Studio.</h1>
+
+    <p>Private editorial workspace.<br>
+       Authorised access only.</p>
+
+    <a id="studio-link" href="#">
+        Open Publishing Studio
+    </a>
+
+</div>
+
+<script>
+
+const STUDIO_URL = 'https://script.google.com/macros/s/AKfycbyxXT-EQAFzoq18Bfpwl-zvvqj0is-aiPay1Qv2tosvrkOaDAFgKcHZeI11cMgyh-Zp1Q/exec';
+
+document.getElementById('studio-link').href =
+    STUDIO_URL;
+
+</script>
+
+</body>
+</html>
