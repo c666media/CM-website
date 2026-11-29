@@ -558,7 +558,7 @@ function renderArticleContent(text, root, title) {
 
                     </div>
 
-                   </div>
+                  
 
 ${image ? `
     <div class="reader-cover-wrap">
