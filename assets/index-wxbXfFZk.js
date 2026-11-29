@@ -123,7 +123,7 @@ R.jsxs("div",{children:[R.jsx("div",{className:"cm-eyebrow",children:"Our capabi
 R.jsx("p",{children:"An integrated approach to brand, marketing and performance — built to create lasting business impact."})
 ]}),
 R.jsxs("div",{className:"cm-service-grid",children:[
-R.jsx(qe.div,{initial:{opacity:0,y:28},whileInView:{opacity:1,y:0},viewport:{once:!0},transition:{duration:.7},className:"cm-service-card",children:R.jsxs("div",{className:"cm-card-shell",children:[
+R.jsx(qe.div,{initial:{opacity:0,y:28},whileInView:{opacity:1,y:0},viewport:{once:!0},transition:{duration:.7},className:"cm-service-card",children:R.jsxs("a",{className:"cm-card-shell",href:"/mind-to-market/","aria-label":"Explore Mind to Market",style:{color:"inherit",textDecoration:"none",cursor:"pointer"},children:[
 R.jsx("div",{className:"cm-card-image",children:R.jsx("img",{src:Ye[2].image,alt:Ye[2].title})}),
 R.jsxs("div",{className:"cm-card-content",children:[R.jsx("span",{className:"cm-card-kicker",children:"01 / THE DISCOVERY"}),R.jsx("h3",{children:"Mind to Market"}),R.jsx("p",{children:"Consumer psychology, perception and market intelligence beyond the visible spectrum."}),R.jsx("span",{className:"cm-card-arrow",children:"→"})]})
 ]})}),
