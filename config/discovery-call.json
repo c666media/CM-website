@@ -1,0 +1,9 @@
+
+{
+  "enabled": false,
+  "price": 99,
+  "currency": "USD",
+  "duration_minutes": 45,
+  "payment_url": "",
+  "booking_url": ""
+}
