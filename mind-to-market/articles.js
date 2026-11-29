@@ -269,6 +269,235 @@
         );
     }
 
+
+
+/* ARTICLE MARKDOWN RENDERER */
+
+function formatInline(text) {
+
+    const fragment = document.createDocumentFragment();
+
+    const pattern =
+        /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+
+    let previous = 0;
+    let match;
+
+    while ((match = pattern.exec(text)) !== null) {
+
+        fragment.appendChild(
+            document.createTextNode(
+                text.slice(previous, match.index)
+            )
+        );
+
+        if (match[1] !== undefined) {
+
+            try {
+
+                const url = new URL(match[2]);
+
+                if (
+                    url.protocol !== 'https:' &&
+                    url.protocol !== 'http:'
+                ) {
+                    throw new Error('Invalid URL');
+                }
+
+                const link = document.createElement('a');
+
+                link.href = url.href;
+                link.textContent = match[1];
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+
+                fragment.appendChild(link);
+
+            } catch (error) {
+
+                fragment.appendChild(
+                    document.createTextNode(match[0])
+                );
+
+            }
+
+        } else {
+
+            const element = document.createElement(
+                match[3] !== undefined ? 'strong' : 'em'
+            );
+
+            element.textContent =
+                match[3] !== undefined
+                    ? match[3]
+                    : match[4];
+
+            fragment.appendChild(element);
+
+        }
+
+        previous = pattern.lastIndex;
+
+    }
+
+    fragment.appendChild(
+        document.createTextNode(text.slice(previous))
+    );
+
+    return fragment;
+
+}
+
+
+function renderArticleContent(text, root, title) {
+
+    const nl = String.fromCharCode(10);
+
+    const lines = String(text || '')
+        .replace(/\r/g, '')
+        .replace(/<br\s*\/?>/gi, nl)
+        .split(nl);
+
+    root.replaceChildren();
+
+    let currentList = null;
+    let currentParagraph = null;
+    let firstContent = true;
+
+    lines.forEach(function(rawLine) {
+
+        const line = rawLine.trim();
+
+        if (!line) {
+
+            currentList = null;
+            currentParagraph = null;
+
+            return;
+
+        }
+
+        /* Avoid repeating the article title */
+
+        if (firstContent) {
+
+            firstContent = false;
+
+            if (
+                line.startsWith('# ') &&
+                line.slice(2).trim().toLowerCase() ===
+                String(title || '').trim().toLowerCase()
+            ) {
+                return;
+            }
+
+        }
+
+        const heading =
+            line.match(/^(#{1,3})\s+(.*)$/);
+
+        const bullet =
+            line.match(/^[-*]\s+(.*)$/);
+
+        const number =
+            line.match(/^\d+\.\s+(.*)$/);
+
+        if (bullet || number) {
+
+            currentParagraph = null;
+
+            const type = bullet ? 'UL' : 'OL';
+
+            if (
+                !currentList ||
+                currentList.tagName !== type
+            ) {
+
+                currentList =
+                    document.createElement(type);
+
+                root.appendChild(currentList);
+
+            }
+
+            const item = document.createElement('li');
+
+            item.appendChild(
+                formatInline((bullet || number)[1])
+            );
+
+            currentList.appendChild(item);
+
+            return;
+
+        }
+
+        currentList = null;
+
+        if (heading) {
+
+            currentParagraph = null;
+
+            const element = document.createElement(
+                heading[1].length === 3 ? 'h3' : 'h2'
+            );
+
+            element.appendChild(
+                formatInline(heading[2])
+            );
+
+            root.appendChild(element);
+
+        } else if (line.startsWith('>')) {
+
+            currentParagraph = null;
+
+            const quote =
+                document.createElement('blockquote');
+
+            quote.appendChild(
+                formatInline(line.slice(1).trim())
+            );
+
+            root.appendChild(quote);
+
+        } else if (/^---+$/.test(line)) {
+
+            currentParagraph = null;
+
+            root.appendChild(
+                document.createElement('hr')
+            );
+
+        } else {
+
+            if (!currentParagraph) {
+
+                currentParagraph =
+                    document.createElement('p');
+
+                root.appendChild(currentParagraph);
+
+            } else {
+
+                currentParagraph.appendChild(
+                    document.createElement('br')
+                );
+
+            }
+
+            currentParagraph.appendChild(
+                formatInline(line)
+            );
+
+        }
+
+    });
+
+}
+
+
+    
     function initialiseArticle() {
 
         const root =
@@ -307,7 +536,9 @@
                 const image = safeImage(item.image_url);
 
                 root.innerHTML = `
-                    <div class="reader-heading">
+
+                   <div class="reader-hero ${image ? 'has-image' : ''}">
+    <div class="reader-heading">
 
                         <div class="meta">${meta(item)}</div>
 
@@ -327,17 +558,21 @@
 
                     </div>
 
-                    ${image ? `
-                        <img class="reader-cover"
-                             src="${escapeHTML(image)}"
-                             alt="${escapeHTML(item.title)}">
-                    ` : ''}
+                   </div>
 
-                    <div class="reader-layout">
+${image ? `
+    <div class="reader-cover-wrap">
+        <img class="reader-cover"
+             src="${escapeHTML(image)}"
+             alt="${escapeHTML(item.title)}">
+    </div>
+` : ''}
 
-                        <article class="reader-content">
-                            ${escapeHTML(item.content)}
-                        </article>
+</div>
+
+<div class="reader-layout">
+
+                       <article class="reader-content" id="formatted-article"></article>
 
                         <aside class="reader-sidebar">
 
@@ -379,6 +614,12 @@
 
                     </div>
                 `;
+
+                renderArticleContent(
+    item.content,
+    document.getElementById('formatted-article'),
+    item.title
+);
 
                 document.querySelector('#copy-article')
                     .addEventListener('click', async event => {
