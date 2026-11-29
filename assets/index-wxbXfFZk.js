@@ -125,7 +125,7 @@ R.jsx("p",{children:"An integrated approach to brand, marketing and performance 
 R.jsxs("div",{className:"cm-service-grid",children:[
 R.jsx(qe.div,{initial:{opacity:0,y:28},whileInView:{opacity:1,y:0},viewport:{once:!0},transition:{duration:.7},className:"cm-service-card",children:R.jsxs("div",{className:"cm-card-shell",children:[
 R.jsx("div",{className:"cm-card-image",children:R.jsx("img",{src:Ye[2].image,alt:Ye[2].title})}),
-R.jsxs("div",{className:"cm-card-content",children:[R.jsx("span",{className:"cm-card-kicker",children:"01 / POSITIONING"}),R.jsx("h3",{children:"Brand Strategy"}),R.jsx("p",{children:"Define a distinctive position, shape a clear brand voice, and build recognition and trust at every customer touchpoint."}),R.jsx("span",{className:"cm-card-arrow",children:"→"})]})
+R.jsxs("div",{className:"cm-card-content",children:[R.jsx("span",{className:"cm-card-kicker",children:"01 / THE DISCOVERY"}),R.jsx("h3",{children:"Mind to Market"}),R.jsx("p",{children:"Consumer psychology, perception and market intelligence beyond the visible spectrum."}),R.jsx("span",{className:"cm-card-arrow",children:"→"})]})
 ]})}),
 R.jsx(qe.div,{initial:{opacity:0,y:28},whileInView:{opacity:1,y:0},viewport:{once:!0},transition:{duration:.7,delay:.14},className:"cm-service-card",children:R.jsxs("a",{className:"cm-card-shell",href:"/digitalmarketing/","aria-label":"Explore Digital Marketing",style:{color:"inherit",textDecoration:"none",cursor:"pointer"},children:[
 R.jsx("div",{className:"cm-card-image",children:R.jsx("img",{src:Ye[1].image,alt:Ye[1].title})}),
