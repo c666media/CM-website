@@ -200,9 +200,11 @@
 
         function applyFilter() {
 
-            let pool = selected === 'all'
-                ? items
-                : [featured, ...items].filter(Boolean);
+           const pool = [...new Map(
+    [featured, ...items]
+        .filter(Boolean)
+        .map(item => [item.slug, item])
+).values()];
 
             const filtered = pool.filter(item =>
                 selected === 'all' ||
