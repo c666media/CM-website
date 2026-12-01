@@ -297,3 +297,50 @@ body header:is(#cm-nav-specificity,.cm-careers-header,.header,header) nav .cm-se
  body header:is(#cm-nav-specificity,.cm-careers-header,.header,header) nav:not(.mobile-nav):not(.cm-home-mobile-nav){gap:36px!important}
 }
 }
+
+
+/* Mobile Services disclosure — match Careers in-flow submenu */
+@media (max-width: 767px) {
+    body header nav > details.cm-services-menu:not(.cm-careers-menu) {
+        position: relative !important;
+        align-self: stretch !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        box-sizing: border-box;
+    }
+
+    body header nav > details.cm-services-menu:not(.cm-careers-menu) > summary {
+        display: flex !important;
+        width: 100% !important;
+        min-height: 48px;
+        box-sizing: border-box;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 0 0 !important;
+        border-bottom: 1px solid #eadfd4 !important;
+    }
+
+    body header nav > details.cm-services-menu:not(.cm-careers-menu) > summary::after {
+        margin-right: 17px;
+        flex-shrink: 0;
+    }
+
+    body header nav > details.cm-services-menu:not(.cm-careers-menu) > .cm-services-dropdown {
+        position: static !important;
+        inset: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box;
+        margin: 8px 0 !important;
+        text-align: left !important;
+        box-shadow: none !important;
+    }
+
+    body header nav > details.cm-services-menu:not(.cm-careers-menu) > .cm-services-dropdown > a {
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+    }
+}
