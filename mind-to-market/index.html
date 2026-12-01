@@ -1632,6 +1632,77 @@ body > header::after {
 }
 
 
+
+/* APPROVED PRIVATE CONSULTATION — Option 02 with animated polished gold edge */
+.discovery-gold-frame {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 26px;
+    padding: 1px;
+    background: linear-gradient(125deg,#fffdf1,#cfa06a 33%,#fff8df 63%,#cfa16b);
+    box-shadow: 0 6px 20px #ab784515;
+}
+/* Single compositor-friendly reflection, concealed behind the opaque panel. */
+.discovery-gold-frame::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    width: 150%;
+    aspect-ratio: 1;
+    left: 50%;
+    top: 50%;
+    pointer-events: none;
+    background: conic-gradient(from 0deg,transparent 0deg,transparent 285deg,#fffef0 323deg,#fff 330deg,transparent 350deg);
+    opacity: .85;
+    transform: translate(-50%,-50%) rotate(0deg);
+    animation: cm-discovery-edge-sweep 8s linear infinite;
+}
+@keyframes cm-discovery-edge-sweep {
+    to { transform: translate(-50%,-50%) rotate(360deg); }
+}
+.discovery-gold-frame > .discovery {
+    position: relative;
+    z-index: 1;
+    border: 0;
+    border-radius: 25px;
+    background: radial-gradient(ellipse at top left,#fff9f0,transparent 70%),
+                linear-gradient(120deg,#f8eee0,#e9c9aa);
+}
+.discovery-gold-frame .booking-card {
+    border: 1px solid #d8aa75;
+    background: radial-gradient(ellipse at top left,#703b48,transparent 85%),
+                linear-gradient(145deg,#542331,#35151f);
+    box-shadow: inset 0 1px 2px #e2b78355,0 8px 20px #4a1e2b22;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+.discovery-gold-frame .booking-card .meta { color: #ffe0af; }
+.discovery-gold-frame .price { color: #fff4df; }
+.discovery-gold-frame .price span,
+.discovery-gold-frame .booking-details { color: #f2ddc9; }
+.discovery-gold-frame .booking-button,
+.discovery-gold-frame .booking-button:hover {
+    border: 1px solid #ffe8c2;
+    background: linear-gradient(115deg,#f9e4bf,#d5ab76,#f1d1a7);
+    color: #4a1e2b;
+    box-shadow: inset 0 1px 2px #fff4d8;
+    transition: filter .2s ease;
+}
+.discovery-gold-frame .booking-button:hover { filter: brightness(1.055); }
+.discovery-gold-frame .booking-button:focus-visible {
+    outline: 2px solid #fff4df;
+    outline-offset: 4px;
+}
+@media(max-width:760px) {
+    /* A tall mobile panel needs a larger rotating reflection to cover its corners. */
+    .discovery-gold-frame::before { width: max(220%, 1100px); }
+}
+@media(prefers-reduced-motion:reduce) {
+    .discovery-gold-frame::before { animation: none; }
+    .discovery-gold-frame .booking-button { transition: none; }
+}
+
 </style>
 </head>
 
@@ -1845,6 +1916,7 @@ body > header::after {
 
     <div class="wrap">
 
+        <div class="discovery-gold-frame">
         <div class="discovery">
 
             <div class="discovery-copy">
@@ -1887,6 +1959,7 @@ body > header::after {
 
             </div>
 
+        </div>
         </div>
 
     </div>
