@@ -384,3 +384,55 @@ body header:is(#cm-nav-specificity,.cm-careers-header,.header,header) nav .cm-se
         flex-shrink: 0;
     }
 }
+
+
+/* Universal mobile navigation — approved homepage panel and menu button.
+   Desktop and dedicated article-reader header are deliberately excluded. */
+@media (max-width:767px) {
+ body header:has(nav .cm-services-menu) :is(button.menu,button.menu-toggle,button.about-menu-button,button.service-menu,button.cm-home-menu-toggle) {
+   display:inline-flex!important;align-items:center;justify-content:center;
+   background:transparent!important;border:1px solid #e5d8cb!important;border-radius:4px!important;
+   padding:10px 13px!important;width:auto!important;height:auto!important;
+   color:#4a1e2b!important;font:800 10px/1.45 Inter,Arial,sans-serif!important;
+   letter-spacing:.14em!important;text-transform:uppercase!important;flex-shrink:0;
+ }
+ body header:has(nav .cm-services-menu) nav:not(.desktop-nav) {
+   display:none!important;
+ }
+ body header:has(nav .cm-services-menu) nav:not(.desktop-nav).open:not([hidden]) {
+   display:flex!important;position:absolute!important;inset:calc(100% + 8px) 0 auto!important;
+   width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;
+   box-sizing:border-box!important;padding:13px 6vw 20px!important;margin:0!important;
+   background:rgba(255,250,244,.97)!important;border:1px solid #eadfd4!important;
+   border-radius:12px!important;box-shadow:0 12px 28px rgba(28,10,21,.14)!important;
+   backdrop-filter:blur(20px);flex-direction:column!important;align-items:stretch!important;
+   justify-content:flex-start!important;gap:0!important;max-height:calc(100dvh - 100px)!important;
+   overflow-y:auto!important;overflow-x:hidden!important;transform:none!important;
+   opacity:1!important;visibility:visible!important;transition:none!important;
+ }
+ body header nav.desktop-nav {display:none!important}
+ body header:has(nav .cm-services-menu) nav:not(.desktop-nav).open > a,
+ body header:has(nav .cm-services-menu) nav:not(.desktop-nav).open > details.cm-services-menu:not(.cm-careers-menu) > summary,
+ body header:has(nav .cm-services-menu) nav:not(.desktop-nav).open .cm-careers-target-group > a.cm-careers-overview {
+   box-sizing:border-box!important;min-height:48px!important;
+   font:800 10px/1.45 Inter,Arial,sans-serif!important;letter-spacing:.10em!important;
+   color:#554747!important;text-transform:uppercase!important;text-decoration:none!important;
+ }
+ body header:has(nav .cm-services-menu) nav:not(.desktop-nav).open > a {
+   display:flex!important;align-items:center!important;padding:13px 0!important;
+   margin:0!important;border:0!important;border-bottom:1px solid #eadfd4!important;
+   background:none!important;
+ }
+ body header:has(nav .cm-services-menu) nav:not(.desktop-nav).open > a:last-child {border-bottom:0!important}
+ body header:has(nav .cm-services-menu) nav:not(.desktop-nav).open > a::after {display:none!important}
+ body header:has(nav .cm-services-menu) nav:not(.desktop-nav).open .cm-services-dropdown {
+   position:static!important;inset:auto!important;transform:none!important;
+   width:100%!important;min-width:0!important;max-width:100%!important;
+   box-sizing:border-box!important;margin:8px 0!important;text-align:left!important;
+   background:#f5e2d2!important;box-shadow:none!important;
+ }
+ body header:has(nav .cm-services-menu) nav:not(.desktop-nav).open .cm-services-dropdown > a[href] {
+   font:600 13px/1.5 Inter,Arial,sans-serif!important;letter-spacing:0!important;
+   text-transform:none!important;white-space:normal!important;overflow-wrap:anywhere;
+ }
+}
