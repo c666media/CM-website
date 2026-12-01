@@ -499,6 +499,93 @@ function renderArticleContent(text, root, title) {
 }
 
 
+/* MIND TO MARKET — EDITORIAL SIGNATURE */
+
+function renderArticleSignature(root, author) {
+
+    if (!root) return;
+
+    const authorName =
+        String(author || '').trim() || 'Corceptive Media';
+
+    const normalise = value => String(value || '')
+        .replace(/\s+/g, ' ')
+        .replace(/^[—–-]\s*/, '')
+        .trim()
+        .toLowerCase();
+
+    const legacyNames = [
+        normalise(authorName),
+        normalise('Corceptive Media'),
+        normalise('By ' + authorName),
+        normalise('By Corceptive Media')
+    ];
+
+    /* Remove an existing closing signature
+       to prevent duplication */
+
+    const last = root.lastElementChild;
+
+    const previous = last
+        ? last.previousElementSibling
+        : null;
+
+    if (
+        last &&
+        previous &&
+        legacyNames.includes(normalise(last.textContent)) &&
+        normalise(previous.textContent) ===
+            'understand the mind. understand the market.'
+    ) {
+        last.remove();
+        previous.remove();
+    }
+
+    /* Remove existing signature marker if present */
+
+    if (
+        root.lastElementChild &&
+        normalise(root.lastElementChild.textContent) ===
+            '[signature]'
+    ) {
+        root.lastElementChild.remove();
+    }
+
+    /* Create the external lighting wrapper */
+
+    const signature = document.createElement('div');
+
+    signature.className = 'article-signature-wrap';
+
+    signature.innerHTML = `
+        <div class="article-signature">
+
+            <div class="signature-eyebrow">
+                The Corceptive Journal
+            </div>
+
+            <div class="signature-name">
+                Mind to <em>Market.</em>
+            </div>
+
+            <div class="signature-author">
+                By ${escapeHTML(authorName)}
+            </div>
+
+            <div class="signature-divider"></div>
+
+            <div class="signature-tagline">
+                Understand the mind.
+                Understand the market.
+            </div>
+
+        </div>
+    `;
+
+    root.appendChild(signature);
+
+}
+
     
     function initialiseArticle() {
 
@@ -617,10 +704,15 @@ ${image ? `
                     </div>
                 `;
 
-                renderArticleContent(
+          renderArticleContent(
     item.content,
     document.getElementById('formatted-article'),
     item.title
+);
+
+renderArticleSignature(
+    document.getElementById('formatted-article'),
+    item.author
 );
 
                 document.querySelector('#copy-article')
