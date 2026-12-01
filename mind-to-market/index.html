@@ -1511,6 +1511,126 @@ body > header::after {
     }
 
 }
+    
+/* FEATURED PERSPECTIVE — ARTICLE READER ORANGE GLOW */
+
+.featured-glow-wrap {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+    border-radius: 24px;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Thin orange perimeter */
+
+.featured-glow-wrap .featured-card,
+.featured-glow-wrap .featured-card:hover {
+    border-color: rgba(238, 126, 65, .9);
+
+    box-shadow:
+        0 0 0 1px rgba(238, 126, 65, .28),
+        0 0 18px rgba(244, 105, 43, .22),
+        0 -6px 17px -7px rgba(244, 105, 43, .22),
+        0 14px 27px -10px rgba(244, 105, 43, .32);
+}
+
+/* Ambient orange light around the card */
+
+.featured-glow-wrap::before {
+    content: "";
+    position: absolute;
+
+    left: -7px;
+    right: -7px;
+    top: -9px;
+    bottom: -17px;
+
+    z-index: -2;
+    pointer-events: none;
+    border-radius: 22px;
+
+    background: radial-gradient(
+        ellipse at 50% 70%,
+        rgba(244, 105, 43, .2) 0%,
+        rgba(244, 105, 43, .13) 42%,
+        rgba(244, 105, 43, .05) 68%,
+        transparent 84%
+    );
+
+    filter: blur(15px);
+    opacity: .95;
+}
+
+/* Concentrated orange light beneath the card */
+
+.featured-glow-wrap::after {
+    content: "";
+    position: absolute;
+
+    left: 2%;
+    right: 2%;
+    height: 88px;
+    bottom: -46px;
+
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(244, 105, 43, .62) 0%,
+        rgba(244, 105, 43, .4) 30%,
+        rgba(244, 105, 43, .2) 54%,
+        rgba(244, 105, 43, .08) 70%,
+        transparent 86%
+    );
+
+    filter: blur(18px);
+    opacity: 1;
+}
+
+/* Move the card and glow together on hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .featured-glow-wrap:hover {
+        transform: translateY(-6px);
+    }
+
+    .featured-glow-wrap .featured-card:hover {
+        transform: none;
+    }
+}
+
+/* Mobile glow adjustment */
+
+@media (max-width: 760px) {
+
+    .featured-glow-wrap::before {
+        filter: blur(12px);
+    }
+
+    .featured-glow-wrap::after {
+        height: 65px;
+        bottom: -34px;
+        filter: blur(14px);
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .featured-glow-wrap {
+        transition: none !important;
+    }
+
+    .featured-glow-wrap:hover {
+        transform: none !important;
+    }
+}
+
 
 </style>
 </head>
@@ -1630,7 +1750,9 @@ body > header::after {
         </div>
 
 
-        <article class="featured-card"></article>
+        <div class="featured-glow-wrap">
+    <article class="featured-card"></article>
+</div>
 
     </div>
 
