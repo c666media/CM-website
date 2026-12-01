@@ -344,3 +344,43 @@ body header:is(#cm-nav-specificity,.cm-careers-header,.header,header) nav .cm-se
         overflow-wrap: anywhere;
     }
 }
+
+
+/* MOBILE — align Services and Careers chevrons on a common 48px column */
+@media (max-width: 767px) {
+    body header nav > details.cm-services-menu:not(.cm-careers-menu) > summary {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) 48px;
+        gap: 0 !important;
+        min-height: 48px !important;
+        padding: 0 !important;
+        box-sizing: border-box;
+        align-items: center !important;
+    }
+
+    body header nav .cm-careers-target-group {
+        grid-template-columns: minmax(0, 1fr) 48px;
+        align-self: stretch;
+        box-sizing: border-box;
+    }
+
+    body header nav .cm-careers-target-group > details > summary {
+        width: 48px !important;
+        min-height: 48px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        box-sizing: border-box;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+
+    body header nav > details.cm-services-menu:not(.cm-careers-menu) > summary::after,
+    body header nav .cm-careers-target-group > details > summary::after {
+        width: 6px !important;
+        height: 6px !important;
+        margin: 0 !important;
+        box-sizing: content-box;
+        justify-self: center;
+        flex-shrink: 0;
+    }
+}
