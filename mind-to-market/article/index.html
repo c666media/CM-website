@@ -861,6 +861,250 @@ footer {
 }
 
 
+/* =========================================
+   MIND TO MARKET — EDITORIAL SIGNATURE
+   Careers-inspired glass with external glow
+   ========================================= */
+
+
+/* Independent external lighting wrapper */
+
+.article-signature-wrap {
+    position: relative;
+    isolation: isolate;
+
+    margin-top: 36px;
+    margin-bottom: 34px !important;
+
+    overflow: visible;
+}
+
+
+/* Ambient orange light around the card */
+
+.article-signature-wrap::before {
+    content: "";
+    position: absolute;
+
+    inset: -7px -7px -17px;
+
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 22px;
+
+    background: radial-gradient(
+        ellipse at 50% 70%,
+        rgba(244, 105, 43, .2),
+        rgba(244, 105, 43, .13) 42%,
+        rgba(244, 105, 43, .05) 68%,
+        transparent 84%
+    );
+
+    filter: blur(15px);
+}
+
+
+/* Concentrated orange light beneath the card */
+
+.article-signature-wrap::after {
+    content: "";
+    position: absolute;
+
+    left: 2%;
+    right: 2%;
+    height: 88px;
+    bottom: -46px;
+
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(244, 105, 43, .62) 0%,
+        rgba(244, 105, 43, .4) 30%,
+        rgba(244, 105, 43, .2) 54%,
+        rgba(244, 105, 43, .08) 70%,
+        transparent 86%
+    );
+
+    filter: blur(18px);
+}
+
+
+/* Opaque Careers-inspired champagne glass */
+
+.article-signature {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+
+    padding: clamp(24px, 4vw, 35px);
+
+    border: 1px solid #fff7dd;
+    border-radius: 21px;
+
+    background:
+        radial-gradient(
+            ellipse at 12% 0%,
+            #fffef1e8,
+            transparent 62%
+        ),
+        radial-gradient(
+            ellipse at 82% 100%,
+            #fff5d1a0,
+            transparent 65%
+        ),
+        radial-gradient(
+            ellipse at 50% 50%,
+            #f2dfcf80,
+            transparent 85%
+        ),
+        #faf0e4;
+
+    box-shadow:
+        inset 0 1px 3px #fffdf4,
+        inset 0 -2px 7px #fff2c680,
+        0 0 18px rgba(244, 105, 43, .22),
+        0 14px 27px -10px rgba(244, 105, 43, .32);
+}
+
+
+/* Thin illuminated champagne outline */
+
+.article-signature::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #fffdf5,
+            transparent
+        ) top center / 85% 2px no-repeat,
+
+        linear-gradient(
+            90deg,
+            transparent,
+            #fff5c4,
+            transparent
+        ) bottom center / 80% 2px no-repeat;
+}
+
+
+/* Journal label and dynamic author */
+
+.signature-eyebrow,
+.signature-author {
+    font-family: 'Manrope', Arial, sans-serif;
+
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.7;
+    letter-spacing: .21em;
+    text-transform: uppercase;
+
+    color: #a65e37;
+}
+
+
+/* Mind to Market wordmark */
+
+.signature-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -.9px;
+
+    color: #4a1e2b;
+
+    margin: 15px 0 12px;
+}
+
+.signature-name em {
+    font-style: italic;
+    color: #ad532b;
+}
+
+
+/* Delicate editorial divider */
+
+.signature-divider {
+    height: 1px;
+
+    margin: 24px 0;
+
+    background: linear-gradient(
+        90deg,
+        #bda084,
+        transparent
+    );
+}
+
+
+/* Brand philosophy */
+
+.signature-tagline {
+    font-family: 'Manrope', Arial, sans-serif;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.7;
+
+    color: #685951;
+}
+
+
+/* Mobile signature refinement */
+
+@media (max-width: 760px) {
+
+    .article-signature-wrap {
+        margin-top: 30px;
+        margin-bottom: 24px !important;
+    }
+
+    .article-signature {
+        padding: 24px;
+        border-radius: 17px;
+    }
+
+    .article-signature-wrap::before {
+        filter: blur(12px);
+    }
+
+    .article-signature-wrap::after {
+        height: 65px;
+        bottom: -34px;
+        filter: blur(14px);
+    }
+
+    .signature-name {
+        font-size: 34px;
+    }
+
+    .signature-eyebrow,
+    .signature-author {
+        font-size: 9px;
+    }
+
+    .signature-tagline {
+        font-size: 13px;
+    }
+
+    .signature-divider {
+        margin: 20px 0;
+    }
+
+}
+
 </style>
 
 </head>
@@ -901,7 +1145,7 @@ footer {
     &copy; Corceptive Media. All rights reserved.
 </footer>
 
-<script src="/mind-to-market/articles.js?v=2" defer></script>
+<script src="/mind-to-market/articles.js?v=3" defer></script>
 
 </body>
 </html>
