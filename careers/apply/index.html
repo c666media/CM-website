@@ -86,19 +86,329 @@ body header.cm-careers-header .menu{display:none!important;background:transparen
  body header.cm-careers-header .navlinks a{padding:13px 0!important;border-bottom:1px solid #eadfd4!important;}
  body header.cm-careers-header .navlinks a:last-child{border-bottom:0!important;}
 }
+
+
+/* APPLICATION PAGE — CORCEPTIVE GLASS THEME */
+
+main.career-application .application-wrap {
+    width: min(88%, 1060px);
+    margin: auto;
+}
+
+/* Glass cards */
+
+main.career-application .opportunity,
+main.career-application #application-form {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    padding: clamp(22px, 4vw, 38px);
+    border: 1px solid #fff7dd;
+    border-radius: 21px;
+
+    background:
+        radial-gradient(
+            ellipse at 12% 0%,
+            #fffef1c9,
+            transparent 52%
+        ),
+        radial-gradient(
+            ellipse at 82% 100%,
+            #fff5d1b8,
+            transparent 46%
+        ),
+        linear-gradient(
+            140deg,
+            #fff7ed96,
+            #edbf9f55 56%,
+            #fff5db8c
+        );
+
+    box-shadow:
+        inset 0 1px 3px #fffdf4,
+        inset 0 -2px 7px #fff2c6a8,
+        0 12px 26px #ba71333b,
+        0 0 15px #fff7d0a0;
+}
+
+main.career-application .opportunity::after,
+main.career-application #application-form::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            100deg,
+            transparent,
+            #fffdf5,
+            transparent
+        ) top 0 left 15% / 70% 2px no-repeat;
+
+    z-index: -1;
+}
+
+/* Opportunity information */
+
+main.career-application .opportunity {
+    margin-bottom: 24px;
+}
+
+main.career-application .opportunity small {
+    font: 700 11px Inter, Arial, sans-serif;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: #a85423;
+}
+
+main.career-application .opportunity strong {
+    font: 400 25px/1.4 'Libre Baskerville', Georgia, serif;
+    color: #49251b;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+main.career-application .opportunity span {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid #e7c7a7;
+    border-radius: 20px;
+    background: #fff7e9ba;
+    color: #74492f;
+    font-size: 12px;
+}
+
+/* Form heading */
+
+main.career-application .form-heading {
+    font-size: 27px;
+    margin: 0 0 10px;
+}
+
+main.career-application .form-description {
+    font-size: 14px;
+    color: #59463d;
+    margin: 0 0 28px;
+}
+
+/* Form layout */
+
+main.career-application .grid {
+    gap: 22px;
+}
+
+main.career-application .field {
+    min-width: 0;
+    gap: 8px;
+}
+
+main.career-application label {
+    font: 600 13px/1.6 Inter, Arial, sans-serif;
+    color: #40251f;
+}
+
+/* White fields with black text */
+
+main.career-application input:not([type="checkbox"]),
+main.career-application select,
+main.career-application textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 15px;
+    border: 1px solid #e0cbb9;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #111111;
+    font: 400 16px/1.5 Inter, Arial, sans-serif;
+    outline: none;
+    box-shadow: inset 0 1px 3px #40251f06;
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+main.career-application input:focus,
+main.career-application select:focus,
+main.career-application textarea:focus {
+    border-color: #ad673b;
+    box-shadow: 0 0 0 3px #ad673b20;
+}
+
+main.career-application input::placeholder,
+main.career-application textarea::placeholder {
+    color: #888888;
+}
+
+main.career-application textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+/* Supporting text and privacy */
+
+main.career-application .hint,
+main.career-application .privacy {
+    font: 400 13px/1.8 Inter, Arial, sans-serif;
+    color: #786157;
+    overflow-wrap: anywhere;
+}
+
+main.career-application .check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+main.career-application .check input {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    accent-color: #a65431;
+    margin-top: 4px;
+}
+
+/* Copper gradient submit button */
+
+main.career-application .submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 25px;
+    border: 1px solid #f8d49d;
+    border-radius: 9px;
+
+    background: linear-gradient(
+        115deg,
+        #a65431,
+        #bd783f,
+        #98451e
+    );
+
+    color: #ffffff;
+    font: 700 13px/1.5 Inter, Arial, sans-serif;
+    letter-spacing: .05em;
+    text-transform: none;
+
+    box-shadow:
+        inset 0 1px 2px #ffe7b9,
+        0 5px 15px #aa632833;
+
+    transition: filter .25s ease;
+}
+
+main.career-application .submit:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+
+main.career-application .submit:focus-visible {
+    outline: 2px solid #a65431;
+    outline-offset: 4px;
+}
+
+main.career-application .submit:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+/* Application notices */
+
+main.career-application .notice {
+    border-radius: 12px;
+    padding: 18px 20px;
+    scroll-margin-top: 120px;
+}
+
+main.career-application form[hidden] {
+    display: none !important;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 767px) {
+
+    main.career-application .application-wrap {
+        width: 90%;
+    }
+
+    main.career-application .grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    main.career-application .full {
+        grid-column: auto;
+    }
+
+    main.career-application .opportunity,
+    main.career-application #application-form {
+        padding: 22px;
+    }
+
+    main.career-application .opportunity strong {
+        font-size: 21px;
+    }
+
+    main.career-application .submit {
+        width: 100%;
+    }
+
+}
+
 </style>
 <link rel="stylesheet" href="/assets/services-dropdown.css?v=2">
 <script defer src="/assets/services-dropdown.js?v=2"></script>
+ <link rel="preload" as="image" href="/careers/career-hero.webp">
+<link rel="stylesheet" href="/careers/career-detail-glass.css?v=1">
 </head>
 <body>
 
  <header class="cm-careers-header"><div class="nav"><a class="brand" href="/" aria-label="Corceptive Media home"><img src="/Corceptive_Media_Logo.png" alt=""><span>Corceptive Media</span></a><button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button><nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="/">Home</a><a href="/about">About</a><details class="cm-services-menu cm-careers-menu"><summary aria-label="Careers options"><a class="cm-careers-overview" href="/careers/">Careers</a></summary><div class="cm-services-dropdown"><a href="/careers/internships/">Internships</a><a href="/careers/projects/">Learnings &amp; Certification</a><a href="/careers/early-career/">Career Opportunities</a></div></details><details class="cm-services-menu"><summary>Services</summary><div class="cm-services-dropdown"><a href="/digitalmarketing/">Digital Marketing</a><a href="/performancemarketing/">Performance Marketing</a></div></details><a href="/contact">Contact</a></nav></div></header>
 
-<section class="hero"><p class="eyebrow">Careers / Application</p><h1>Take your next step.</h1><p class="lead">Share a little about yourself and what you would bring to this opportunity. Fields marked with an asterisk are required.</p></section>
-<main class="wrap">
+
+<main id="root" class="career-detail career-application">
+
+    <section class="hero">
+        <div class="wrap">
+            <div class="hero-copy">
+
+                <p class="eyebrow">
+                    Careers / Application
+                </p>
+
+                <h1>Take your next step.</h1>
+
+                <p class="lead">
+                    Share a little about yourself and what you would bring to this opportunity. Fields marked with an asterisk are required.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="content">
+
+        <div class="wrap application-wrap">
+
+            <a class="back" id="return-opportunity"
+               href="/careers/">
+                ← Return to opportunity
+            </a>
+
+ 
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
 <div id="opportunity" class="opportunity"><small>Applying for</small><strong id="opp-title">Loading opportunity…</strong><span id="opp-meta">Retrieving the latest published details.</span></div>
 <form id="application-form" novalidate>
+
+    <h2 class="form-heading">Your application.</h2>
+
+    <p class="form-description">
+        Please complete the details below.
+    </p>
 <div class="grid">
 <div class="field"><label for="full_name">Full name <span class="req">*</span></label><input id="full_name" name="full_name" autocomplete="name" maxlength="150" required></div>
 <div class="field"><label for="email">Email address <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
@@ -120,7 +430,16 @@ body header.cm-careers-header .menu{display:none!important;background:transparen
 <button class="submit" id="submit-button" type="submit">Submit application</button>
 <p class="hint">You can follow up about the position with application ID on careers@corceptivemedia.com</p>
 </form>
+
+        </div>
+
+    </section>
+
 </main>
+
+<footer class="career-detail-footer">
+    © Corceptive Media. All rights reserved.
+</footer>
 <iframe name="cm-application-response" id="cm-application-response" title="Application response" hidden></iframe>
 <script>
 (function(){
@@ -129,6 +448,25 @@ var API='https://script.google.com/macros/s/AKfycbwN2yoH-MHqysBi1cJEYj_f1iKbkYgC
 var params=new URLSearchParams(location.search);
 var type=params.get('type')||'';
 var id=params.get('id')||'';
+ var returnLink =
+    document.getElementById('return-opportunity');
+
+if (
+    returnLink &&
+    ['internships', 'projects', 'early-career'].includes(type) &&
+    id
+) {
+
+    var returnParams = new URLSearchParams({
+        type: type,
+        id: id
+    });
+
+    returnLink.href =
+        '/careers/opportunity/?' +
+        returnParams.toString();
+
+}
 var titleEl=document.getElementById('opp-title');
 var metaEl=document.getElementById('opp-meta');
 var form=document.getElementById('application-form');
