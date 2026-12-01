@@ -1643,3 +1643,35 @@ body:has(.cm-contact-page) header {
  #root .cm-homepage .cm-card-content h3{font-size:31px!important}
  #root .cm-homepage .cm-proof-points{padding-bottom:32px!important}
 }
+
+
+/* HOME ONLY — approved Option 02 navigation typography */
+body:has(#root .cm-homepage) header nav:has(> .cm-services-menu) > a,
+body:has(#root .cm-homepage) header nav:has(> .cm-services-menu) > details > summary,
+body:has(#root .cm-homepage) header nav:has(> .cm-services-menu) > details > summary > a,
+body:has(#root .cm-homepage) header .cm-careers-target-group > a.cm-careers-overview {
+    font-size:14px!important;
+    font-weight:700!important;
+    letter-spacing:.10em!important;
+    line-height:1.5!important;
+}
+body:has(#root .cm-homepage) header nav .cm-services-dropdown > a[href] {
+    font-size:15px!important;
+    font-weight:600!important;
+    letter-spacing:0!important;
+}
+@media(min-width:901px){
+    body:has(#root .cm-homepage) header nav:has(> .cm-services-menu):not(.cm-home-mobile-nav){gap:36px!important}
+}
+@media(min-width:768px) and (max-width:900px){
+    body:has(#root .cm-homepage) header nav:has(> .cm-services-menu):not(.cm-home-mobile-nav){gap:12px!important}
+    body:has(#root .cm-homepage) header nav:has(> .cm-services-menu) > a,
+    body:has(#root .cm-homepage) header nav:has(> .cm-services-menu) > details > summary,
+    body:has(#root .cm-homepage) header nav:has(> .cm-services-menu) > details > summary > a,
+    body:has(#root .cm-homepage) header .cm-careers-target-group > a.cm-careers-overview{font-size:12px!important;letter-spacing:.06em!important}
+}
+@media(max-width:767px){
+    body:has(#root .cm-homepage) header .cm-home-menu-toggle{font-size:12px!important;letter-spacing:.10em!important}
+    body:has(#root .cm-homepage) header .cm-home-mobile-nav > a,
+    body:has(#root .cm-homepage) header .cm-home-mobile-nav > details > summary{font-size:14px!important;font-weight:700!important;letter-spacing:.10em!important}
+}
