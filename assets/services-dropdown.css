@@ -281,3 +281,27 @@ body header .cm-careers-target-group summary:focus-visible {
     }
 
 }
+
+
+/* APPROVED SITEWIDE NAVIGATION — Option 02 */
+body header:is(#cm-nav-specificity,.cm-careers-header,.header,header) nav > a,
+body header:is(#cm-nav-specificity,.cm-careers-header,.header,header) nav > details > summary,
+body header:is(#cm-nav-specificity,.cm-careers-header,.header,header) nav > details > summary > a,
+body header:is(#cm-nav-specificity,.cm-careers-header,.header,header) nav .cm-careers-target-group > a.cm-careers-overview{
+ font-family:Inter,Arial,sans-serif!important;
+ font-size:14px!important;font-weight:700!important;letter-spacing:.10em!important;line-height:1.5!important;
+}
+body header:is(#cm-nav-specificity,.cm-careers-header,.header,header) nav .cm-services-dropdown > a[href]{font-size:15px!important;font-weight:600!important;letter-spacing:0!important}
+@media(min-width:901px){
+ body header:is(#cm-nav-specificity,.cm-careers-header,.header,header) nav:not(.mobile-nav):not(.cm-home-mobile-nav){gap:36px!important}
+}
+@media(min-width:768px) and (max-width:900px){
+ body header:is(#cm-nav-specificity,.cm-careers-header,.header,header) nav > a,
+body header:is(#cm-nav-specificity,.cm-careers-header,.header,header) nav > details > summary,
+body header:is(#cm-nav-specificity,.cm-careers-header,.header,header) nav > details > summary > a,
+body header:is(#cm-nav-specificity,.cm-careers-header,.header,header) nav .cm-careers-target-group > a.cm-careers-overview{font-size:12px!important;letter-spacing:.06em!important}
+ body header:is(#cm-nav-specificity,.cm-careers-header,.header,header) nav:not(.mobile-nav):not(.cm-home-mobile-nav){gap:12px!important}
+}
+@media(max-width:767px){
+ body header:is(#cm-nav-specificity,.cm-careers-header,.header,header) :is(button.menu,button.service-menu,button.cm-home-menu-toggle,button[aria-controls="navlinks"]){font-size:12px!important;letter-spacing:.10em!important}
+}
