@@ -1021,7 +1021,7 @@ body{background:#443125}
 @media(max-width:760px){.contact-content::before{inset:-28px -20px;background:radial-gradient(ellipse at 40% 48%,rgba(0,0,0,.64),rgba(0,0,0,.32) 55%,transparent 85%);filter:blur(18px)}}
 
 </style>
-<link rel="stylesheet" href="/assets/services-dropdown.css?v=2">
+<link rel="stylesheet" href="/assets/services-dropdown.css?v=5">
 <script defer src="/assets/services-dropdown.js?v=2"></script>
 </head>
 
@@ -1069,19 +1069,7 @@ body{background:#443125}
       aria-controls="mobile-navigation"
     >
 
-      <svg id="menu-icon"
-           viewBox="0 0 24 24"
-           fill="none"
-           stroke="currentColor"
-           stroke-width="1.8"
-           stroke-linecap="round"
-           aria-hidden="true">
-
-        <path d="M4 5h16"></path>
-        <path d="M4 12h16"></path>
-        <path d="M4 19h16"></path>
-
-      </svg>
+      MENU
 
     </button>
 
@@ -1264,9 +1252,6 @@ body{background:#443125}
     const menuToggle =
       document.getElementById('menu-toggle');
 
-    const menuIcon =
-      document.getElementById('menu-icon');
-
     const mobileNavigation =
       document.getElementById('mobile-navigation');
 
@@ -1288,9 +1273,7 @@ body{background:#443125}
 
       mobileNavigation.inert = !isOpen;
 
-      menuIcon.innerHTML = isOpen
-        ? '<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>'
-        : '<path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path>';
+      menuToggle.textContent = isOpen ? 'CLOSE' : 'MENU';
 
     });
 
@@ -1310,8 +1293,7 @@ body{background:#443125}
           'Open navigation menu'
         );
 
-        menuIcon.innerHTML =
-          '<path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path>';
+        menuToggle.textContent = 'MENU';
 
       });
 
