@@ -1669,14 +1669,59 @@ body > header::after {
     background: radial-gradient(ellipse at top left,#fff9f0,transparent 70%),
                 linear-gradient(120deg,#f8eee0,#e9c9aa);
 }
+
 .discovery-gold-frame .booking-card {
-    border: 1px solid #d8aa75;
-    background: radial-gradient(ellipse at top left,#703b48,transparent 85%),
-                linear-gradient(145deg,#542331,#35151f);
-    box-shadow: inset 0 1px 2px #e2b78355,0 8px 20px #4a1e2b22;
+    position: relative;
+
+    border: 1px solid #f2dbb0;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            #502031,
+            transparent 85%
+        ),
+        linear-gradient(
+            145deg,
+            #3c1423,
+            #260c17
+        );
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 240, 208, .25),
+        0 0 8px rgba(242, 219, 176, .22),
+        0 8px 20px rgba(74, 30, 43, .13);
+
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
 }
+
+/* Delicate champagne edge reflections */
+
+.discovery-gold-frame .booking-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #fff8df,
+            transparent
+        ) top center / 75% 1px no-repeat,
+
+        linear-gradient(
+            90deg,
+            transparent,
+            #f2dbb0,
+            transparent
+        ) bottom center / 65% 1px no-repeat;
+}
+
 .discovery-gold-frame .booking-card .meta { color: #ffe0af; }
 .discovery-gold-frame .price { color: #fff4df; }
 .discovery-gold-frame .price span,
