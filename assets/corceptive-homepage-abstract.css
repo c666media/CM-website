@@ -1467,3 +1467,82 @@ footer a[href*="linkedin.com"],
 footer b {
     color: #000000 !important;
 }
+
+
+/* =========================================
+   HOMEPAGE — ILLUMINATED CHAMPAGNE HEADER
+   ========================================= */
+
+body:has(.cm-homepage) header {
+
+    /* Translucent champagne glass */
+
+    background:
+        radial-gradient(
+            ellipse at 12% 0%,
+            rgba(255, 254, 245, .65),
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 85% 100%,
+            rgba(255, 235, 205, .30),
+            transparent 65%
+        ),
+        rgba(255, 250, 244, .82) !important;
+
+    border-color: #fff8e7 !important;
+
+    /* Champagne highlights and external orange glow */
+
+    box-shadow:
+        inset 0 1px 3px #fffdf4,
+        inset 0 -2px 5px rgba(255, 242, 198, .40),
+        0 0 12px rgba(244, 105, 43, .12),
+        0 7px 18px rgba(244, 105, 43, .18)
+        !important;
+}
+
+
+/* Delicate illuminated top and bottom edges */
+
+body:has(.cm-homepage) header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #fffdf5,
+            transparent
+        ) top center / 85% 2px no-repeat,
+
+        linear-gradient(
+            90deg,
+            transparent,
+            #fff1c5,
+            transparent
+        ) bottom center / 85% 2px no-repeat;
+}
+
+
+/* Mobile — slightly softer orange illumination */
+
+@media (max-width: 620px) {
+
+    body:has(.cm-homepage) header {
+
+        box-shadow:
+            inset 0 1px 3px #fffdf4,
+            inset 0 -2px 4px rgba(255, 242, 198, .35),
+            0 0 10px rgba(244, 105, 43, .10),
+            0 5px 14px rgba(244, 105, 43, .15)
+            !important;
+
+    }
+
+}
