@@ -1552,3 +1552,94 @@ body:has(.cm-contact-page) header {
     }
 
 }
+
+
+/* APPROVED HOME GLASS REFRESH — root React homepage only.
+   Original card perimeter, image geometry and featured orange glow retained. */
+#root .cm-homepage {
+  background:radial-gradient(ellipse at 8% 20%,#fff8ee,transparent 52%),
+    radial-gradient(ellipse at 90% 48%,#f6d7bd,transparent 58%),
+    linear-gradient(#fbefe4,#f9e6d7 65%,#fff1e5);
+}
+#root .cm-homepage .cm-hero {background:#fbefe4!important}
+#root .cm-homepage .cm-hero-art {
+  mask-image:linear-gradient(to bottom,#000 0%,#000 70%,transparent 100%)!important;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 70%,transparent 100%)!important;
+}
+#root .cm-homepage .cm-hero::after {
+  content:"";position:absolute;inset:auto 0 0;height:30%;z-index:0;pointer-events:none;
+  background:linear-gradient(to bottom,transparent,#fbefe4 99%,#fbefe4 100%)!important;
+}
+#root .cm-homepage .cm-capabilities {
+  border:0!important;
+  background:linear-gradient(to bottom,#fbefe4 0%,rgba(251,239,228,0) 140px)!important;
+  padding-top:40px!important;padding-bottom:78px!important;
+}
+#root .cm-homepage .cm-section-heading {
+  display:flex!important;align-items:flex-end!important;justify-content:space-between;
+  gap:30px!important;margin-bottom:34px!important;
+}
+#root .cm-homepage .cm-section-heading h2 {font-size:clamp(40px,4vw,60px)!important;margin-top:8px!important}
+#root .cm-homepage .cm-section-heading>p {max-width:420px!important;border:0!important;padding:0!important;font-size:16px!important;color:#695044}
+#root .cm-homepage .cm-service-grid {gap:22px!important}
+#root .cm-homepage .cm-card-shell {
+  background:radial-gradient(ellipse at 12% 0%,#fffdf8,transparent 62%),
+    radial-gradient(ellipse at 82% 100%,#fff5e0a0,transparent 65%),
+    radial-gradient(ellipse at 50% 50%,#f2dfcf65,transparent 85%),#faf0e4;
+}
+#root .cm-homepage .cm-card-shell::after {display:none}
+#root .cm-homepage .cm-card-content p {font-size:15px!important;line-height:1.72!important;color:#655957}
+#root .cm-homepage .cm-card-content h3 {font-size:32px!important}
+#root .cm-homepage .cm-service-card:nth-child(2)::after {animation:none!important}
+#root .cm-homepage .cm-approach {
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:40px!important;
+  padding:52px 7%!important;border:1px solid #fff7dd!important;border-radius:21px!important;
+  background-image:linear-gradient(#fff8ef77,#fff8ef77),url('/approach-banner-waves.webp')!important;
+  box-shadow:inset 0 1px 3px #fffdf4,0 8px 24px #ba71331f;
+}
+#root .cm-homepage .cm-approach::after {
+  display:block!important;content:"";position:absolute;inset:0;width:auto;height:auto;transform:none;
+  border:0;border-radius:inherit;box-shadow:none;pointer-events:none;z-index:0;
+  background:linear-gradient(90deg,transparent,#fffdf5,transparent) top center/85% 2px no-repeat,
+    linear-gradient(90deg,transparent,#fff5c4,transparent) bottom center/80% 2px no-repeat;
+}
+#root .cm-homepage .cm-approach-title {padding:0}
+#root .cm-homepage .cm-approach-title h2 {font-size:clamp(45px,5vw,74px)!important;line-height:1.08!important;font-weight:600!important}
+#root .cm-homepage .cm-approach-body {border:0!important;padding:0!important}
+#root .cm-homepage .cm-approach-body>p {font-size:20px!important;line-height:1.65!important;max-width:450px!important}
+#root .cm-homepage .cm-proof-points {padding:28px 0 58px!important;margin-bottom:0!important}
+#root .cm-homepage .cm-approach-points {gap:20px!important}
+#root .cm-homepage .cm-approach-point {
+  position:relative;display:flex;gap:16px;padding:23px!important;border:1px solid #fff7dd!important;border-radius:16px;
+  background:radial-gradient(ellipse at top left,#fffdf4,transparent 70%),#fae9d7;
+  box-shadow:inset 0 1px 3px #fffdf4,0 6px 18px #ba71331a;
+}
+#root .cm-homepage .cm-approach-point::after {
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(90deg,transparent,#fffdf5,transparent) top center/85% 2px no-repeat,
+    linear-gradient(90deg,transparent,#fff5c4,transparent) bottom center/80% 2px no-repeat;
+}
+#root .cm-homepage .cm-point-copy strong {font-size:23px!important}
+#root .cm-homepage .cm-point-copy small {font-size:14px!important;line-height:1.5!important;color:#695044!important}
+#root:has(.cm-homepage) footer.cm-home-compact-footer {
+  background:#fffaf4;border-top:1px solid #e5d8cb;padding:14px 6vw;
+  color:#766b68;font:12px/1.6 Inter,Arial,sans-serif;text-align:center;
+}
+@media(max-width:900px){
+ #root .cm-homepage .cm-section-heading{display:block!important}
+ #root .cm-homepage .cm-section-heading>p{margin-top:12px!important}
+ #root .cm-homepage .cm-approach{grid-template-columns:1fr!important;gap:22px!important}
+}
+@media(max-width:620px){
+ #root .cm-homepage .cm-hero{background:linear-gradient(#f8e5d3,#fbefe4)!important}
+ #root .cm-homepage .cm-hero-art{
+   mask-image:linear-gradient(to bottom,transparent,#000 25%,#000 65%,transparent)!important;
+   -webkit-mask-image:linear-gradient(to bottom,transparent,#000 25%,#000 65%,transparent)!important;
+ }
+ #root .cm-homepage .cm-capabilities{padding-top:24px!important;padding-bottom:48px!important}
+ #root .cm-homepage .cm-service-grid{gap:28px!important}
+ #root .cm-homepage .cm-approach{padding:32px 24px!important}
+ #root .cm-homepage .cm-approach-body>p{font-size:17px!important}
+ #root .cm-homepage .cm-card-content h3{font-size:31px!important}
+ #root .cm-homepage .cm-proof-points{padding-bottom:32px!important}
+}
