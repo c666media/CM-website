@@ -252,11 +252,11 @@ header.header::after {
 }
 
 </style>
-<link rel="stylesheet" href="/assets/services-dropdown.css?v=2">
+<link rel="stylesheet" href="/assets/services-dropdown.css?v=5">
 <script defer src="/assets/services-dropdown.js?v=2"></script>
 </head>
 <body>
-<header class="header"><div class="nav"><a class="brand" href="/" aria-label="Corceptive Media home"><img src="/Corceptive_Media_Logo.png" width="43" height="43" alt="">Corceptive Media</a><button class="menu" type="button" aria-label="Toggle navigation" aria-controls="navlinks" aria-expanded="false">☰</button><nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="/">Home</a><details class="cm-services-menu"><summary>Services</summary><div class="cm-services-dropdown"><a href="/digitalmarketing/" aria-current="page">Digital Marketing</a><a href="/performancemarketing/">Performance Marketing</a></div></details><a href="/about">About</a><details class="cm-services-menu cm-careers-menu"><summary aria-label="Careers options"><a class="cm-careers-overview" href="/careers/">Careers</a></summary><div class="cm-services-dropdown"><a href="/careers/internships/">Internships</a><a href="/careers/projects/">Learnings &amp; Certification</a><a href="/careers/early-career/">Career Opportunities</a></div></details><a href="/contact">Contact</a></nav></div></header>
+<header class="header"><div class="nav"><a class="brand" href="/" aria-label="Corceptive Media home"><img src="/Corceptive_Media_Logo.png" width="43" height="43" alt="">Corceptive Media</a><button class="menu" type="button" aria-label="Toggle navigation" aria-controls="navlinks" aria-expanded="false">MENU</button><nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="/">Home</a><details class="cm-services-menu"><summary>Services</summary><div class="cm-services-dropdown"><a href="/digitalmarketing/" aria-current="page">Digital Marketing</a><a href="/performancemarketing/">Performance Marketing</a></div></details><a href="/about">About</a><details class="cm-services-menu cm-careers-menu"><summary aria-label="Careers options"><a class="cm-careers-overview" href="/careers/">Careers</a></summary><div class="cm-services-dropdown"><a href="/careers/internships/">Internships</a><a href="/careers/projects/">Learnings &amp; Certification</a><a href="/careers/early-career/">Career Opportunities</a></div></details><a href="/contact">Contact</a></nav></div></header>
 <main>
 <section class="hero" aria-labelledby="hero-title">
 <div class="hero-stage">
@@ -278,6 +278,6 @@ header.header::after {
 </div>
 </main>
 
-<script>const menu=document.querySelector('.menu'),nav=document.querySelector('#navlinks');function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{menu.setAttribute('aria-expanded',String(nav.classList.toggle('open')))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});</script>
+<script>const menu=document.querySelector('.menu'),nav=document.querySelector('#navlinks');function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='MENU'}menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'CLOSE':'MENU'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});</script>
 </body>
 </html>
