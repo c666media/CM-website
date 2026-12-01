@@ -1748,6 +1748,19 @@ body > header::after {
     .discovery-gold-frame .booking-button { transition: none; }
 }
 
+
+/* MOBILE — seamless featured card glow transition */
+@media (max-width: 760px) {
+    .featured-section {
+        position: relative;
+        z-index: 2;
+        overflow: visible;
+    }
+    .featured-section + .insights {
+        position: relative;
+        z-index: 1;
+    }
+}
 </style>
 </head>
 
