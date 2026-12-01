@@ -475,23 +475,78 @@ nav summary:hover {
     margin-bottom: 30px;
 }
 
+
 .filter {
-    border: 1px solid #e4ceba;
+    border: 1px solid #e3d3c1;
     border-radius: 30px;
-    background: rgba(255,255,255,.45);
-    color: #685951;
+
+    background: linear-gradient(
+        145deg,
+        #fffdf9,
+        #f7eade
+    );
+
+    color: #665349;
     padding: 10px 17px;
     font-size: 11px;
     font-weight: 700;
-    transition: all .2s ease;
+
+    box-shadow: inset 0 1px 1px #ffffff;
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        color .2s ease,
+        transform .2s ease;
 }
 
-.filter:hover,
+/* Active category — satin copper */
+
 .filter.active {
-    border-color: #aa633b;
-    background: #a55b34;
-    color: white;
+    background: linear-gradient(
+        115deg,
+        #a65431,
+        #c18854,
+        #a65431
+    );
+
+    border-color: #c18b5d;
+    color: #ffffff;
+
+    box-shadow:
+        inset 0 1px 2px #f4c99880;
 }
+
+/* Inactive category hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .filter:not(.active):hover {
+        border-color: #b98b65;
+        background: #fffaf3;
+        transform: translateY(-1px);
+    }
+
+}
+
+.filter:focus-visible {
+    outline: 2px solid #b77a50;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .filter {
+        transition: none;
+    }
+
+    .filter:not(.active):hover {
+        transform: none;
+    }
+
+}
+
 
 .article-grid {
     display: grid;
@@ -1098,7 +1153,6 @@ footer {
    MIND TO MARKET — PREMIUM GLASS CARDS
    ========================================= */
 
-/* Shared champagne-peach glass finish */
 
 .featured-card,
 .article-card {
@@ -1106,38 +1160,41 @@ footer {
     isolation: isolate;
     overflow: hidden;
 
-    border: 1px solid #fff8e9;
+    border: 1px solid #fffdf8;
 
     background:
         radial-gradient(
             ellipse at 10% 0%,
-            #fffdf4eb,
-            transparent 55%
+            #fffdf8e8,
+            transparent 60%
         ),
         radial-gradient(
             ellipse at 92% 100%,
-            #fceac8a6,
-            transparent 53%
+            #fff7e9b3,
+            transparent 55%
         ),
         linear-gradient(
             135deg,
-            #fff5e8d9,
-            #edc6a77d 65%,
-            #fff3ddc9
+            #fffaf4,
+            #f3e2d2 65%,
+            #fff7e9
         );
 
     box-shadow:
-        inset 0 1px 3px #fffdf5,
-        inset 0 -1px 4px #fff1d1,
-        0 5px 15px #a8784520,
-        0 0 12px #fff4d78c;
+        inset 0 1px 3px #fffdf8,
+        inset 0 -1px 3px #fff7e7,
+        0 4px 12px #a8784510;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    cursor: pointer;
 
     transition:
         transform .35s cubic-bezier(.2,.8,.2,1),
         box-shadow .35s ease,
         border-color .35s ease;
 }
-
 
 /* Thin illuminated glass borders */
 
@@ -1218,10 +1275,11 @@ footer {
         border-color: #fffdf4;
 
         box-shadow:
-            inset 0 1px 4px #ffffff,
-            inset 0 -2px 7px #fff1cb,
-            0 12px 27px #b1784533,
-            0 0 17px #fff1ce;
+    inset 0 1px 4px #ffffff,
+    inset 0 -2px 4px #fff5dd,
+    0 10px 24px #b1784529,
+    0 0 12px #fff4d9;
+        
     }
 
 
@@ -1297,6 +1355,82 @@ footer {
 
     .featured-card::before {
         display: none;
+    }
+
+}
+
+    
+/* =========================================
+   ARTICLE ALIGNMENT AND FULL CARD LINKS
+   ========================================= */
+
+/* Equal-height article cards within each row */
+
+.article-grid {
+    align-items: stretch;
+}
+
+.article-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.article-card[hidden] {
+    display: none;
+}
+
+.article-art {
+    flex-shrink: 0;
+}
+
+.article-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    align-items: flex-start;
+}
+
+/* Align Read Insight links */
+
+.article-body .read-link {
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+/* Extend existing article links across entire cards */
+
+.featured-card .read-link,
+.article-card .read-link {
+    position: static;
+}
+
+/* Prevent the CTA transform from restricting
+   the full-card clickable area */
+
+.featured-card:hover .read-link,
+.article-card:hover .read-link {
+    transform: none;
+}
+
+/* Full-card clickable overlay */
+
+.featured-card .read-link::after,
+.article-card .read-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border-radius: inherit;
+    cursor: pointer;
+}
+
+/* Highlight link on card hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .featured-card:hover .read-link,
+    .article-card:hover .read-link {
+        color: #8d4428;
     }
 
 }
