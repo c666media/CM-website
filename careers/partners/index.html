@@ -107,14 +107,56 @@ body:has(main[data-category="partners"]) .career-catalogue-footer{background:#ff
 }
 @media(prefers-reduced-motion:reduce){main[data-category="partners"] .partner-card,main[data-category="partners"] .btn{transition:none!important;transform:none!important}}
 </style>
+<style>
+/* Approved Partnerships hero and readable type */
+body:has(main[data-category="partners"]){background:#fbefe4}
+main[data-category="partners"] .hero{min-height:clamp(570px,42vw,760px);padding:140px 0 100px;background:#f6d4ba}
+main[data-category="partners"] .hero::before{background-image:url('/careers/partners/partnership-hero.webp'),url('/careers/career-hero.webp');background-size:cover;background-position:center center;mask-image:none;-webkit-mask-image:none}
+main[data-category="partners"] .hero::after{background:linear-gradient(to bottom,transparent 65%,#fbefe4 100%),linear-gradient(90deg,#fff3e14d,transparent 60%);height:auto}
+main[data-category="partners"] .hero-grid{display:block}
+main[data-category="partners"] .hero-copy{width:min(48%,680px);padding:0;margin:0 0 0 3%;max-width:none}
+main[data-category="partners"] .hero h1{font-size:clamp(42px,4.4vw,72px);line-height:1.12;letter-spacing:-.04em;max-width:none}
+main[data-category="partners"] .hero-copy>p{font-size:clamp(17px,1.25vw,20px);line-height:1.65;max-width:55ch}
+main[data-category="partners"] .hero-actions{margin-top:25px}
+main[data-category="partners"] .eyebrow{font-size:12px;letter-spacing:.16em}
+main[data-category="partners"] .btn{font-size:13px!important;min-height:48px}
+main[data-category="partners"] .section.partner-process{background:#fbefe4;padding:12px 0 52px;border:0}
+main[data-category="partners"] .partner-process .section-head{max-width:none;margin-bottom:28px}
+main[data-category="partners"] .section-head h2{font-size:clamp(32px,3.2vw,48px)}
+main[data-category="partners"] .steps{gap:24px}
+main[data-category="partners"] .step{display:flex;gap:22px;align-items:flex-start;padding:26px;min-height:180px;border:1px solid #fff7dd}
+main[data-category="partners"] .step-num{flex:none;font:400 38px/1.1 'Libre Baskerville',Georgia,serif;color:#a85423;border-right:1px solid #dfbfa4;padding:4px 18px 4px 0}
+main[data-category="partners"] .step h3{margin:0 0 10px}
+main[data-category="partners"] .step p,main[data-category="partners"] .partner-card p,main[data-category="partners"] .section-head p,main[data-category="partners"] .form-copy p{font-size:16px;line-height:1.7}
+main[data-category="partners"] .partner-card h3,main[data-category="partners"] .step h3{font-size:clamp(21px,1.6vw,27px)}
+main[data-category="partners"] .trust-item{font-size:12px}
+main[data-category="partners"] .trust-item b{font-size:25px}
+main[data-category="partners"] .field label{font-size:13px;letter-spacing:.04em}
+main[data-category="partners"] .field input,main[data-category="partners"] .field select,main[data-category="partners"] .field textarea{font-size:16px;min-height:46px}
+main[data-category="partners"] .field-hint,main[data-category="partners"] .fine,main[data-category="partners"] .form-note{font-size:13px}
+body:has(main[data-category="partners"]) .career-catalogue-footer .foot{font-size:12px}
+@media(max-width:1000px){main[data-category="partners"] .steps{grid-template-columns:1fr}main[data-category="partners"] .step{min-height:0}}
+@media(max-width:767px){
+ main[data-category="partners"] .hero{min-height:0;padding:108px 0 290px;display:block}
+ main[data-category="partners"] .hero-copy{width:100%;margin:0;padding:0}
+ main[data-category="partners"] .hero h1{font-size:clamp(34px,7vw,48px)}
+ main[data-category="partners"] .hero-copy>p{font-size:16px}
+ main[data-category="partners"] .hero::before{height:auto;background-size:auto 310px,auto 310px;background-repeat:no-repeat;background-position:76% bottom;background-color:#f6d4ba}
+ main[data-category="partners"] .hero::after{height:auto;background:linear-gradient(to bottom,transparent 70%,#fbefe4 100%)}
+ main[data-category="partners"] .section.partner-process{padding:12px 0 36px}
+ main[data-category="partners"] .step{gap:15px;padding:22px}
+ main[data-category="partners"] .step-num{font-size:30px;padding-right:14px}
+}
+</style>
 </head>
 <body>
 <header class="cm-careers-header"><div class="nav"><a class="brand" href="/" aria-label="Corceptive Media home"><img src="/Corceptive_Media_Logo.png" alt=""><span>Corceptive Media</span></a><button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button><nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="/">Home</a><details class="cm-services-menu"><summary>Services</summary><div class="cm-services-dropdown"><a href="/digitalmarketing/">Digital Marketing</a><a href="/performancemarketing/">Performance Marketing</a></div></details><a href="/about">About</a><details class="cm-services-menu cm-careers-menu"><summary aria-label="Careers options"><a class="cm-careers-overview" href="/careers/">Careers</a></summary><div class="cm-services-dropdown"><a href="/careers/internships/">Internships</a><a href="/careers/projects/">Learnings &amp; Certification</a><a href="/careers/early-career/">Career Opportunities</a></div></details><a href="/contact">Contact</a></nav></div></header>
 <main data-category="partners">
 <section class="hero"><div class="wrap hero-grid">
-<div class="hero-copy"><div class="eyebrow">Partnerships · Corceptive Media</div><h1>Good partnerships<br>create <em>better outcomes.</em></h1><p>We collaborate with institutions, training organisations and businesses to create meaningful professional opportunities, practical project experience and stronger pathways into work.</p><p>Whether you work with students, early-career talent or employers, let's explore where our goals align.</p><div class="hero-actions actions"><a class="btn btn-primary" href="#enquire">Discuss a partnership <span>↗</span></a><a class="btn btn-outline secondary" href="#partnership-models">Explore collaboration models</a></div></div>
-<aside class="hero-panel"><div class="panel-kicker">A practical way to collaborate</div><h2>From introduction to impact.</h2><div class="path"><span class="path-num">01</span><div><strong>Tell us about your organisation</strong><small>Your audience, services and the outcomes you want to create.</small></div></div><div class="path"><span class="path-num">02</span><div><strong>Identify a shared opportunity</strong><small>We discuss audience fit, delivery, responsibilities and commercial terms.</small></div></div><div class="path"><span class="path-num">03</span><div><strong>Agree a way forward</strong><small>If there is a fit, we define the pilot, operating process and next steps.</small></div></div></aside>
+<div class="hero-copy"><div class="eyebrow">Careers / Partnerships</div><h1>Better together.<br><em>Greater impact.</em></h1><p>We collaborate with institutions, training organisations and businesses to create practical experience, professional opportunities and meaningful career pathways.</p><div class="hero-actions actions"><a class="btn btn-primary" href="#enquire">Discuss a partnership <span>↗</span></a><a class="btn btn-outline secondary" href="#partnership-models">Explore collaborations</a></div></div>
+
 </div></section>
+<section class="section partner-process" id="how-it-works"><div class="wrap"><div class="section-head"><div class="eyebrow">A practical way to collaborate</div><h2>From introduction to impact.</h2></div><div class="steps"><article class="step"><div class="step-num">01</div><div><h3>Tell us about your organisation</h3><p>Your audience, services and the outcomes you want to create.</p></div></article><article class="step"><div class="step-num">02</div><div><h3>Identify a shared opportunity</h3><p>We discuss audience fit, delivery, responsibilities and commercial terms.</p></div></article><article class="step"><div class="step-num">03</div><div><h3>Agree a way forward</h3><p>We define the pilot, operating process and next steps.</p></div></article></div></div></section>
 <section class="trust"><div class="wrap trust-row"><div class="trust-item"><b>Education</b>Institution & campus networks</div><div class="trust-item"><b>Employability</b>Skills & practical experience</div><div class="trust-item"><b>Business</b>Projects & talent pathways</div></div></section>
 <section class="section content" id="partnership-models"><div class="wrap"><div class="section-head"><div class="eyebrow">Who we collaborate with</div><h2>Different strengths. Shared ambition.</h2><p>We are open to conversations with organisations that can help people access practical experience—and with businesses that can contribute meaningful projects or opportunities.</p></div>
 <div class="partner-grid">
@@ -125,11 +167,7 @@ body:has(main[data-category="partners"]) .career-catalogue-footer{background:#ff
 <article class="partner-card"><div class="partner-icon">05</div><h3>Professional communities</h3><p>Work with associations, networks and communities to reach relevant audiences and create useful learning or career-development initiatives.</p></article>
 <article class="partner-card"><div class="partner-icon">06</div><h3>Channel & referral partners</h3><p>Explore audience-sharing, referral or co-marketing arrangements where there is a clear mutual benefit and a transparent process.</p></article>
 </div></div></section>
-<section class="section how" id="how-it-works"><div class="wrap"><div class="section-head"><div class="eyebrow">A clear starting point</div><h2>How a partnership takes shape.</h2><p>We start with fit and clarity—not a one-size-fits-all package.</p></div><div class="steps">
-<div class="step"><div class="step-num">01</div><h3>Understand the fit</h3><p>We learn about your organisation, the people you serve and what you would like the partnership to achieve.</p></div>
-<div class="step"><div class="step-num">02</div><h3>Shape the model</h3><p>We map the audience, responsibilities, delivery approach, timelines and—where relevant—commercial or revenue-sharing terms.</p></div>
-<div class="step"><div class="step-num">03</div><h3>Start with a pilot</h3><p>Where appropriate, we recommend a focused first initiative, review what works and agree how to scale it.</p></div>
-</div></div></section>
+
 <section class="section form-section" id="enquire"><div class="wrap form-layout">
 <div class="form-copy"><div class="eyebrow">Let's explore a fit</div><h2>Tell us what you have in mind.</h2><p>Share a few details and our team can understand the opportunity before arranging a conversation. You do not need a fully formed proposal to get in touch.</p><div class="form-note"><strong>What happens next?</strong><br>We review your enquiry, identify the relevant collaboration route and follow up if there is a potential fit. Submitting this form does not create a partnership or commit either party to commercial terms.</div></div>
 <form class="form" id="partnership-form"><h3>Partnership enquiry</h3><div class="fields">
