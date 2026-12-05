@@ -94,6 +94,56 @@
       '">View opportunity <b>↗</b></a></article>';
 }
 
+
+  // Search only the titles of the already published listings.
+  var search = root.querySelector('#career-search');
+  var clear = root.querySelector('#career-search-clear');
+  var allItems = null;
+
+  function normalize(value) {
+    return String(value == null ? '' : value).normalize('NFKC').toLowerCase();
+  }
+
+  function renderResults() {
+    if (allItems === null) return;
+    var terms = normalize(search ? search.value : '').trim().split(/[\s,]+/).filter(Boolean);
+    if (clear) clear.hidden = !search.value;
+    if (!allItems.length) {
+      showEmpty();
+      return;
+    }
+    var matching = allItems.filter(function (item) {
+      var title = normalize(item.title || 'Opportunity');
+      return terms.every(function (term) { return title.indexOf(term) !== -1; });
+    });
+    info.textContent = terms.length
+      ? matching.length + ' of ' + allItems.length + ' opportunities found'
+      : allItems.length + ' published ' + (allItems.length === 1 ? 'opportunity' : 'opportunities');
+    list.innerHTML = matching.length ? matching.map(card).join('') :
+      '<div class="empty"><div class="empty-mark" aria-hidden="true">⌕</div><h2>No matching opportunities.</h2><p>Try a different keyword or clear your search to view all listings.</p><button type="button" class="btn career-search-reset">Clear search</button></div>';
+  }
+
+  function resetSearch() {
+    if (!search) return;
+    search.value = '';
+    renderResults();
+    search.focus();
+  }
+
+  if (search) {
+    search.addEventListener('input', renderResults);
+    search.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && search.value) {
+        event.preventDefault();
+        resetSearch();
+      }
+    });
+    if (clear) clear.addEventListener('click', resetSearch);
+    list.addEventListener('click', function (event) {
+      if (event.target.closest('.career-search-reset')) resetSearch();
+    });
+  }
+
   function load() {
     var callback = 'cmCareerCatalogueCallback';
     var script = document.createElement('script');
@@ -133,14 +183,9 @@
         return;
       }
 
-      if (!response.items.length) {
-        showEmpty();
-        return;
-      }
-
-      info.textContent = response.items.length + ' published ' +
-        (response.items.length === 1 ? 'opportunity' : 'opportunities');
-      list.innerHTML = response.items.map(card).join('');
+      allItems = response.items.slice();
+      if (search) search.disabled = false;
+      renderResults();
       console.info('[Corceptive Careers] Loaded ' + response.items.length + ' ' + type + ' listing(s).');
     };
 
