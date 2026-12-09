@@ -692,7 +692,7 @@ ${image ? `
 
                             <h3>Discover your next move.</h3>
 
-                            <p>$99 USD · 45 minutes</p>
+                            <p>$55 USD · 45 minutes</p>
 
                             <a class="booking-button"
                                href="${BASE}#discovery">
