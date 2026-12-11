@@ -11,18 +11,6 @@
   box-shadow:0 0 0 1px rgba(238,126,65,.28),
     0 0 18px rgba(244,105,43,.22),
     0 -6px 17px -7px rgba(244,105,43,.22),
-    0 14px 27px -10px rgba(244,105,43,.32);
+    0 18px 30px -17px rgba(244,105,43,.45);
 }
-.panel::before,.panel::after {
-  content:"";position:absolute;pointer-events:none;z-index:-1;
-}
-.panel::before {
-  inset:-9px -7px -17px;border-radius:22px;
-  background:radial-gradient(ellipse at 50% 70%,rgba(244,105,43,.2) 0%,rgba(244,105,43,.13) 42%,rgba(244,105,43,.05) 68%,transparent 84%);
-  filter:blur(15px);opacity:.95;
-}
-.panel::after {
-  left:2%;right:2%;height:88px;bottom:-46px;border-radius:50%;
-  background:radial-gradient(ellipse at center,rgba(244,105,43,.62) 0%,rgba(244,105,43,.4) 30%,rgba(244,105,43,.2) 54%,rgba(244,105,43,.08) 70%,transparent 86%);
-  filter:blur(18px);
-}
+/* Keep illumination outside the card; no orange overlay on its interior. */
