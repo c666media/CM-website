@@ -1,6 +1,6 @@
 'use strict';
 // Set only after the standalone Apps Script web app is deployed and tested.
-const API = '';
+const API = 'https://script.google.com/macros/s/AKfycbxf9bDnLjiHS0oM0B_NsYqS_RtEmOGBPpcMeIrSlrdjzK02DiggBYs_U6VQONEmCYl4fg/exec';
 const form=document.getElementById('lookup'), input=document.getElementById('certificate'), button=document.getElementById('submit'), result=document.getElementById('result');
 const pattern=/^CM-[0-9]{4}-[A-Z0-9]{8}$/;
 const fields={certificateId:'Certificate ID',recipientName:'Issued to',credentialType:'Credential',programme:'Designation / Programme',department:'Department',startDate:'Start date',endDate:'End date',issueDate:'Issue date',expiryDate:'Expiry date',issuer:'Issued by'};
