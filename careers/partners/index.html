@@ -453,10 +453,10 @@ main[data-category="partners"] .section.partner-process {
       const result = await response.json();
       if (!response.ok || result.success !== true) throw new Error('Submission was not accepted');
       form.reset();
-      notice.textContent = 'Thank you. Your partnership enquiry has been sent to teams@corceptivemedia.com. Our team will review it and get back to you.';
+      notice.textContent = 'Thank you. Your partnership enquiry has been sent to support@corceptivemedia.com. Our team will review it and get back to you.';
       notice.hidden = false;
     } catch (error) {
-      notice.textContent = 'We could not send your enquiry just now. Please try again or email teams@corceptivemedia.com.';
+      notice.textContent = 'We could not send your enquiry just now. Please try again or email support@corceptivemedia.com.';
       notice.hidden = false;
     } finally {
       submit.disabled = false;

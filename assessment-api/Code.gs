@@ -16,7 +16,7 @@ function assessmentRows_(){
  const fee=Number(r.assessment_fee),currency=String(r.currency).trim().toUpperCase();
  o.currency=/^[A-Z]{3}$/.test(currency)&&['USD','INR','GBP','EUR','AED','CAD','AUD','SGD'].includes(currency)?currency:'';
  o.assessment_fee=String(r.assessment_fee).trim()&&Number.isFinite(fee)&&fee>0&&o.currency?fee:null;
- o.registration_email=/^[A-Za-z0-9._%+-]+@corceptivemedia\.com$/i.test(o.registration_email)?o.registration_email:'teams@corceptivemedia.com';
+ o.registration_email=/^[A-Za-z0-9._%+-]+@corceptivemedia\.com$/i.test(o.registration_email)?o.registration_email:'support@corceptivemedia.com';
  const url=assessmentPayment_(r.payment_url);o.payment_enabled=o.status==='Open'&&assessmentBool_(r.payment_enabled)&&o.assessment_fee!==null&&!!url;o.payment_url=o.payment_enabled?url:'';
  return o;
  }).sort((a,b)=>Number(b.featured)-Number(a.featured)||a.display_order-b.display_order||a.title.localeCompare(b.title));
