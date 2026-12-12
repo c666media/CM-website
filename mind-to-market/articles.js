@@ -179,7 +179,6 @@
         if (!grid) return;
         const filters = document.querySelectorAll('.filters .filter[data-filter]');
         const featuredSection = document.querySelector('.featured-section');
-        const search = document.getElementById('mtm-search');
         const count = document.getElementById('mtm-count');
         const more = document.getElementById('mtm-more');
         const controls = document.getElementById('mtm-controls');
@@ -197,17 +196,13 @@
             return [...new Map([featured, ...items].filter(x => x && x.slug).map(x => [x.slug, x])).values()]
                 .sort((a,b) => dateValue(b) - dateValue(a));
         }
-        function query() {
-            return search.value.trim().toLowerCase();
-        }
         function matches(item) {
-            return (selected === 'all' || categories[item.category] === selected) &&
-                (!query() || [item.title,item.excerpt,item.category].join(' ').toLowerCase().includes(query()));
+            return selected === 'all' || categories[item.category] === selected;
         }
         function filtered() {
             // On the default view the featured article has its own card.
-            // On a search or category view include it in results and hide the feature.
-            const browsing = selected !== 'all' || !!query();
+            // On a category view include it in results and hide the feature.
+            const browsing = selected !== 'all';
             if (featuredSection) featuredSection.hidden = browsing || !featured;
             return pool().filter(item => matches(item) && (browsing || !featured || item.slug !== featured.slug));
         }
@@ -217,7 +212,7 @@
             const shown = results.slice(0,limit);
             const previous = append ? grid.querySelectorAll('.article-card').length : 0;
             if (!shown.length) {
-                grid.innerHTML = '<p class="cms-message">No matching perspectives. Try a different search or category.</p>';
+                grid.innerHTML = '<p class="cms-message">No matching perspectives. Try a different category.</p>';
             } else if (append && previous > 0 && previous <= shown.length) {
                 grid.insertAdjacentHTML('beforeend',shown.slice(previous).map(renderCard).join(''));
             } else {
@@ -238,7 +233,6 @@
                 reset();
             });
         });
-        search.addEventListener('input',reset);
         more.addEventListener('click',() => { limit += batch(); applyFilter(true); });
         const resize = () => { if (ready) reset(); };
         if (mobile.addEventListener) mobile.addEventListener('change',resize);
@@ -248,7 +242,6 @@
             featured = response.featured || null;
             renderFeatured(featured);
             ready = true;
-            search.disabled = false;
             controls.hidden = false;
             reset();
         },() => {
