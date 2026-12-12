@@ -1723,7 +1723,11 @@ body .op-card.assessments p{flex:0 1 auto!important;max-width:510px!important;fo
 body .op-card.assessments .op-image{height:100%!important;min-height:245px!important;aspect-ratio:auto!important;align-self:stretch!important}
 body .op-card.assessments .op-image-clip{height:100%!important;aspect-ratio:auto!important;border-radius:0 16px 16px 0!important}
 body .op-card.assessments .op-image-clip img{object-fit:cover!important;object-position:center!important}
+/* Feather the trophy image into the existing champagne card surface. */
+body .op-card.assessments .op-image{background:transparent!important}
+body .op-card.assessments .op-image-clip{-webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.22) 8%,rgba(0,0,0,.75) 22%,#000 40%);mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.22) 8%,rgba(0,0,0,.75) 22%,#000 40%)}
 body .op-card.assessments .op-image:after{content:none!important;display:none!important}
+@media(max-width:640px){body .op-card.assessments .op-image-clip{-webkit-mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.7) 18%,#000 36%);mask-image:linear-gradient(to top,transparent 0%,rgba(0,0,0,.7) 18%,#000 36%)}}
 body .assessment-card-cta{display:inline-flex;align-items:center;gap:12px;margin-top:20px;color:#b95c13;font-family:Manrope,Arial,sans-serif;font-size:13px;font-weight:700}
 body .assessment-card-cta span{font-size:25px;line-height:1;transition:transform .28s ease}
 body .op-card.assessments:hover .assessment-card-cta span{transform:translateX(5px)}
