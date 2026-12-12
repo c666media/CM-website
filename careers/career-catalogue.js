@@ -64,6 +64,13 @@
     list.innerHTML = '<div class="empty"><div class="empty-mark">!</div><h2>We couldn’t load the opportunities.</h2><p>' + esc(message || 'Please refresh the page shortly. You can also contact our team for assistance.') + '</p><a class="btn" href="/contact">Contact our team ↗</a></div>';
   }
 
+  function programmeFee(item) {
+    if (type === 'early-career') return '';
+    var amount = Number(item.programme_fee), currency = String(item.currency || '').trim().toUpperCase();
+    if (!(amount > 0) || !Number.isFinite(amount) || !/^[A-Z]{3}$/.test(currency)) return '';
+    try { return new Intl.NumberFormat('en', {style:'currency',currency:currency,currencyDisplay:'code'}).format(amount); } catch (_) { return ''; }
+  }
+
   function chips(item) {
     var keys = type === 'internships'
       ? ['duration', 'work_mode', 'location']
@@ -84,6 +91,8 @@
     var description = item.short_description || 'View the full listing for more information.';
     var status = item.effective_status || 'Open';
     var tags = chips(item);
+    var fee = programmeFee(item);
+    if (fee) tags.push('Programme fee: ' + fee);
 
     return '<article class="listing"><div class="listing-top"><span class="status">' + esc(status) +
       '</span></div><h2>' + esc(title) + '</h2><p>' + esc(description) +
