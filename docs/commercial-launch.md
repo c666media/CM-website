@@ -4,11 +4,11 @@ All public CTAs are enquiries, not checkout, acceptance or enrollment. Existing 
 
 ## Before paid launch
 - Approve prices, delivery capacity, dates, terms, refund policy and assessor assignments.
-- Proposed pricing for internal review only: assessment INR 999; guided project INR 2,499; cohort INR 4,999; institutional pilot up to 10 candidates INR 9,999; marketing audit INR 14,999. Validate delivery costs and margin first.
+- Assessment and programme fees come from the Careers CMS. Custom institutional and agency services are quoted privately by email; do not publish unapproved package prices.
 - Prepare actual assessment briefs, scoring rubrics, passing threshold, identity/originality checks, accommodations, review and reassessment policy. No claim of statutory accreditation.
 - Collect authorized case study evidence and learner consent. No simulated projects described as employment.
 - Confirm existing contact and partnership form delivery with controlled tests. Keep submissions private; do not use public upload or expose registry records.
-- When payments are restored, integrate merchant-approved checkout and server-side confirmation; separate paid enrollment from careers applications.
+- Send assessment and programme payment instructions privately by email after confirming fees and availability; no public checkout or automatic issuance. Existing Discovery Call is an explicit exception.
 - Analytics: configure an approved property and consent rules before adding external trackers. Measure offer views, enquiry clicks, accepted enquiries, qualified leads and revenue separately. Do not treat clicks as conversions.
 
 ## Manual pilot workflow
