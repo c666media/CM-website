@@ -177,7 +177,7 @@
     function initialiseCatalogue() {
         const grid = document.querySelector('.article-grid');
         if (!grid) return;
-        const filters = document.querySelectorAll('.filter');
+        const filters = document.querySelectorAll('.filters .filter[data-filter]');
         const featuredSection = document.querySelector('.featured-section');
         const search = document.getElementById('mtm-search');
         const count = document.getElementById('mtm-count');
