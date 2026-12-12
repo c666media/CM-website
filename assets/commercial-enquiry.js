@@ -1,0 +1,1 @@
+(function(){'use strict';var field=document.getElementById('message');if(!field||field.value)return;var interest=new URLSearchParams(window.location.search).get('interest');if(!interest)return;interest=interest.trim().slice(0,120);if(!interest)return;field.value='I am interested in '+interest+'.\n\n';})();
