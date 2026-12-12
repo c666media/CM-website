@@ -175,100 +175,85 @@
     }
 
     function initialiseCatalogue() {
-
-        const grid =
-            document.querySelector('.article-grid');
-
+        const grid = document.querySelector('.article-grid');
         if (!grid) return;
+        const filters = document.querySelectorAll('.filter');
+        const featuredSection = document.querySelector('.featured-section');
+        const search = document.getElementById('mtm-search');
+        const count = document.getElementById('mtm-count');
+        const more = document.getElementById('mtm-more');
+        const controls = document.getElementById('mtm-controls');
+        const mobile = window.matchMedia('(max-width: 760px)');
+        const batch = () => mobile.matches ? 9 : 18;
+        let items = [], featured = null, selected = 'all', limit = batch(), ready = false;
+        if (featuredSection) featuredSection.hidden = true;
+        grid.innerHTML = '<p class="cms-message">Loading perspectives...</p>';
 
-        const filters =
-            document.querySelectorAll('.filter');
-
-        const featuredSection =
-            document.querySelector('.featured-section');
-
-        let items = [];
-        let featured = null;
-        let selected = 'all';
-
-        if (featuredSection) {
-            featuredSection.hidden = true;
+        function dateValue(item) {
+            const d = Date.parse(item.publish_date || '');
+            return Number.isFinite(d) ? d : -Infinity;
         }
-
-        grid.innerHTML =
-            '<p class="cms-message">Loading perspectives...</p>';
-
-        function applyFilter() {
-
-           const pool = [...new Map(
-    [featured, ...items]
-        .filter(Boolean)
-        .map(item => [item.slug, item])
-).values()];
-
-            const filtered = pool.filter(item =>
-                selected === 'all' ||
-                categories[item.category] === selected
-            );
-
-            if (!filtered.length) {
-                grid.innerHTML =
-                    '<p class="cms-message">' +
-                    'New perspectives are coming soon.' +
-                    '</p>';
-                return;
+        function pool() {
+            return [...new Map([featured, ...items].filter(x => x && x.slug).map(x => [x.slug, x])).values()]
+                .sort((a,b) => dateValue(b) - dateValue(a));
+        }
+        function query() {
+            return search.value.trim().toLowerCase();
+        }
+        function matches(item) {
+            return (selected === 'all' || categories[item.category] === selected) &&
+                (!query() || [item.title,item.excerpt,item.category].join(' ').toLowerCase().includes(query()));
+        }
+        function filtered() {
+            // On the default view the featured article has its own card.
+            // On a search or category view include it in results and hide the feature.
+            const browsing = selected !== 'all' || !!query();
+            if (featuredSection) featuredSection.hidden = browsing || !featured;
+            return pool().filter(item => matches(item) && (browsing || !featured || item.slug !== featured.slug));
+        }
+        function applyFilter(append = false) {
+            if (!ready) return;
+            const results = filtered();
+            const shown = results.slice(0,limit);
+            const previous = append ? grid.querySelectorAll('.article-card').length : 0;
+            if (!shown.length) {
+                grid.innerHTML = '<p class="cms-message">No matching perspectives. Try a different search or category.</p>';
+            } else if (append && previous > 0 && previous <= shown.length) {
+                grid.insertAdjacentHTML('beforeend',shown.slice(previous).map(renderCard).join(''));
+            } else {
+                grid.innerHTML = shown.map(renderCard).join('');
             }
-
-            grid.innerHTML =
-                filtered.map(renderCard).join('');
+            count.textContent = shown.length ? 'Showing 1–' + shown.length + ' of ' + results.length + ' articles' : '0 articles';
+            more.hidden = shown.length >= results.length;
+            if (append && more.hidden) count.focus({preventScroll:true});
         }
-
+        function reset() { limit = batch(); applyFilter(); }
         filters.forEach(button => {
-
             button.addEventListener('click', () => {
-
                 filters.forEach(filter => {
-                    filter.classList.remove('active');
-                    filter.setAttribute(
-                        'aria-pressed', 'false'
-                    );
+                    filter.classList.toggle('active',filter === button);
+                    filter.setAttribute('aria-pressed',String(filter === button));
                 });
-
-                button.classList.add('active');
-
-                button.setAttribute(
-                    'aria-pressed', 'true'
-                );
-
                 selected = button.dataset.filter;
-
-                applyFilter();
+                reset();
             });
         });
-
-        loadAPI(
-            { action: 'list' },
-
-            response => {
-
-                items = Array.isArray(response.items)
-                    ? response.items
-                    : [];
-
-                featured = response.featured || null;
-
-                renderFeatured(featured);
-                applyFilter();
-            },
-
-            () => {
-                grid.innerHTML =
-                    '<p class="cms-message">' +
-                    'Unable to load articles. ' +
-                    'Please refresh the page.' +
-                    '</p>';
-            }
-        );
+        search.addEventListener('input',reset);
+        more.addEventListener('click',() => { limit += batch(); applyFilter(true); });
+        const resize = () => { if (ready) reset(); };
+        if (mobile.addEventListener) mobile.addEventListener('change',resize);
+        else mobile.addListener(resize);
+        loadAPI({action:'list'},response => {
+            items = Array.isArray(response.items) ? response.items : [];
+            featured = response.featured || null;
+            renderFeatured(featured);
+            ready = true;
+            search.disabled = false;
+            controls.hidden = false;
+            reset();
+        },() => {
+            grid.innerHTML = '<p class="cms-message">Unable to load articles. Please refresh the page.</p>';
+        });
     }
 
 
