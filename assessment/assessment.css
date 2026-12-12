@@ -1,0 +1,10 @@
+/* Assessment-only additions; existing Careers header, glass cards and responsive layout are reused. */
+main[data-category="assessments"] .assessment-filter{display:flex;align-items:center;gap:12px;margin:0 0 18px;flex-wrap:wrap;color:#59463d;font-size:13px}
+main[data-category="assessments"] .assessment-filter select{font:inherit;color:#4a1e2b;background:#fff8ed;border:1px solid #dfbfa4;border-radius:9px;padding:10px 14px;max-width:100%}
+main[data-category="assessments"] .assessment-featured{font-size:11px;color:#a85423;font-weight:700}
+main[data-category="assessments"] .listing .assessment-fee,main.career-detail .assessment-fee{font-weight:700;font-size:16px;color:#763c21;margin:16px 0}
+main.career-detail .assessment-pay{margin-top:12px;width:100%;font:inherit;font-weight:700;text-align:center}
+main.career-detail .assessment-pay:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+main.career-detail .assessment-text{white-space:pre-line}
+main[data-category="assessments"] .listing-link:focus-visible,main.career-detail .btn:focus-visible{outline:2px solid #a85423;outline-offset:4px}
+@media(max-width:680px){main[data-category="assessments"] .assessment-filter select{font-size:16px;min-width:180px}}
