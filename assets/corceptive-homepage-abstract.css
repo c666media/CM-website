@@ -1592,8 +1592,7 @@ body:has(.cm-contact-page) header {
 #root .cm-homepage .cm-card-content h3 {font-size:32px!important}
 #root .cm-homepage .cm-service-card:nth-child(2)::after {animation:none!important}
 #root .cm-homepage .cm-approach {
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:40px!important;
-  padding:52px 7%!important;border:1px solid #fff7dd!important;border-radius:21px!important;
+  border:1px solid #fff7dd!important;border-radius:21px!important;
   background-image:linear-gradient(#fff8ef77,#fff8ef77),url('/approach-banner-waves.webp')!important;
   box-shadow:inset 0 1px 3px #fffdf4,0 8px 24px #ba71331f;
 }
@@ -1603,10 +1602,6 @@ body:has(.cm-contact-page) header {
   background:linear-gradient(90deg,transparent,#fffdf5,transparent) top center/85% 2px no-repeat,
     linear-gradient(90deg,transparent,#fff5c4,transparent) bottom center/80% 2px no-repeat;
 }
-#root .cm-homepage .cm-approach-title {padding:0}
-#root .cm-homepage .cm-approach-title h2 {font-size:clamp(45px,5vw,74px)!important;line-height:1.08!important;font-weight:600!important}
-#root .cm-homepage .cm-approach-body {border:0!important;padding:0!important}
-#root .cm-homepage .cm-approach-body>p {font-size:20px!important;line-height:1.65!important;max-width:450px!important}
 #root .cm-homepage .cm-proof-points {padding:28px 0 58px!important;margin-bottom:0!important}
 #root .cm-homepage .cm-approach-points {gap:20px!important}
 #root .cm-homepage .cm-approach-point {
@@ -1628,7 +1623,6 @@ body:has(.cm-contact-page) header {
 @media(max-width:900px){
  #root .cm-homepage .cm-section-heading{display:block!important}
  #root .cm-homepage .cm-section-heading>p{margin-top:12px!important}
- #root .cm-homepage .cm-approach{grid-template-columns:1fr!important;gap:22px!important}
 }
 @media(max-width:620px){
  #root .cm-homepage .cm-hero{background:linear-gradient(#f8e5d3,#fbefe4)!important}
@@ -1638,8 +1632,6 @@ body:has(.cm-contact-page) header {
  }
  #root .cm-homepage .cm-capabilities{padding-top:24px!important;padding-bottom:48px!important}
  #root .cm-homepage .cm-service-grid{gap:28px!important}
- #root .cm-homepage .cm-approach{padding:32px 24px!important}
- #root .cm-homepage .cm-approach-body>p{font-size:17px!important}
  #root .cm-homepage .cm-card-content h3{font-size:31px!important}
  #root .cm-homepage .cm-proof-points{padding-bottom:32px!important}
 }
