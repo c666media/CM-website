@@ -116,6 +116,65 @@ def picture(key, title, category, cover):
         d.text((48,575),"CORCEPTIVEMEDIA.COM",font=ImageFont.truetype(SANS,15),fill="#78604d")
         im.save(target,format="JPEG",quality=90,optimize=True,progressive=False)
     return ORIGIN + "/assets/share/" + name
+
+def editorial_trial(key, title, cover):
+    source = local_cover(cover)
+    if not source:
+        return picture(key,title,"Mind to Market",cover)
+    # Trial restricted to one article. Original logo is composited, never redrawn.
+    from PIL import ImageFilter
+    logo_bytes = LOGO.read_bytes()
+    source_bytes = source.read_bytes()
+    serif = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
+    italic = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf"
+    digest = hashlib.sha256(b"editorial-trial-v1"+title.encode()+logo_bytes+source_bytes).hexdigest()[:12]
+    name = key+"-"+digest+".jpg"
+    ACTIVE_IMAGES.add(name)
+    target = IMAGE_DIR/name
+    if not target.exists():
+        im = Image.new("RGB",(1200,630))
+        d = ImageDraw.Draw(im)
+        for x in range(1200):
+            t=x/1199
+            color=tuple(round(a+(b-a)*t) for a,b in zip((255,248,237),(231,197,163)))
+            d.line((x,0,x,629),fill=color)
+        art = ImageOps.fit(Image.open(io.BytesIO(source_bytes)).convert("RGB"),(600,630),method=Image.Resampling.LANCZOS)
+        mask=Image.new("L",(600,630))
+        md=ImageDraw.Draw(mask)
+        for x in range(600):
+            t=min(1,x/155)
+            md.line((x,0,x,629),fill=round(255*t*t*(3-2*t)))
+        im.paste(art,(600,0),mask)
+        wave=Image.new("RGBA",im.size)
+        wd=ImageDraw.Draw(wave)
+        import math
+        for offset in (0,23):
+            points=[(x,round(548+36*math.sin(x/155)+offset-x*.035)) for x in range(0,680,3)]
+            wd.line(points,fill=(255,250,222,150),width=2)
+        im=Image.alpha_composite(im.convert("RGBA"),wave.filter(ImageFilter.GaussianBlur(5)))
+        im=Image.alpha_composite(im,wave)
+        logo=Image.open(io.BytesIO(logo_bytes)).convert("RGBA")
+        logo.thumbnail((64,64),Image.Resampling.LANCZOS)
+        im.alpha_composite(logo,(48,35))
+        d=ImageDraw.Draw(im)
+        d.text((124,49),"Corceptive Media",font=ImageFont.truetype(serif,30),fill="#4a1e2b")
+        d.text((50,136),"M I N D   T O   M A R K E T",font=ImageFont.truetype(SANS,16),fill="#a45c2c")
+        d.line((50,170,162,170),fill="#bc965d",width=2)
+        for size in range(58,29,-2):
+            font=ImageFont.truetype(serif,size)
+            lines=wrap(d,title,font,550)
+            step=round(size*1.20)
+            if len(lines)*step<=330: break
+        y=207
+        for i,line in enumerate(lines):
+            last=i==len(lines)-1
+            chosen=ImageFont.truetype(italic,size) if last else font
+            if d.textlength(line,font=chosen)>550: chosen=font
+            d.text((48,y),line,font=chosen,fill="#a75b27" if last else "#4a1e2b")
+            y+=step
+        im.convert("RGB").save(target,format="JPEG",quality=92,optimize=True)
+    return ORIGIN+"/assets/share/"+name
+
 def metadata(url,title,description,image,kind="website",extra=None):
     tags = [f'<link rel="canonical" href="{esc(url)}">']
     for k,v in {"og:type":kind,"og:site_name":"Corceptive Media","og:title":title,"og:description":description,"og:url":url,"og:image":image,"og:image:width":"1200","og:image:height":"630","og:image:type":"image/jpeg","og:image:alt":title}.items():
@@ -155,7 +214,7 @@ def main():
         title = str(item["title"])
         desc = str(item.get("excerpt") or "")
         url = ORIGIN+"/mind-to-market/article/"+quote(slug,safe="")+"/"
-        image = picture("article-"+slug,title,"Mind to Market",item.get("image_url"))
+        image = editorial_trial("article-"+slug,title,item.get("image_url")) if slug == "the-most-profitable-product-is-your-insecurity" else picture("article-"+slug,title,"Mind to Market",item.get("image_url"))
         write(folder/slug/"index.html",page(template,title,desc,url,image,"article",{"cm-article-slug":slug}))
     clean_old(folder,old_manifest(manifest,[]),article_items.keys())
     write(manifest,json.dumps(sorted(article_items),indent=2)+"\n")
