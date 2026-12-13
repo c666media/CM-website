@@ -6,7 +6,7 @@ import io
 import json
 import re
 from pathlib import Path
-from urllib.parse import urlencode, urlparse, unquote, urljoin
+from urllib.parse import urlencode, urlparse, unquote, urljoin, quote
 from urllib.request import Request, urlopen
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
@@ -62,7 +62,7 @@ def picture(key, title, category, cover):
     logo_bytes = LOGO.read_bytes()
     source_bytes = source.read_bytes() if source else b""
     digest = hashlib.sha256(b"cm-share-v2" + title.encode() + category.encode() + logo_bytes + source_bytes).hexdigest()[:12]
-    name = key + "-" + digest + ".jpg"
+    name = re.sub(r"[^A-Za-z0-9_-]", "-", key) + "-" + digest + ".jpg"
     target = IMAGE_DIR / name
     ACTIVE_IMAGES.add(name)
     if not target.exists():
@@ -117,7 +117,7 @@ def page(template,title,description,url,image,kind="website",extra=None):
     return template.replace("</head>",f'<meta name="description" content="{esc(description)}">\n'+metadata(url,title,description,image,kind,extra)+"\n</head>",1)
 def token(value):
     value = str(value or "")
-    if not re.fullmatch(r"[A-Za-z0-9-]{1,160}",value): raise ValueError("Invalid public ID: "+value)
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_&-]{0,159}",value): raise ValueError("Invalid public ID: "+value)
     return value
 def clean_old(folder, old_ids, active_ids):
     for name in set(old_ids)-set(active_ids):
@@ -140,7 +140,7 @@ def main():
     for slug,item in sorted(article_items.items()):
         title = str(item["title"])
         desc = str(item.get("excerpt") or "")
-        url = ORIGIN+"/mind-to-market/article/"+slug+"/"
+        url = ORIGIN+"/mind-to-market/article/"+quote(slug,safe="")+"/"
         image = picture("article-"+slug,title,"Mind to Market",item.get("image_url"))
         write(folder/slug/"index.html",page(template,title,desc,url,image,"article",{"cm-article-slug":slug}))
     clean_old(folder,old_manifest(manifest,[]),article_items.keys())
@@ -156,7 +156,7 @@ def main():
             ident = token(item.get("listing_id") or item.get("slug"))
             title = str(item.get("title") or "Opportunity")
             desc = str(item.get("short_description") or "")
-            url = ORIGIN+"/careers/opportunity/"+kind+"/"+ident+"/"
+            url = ORIGIN+"/careers/opportunity/"+kind+"/"+quote(ident,safe="")+"/"
             category = {"internships":"Internship opportunities","projects":"Learning & certifications","early-career":"Early-career opportunities"}[kind]
             image = picture("career-"+kind+"-"+ident,title,category,"/careers/career-hero.webp")
             write(folder/kind/ident/"index.html",page(template,title,desc,url,image,extra={"cm-listing-id":ident,"cm-listing-type":kind}))
@@ -172,7 +172,7 @@ def main():
         ident = token(item["assessment_id"])
         title = str(item["title"])
         desc = str(item.get("short_description") or "")
-        url = ORIGIN+"/assessment/detail/"+ident+"/"
+        url = ORIGIN+"/assessment/detail/"+quote(ident,safe="")+"/"
         image = picture("assessment-"+ident,title,"Skill Assessments","/skill-assessment-hero.webp")
         write(folder/ident/"index.html",page(template,title,desc,url,image,extra={"cm-assessment-id":ident}))
         ids.append(ident)
