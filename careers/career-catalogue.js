@@ -85,7 +85,20 @@
     }).slice(0, 4);
   }
 
- function card(item) {
+  // Social preview lookup must never block the live catalogue.
+  var shareIds = new Set();
+  function detailURL(id) {
+    return '/careers/opportunity/' + (shareIds.has(id)
+      ? encodeURIComponent(type) + '/' + encodeURIComponent(id) + '/'
+      : '?type=' + encodeURIComponent(type) + '&id=' + encodeURIComponent(id));
+  }
+  fetch('/careers/opportunity/share-index.json', {cache:'no-cache'})
+    .then(function(r){ return r.ok ? r.json() : {}; })
+    .then(function(data){
+      shareIds = new Set(Array.isArray(data[type]) ? data[type] : []);
+      if (allItems !== null) renderResults();
+    }).catch(function(){});
+  function card(item) {
     var id = item.listing_id || item.slug || '';
     var title = item.title || 'Opportunity';
     var description = item.short_description || 'View the full listing for more information.';
@@ -180,7 +193,7 @@
       showError(message);
     }
 
-    window[callback] = async function (response) {
+    window[callback] = function (response) {
       if (finished) return;
       finished = true;
       cleanup();
@@ -191,7 +204,6 @@
         return;
       }
 
-      await shareReady;
       allItems = response.items.slice();
       if (search) search.disabled = false;
       renderResults();
