@@ -118,19 +118,50 @@ def picture(key, title, category, cover):
     return ORIGIN + "/assets/share/" + name
 
 
-def metadata(url,title,description,image,kind="website",extra=None):
+
+def article_cover(key, cover):
+    """Publish artwork alone, preserving its proportions, with truthful image metadata."""
+    value = str(cover or "").strip()
+    source = local_cover(value) if value else None
+    if source is None and value:
+        u = urlparse(urljoin(ORIGIN + "/", value))
+        if u.scheme == "https" and u.netloc and u.netloc != urlparse(ORIGIN).netloc:
+            # External artwork is supplied by the CMS; do not invent its dimensions.
+            return u.geturl(), {}
+    if source is None:
+        print(f"::warning::Missing article cover for {key}; using journal hero")
+        source = local_cover("/mind-to-market/hero.webp")
+    if source is None:
+        return ORIGIN + "/Corceptive_Media_Logo.png", {}
+    raw = source.read_bytes()
+    digest = hashlib.sha256(b"cm-cover-only-v1" + raw).hexdigest()[:12]
+    name = key + "-cover-" + digest + ".jpg"
+    target = IMAGE_DIR / name
+    ACTIVE_IMAGES.add(name)
+    if not target.exists():
+        with Image.open(io.BytesIO(raw)) as original:
+            art = ImageOps.exif_transpose(original).convert("RGB")
+            art.thumbnail((1600,1600), Image.Resampling.LANCZOS)
+            art.save(target, format="JPEG", quality=93, optimize=True)
+    with Image.open(target) as art:
+        width, height = art.size
+    return ORIGIN + "/assets/share/" + name, {
+        "og:image:width":str(width), "og:image:height":str(height), "og:image:type":"image/jpeg"
+    }
+
+def metadata(url,title,description,image,kind="website",extra=None,image_info=None):
     tags = [f'<link rel="canonical" href="{esc(url)}">']
-    for k,v in {"og:type":kind,"og:site_name":"Corceptive Media","og:title":title,"og:description":description,"og:url":url,"og:image":image,"og:image:width":"1200","og:image:height":"630","og:image:type":"image/jpeg","og:image:alt":title}.items():
+    for k,v in {"og:type":kind,"og:site_name":"Corceptive Media","og:title":title,"og:description":description,"og:url":url,"og:image":image,**({"og:image:width":"1200","og:image:height":"630","og:image:type":"image/jpeg"} if image_info is None else image_info),"og:image:alt":title}.items():
         tags.append(f'<meta property="{k}" content="{esc(v)}">')
     for k,v in {"twitter:card":"summary_large_image","twitter:title":title,"twitter:description":description,"twitter:image":image,**(extra or {})}.items():
         tags.append(f'<meta name="{k}" content="{esc(v)}">')
     return "\n".join(tags)
-def page(template,title,description,url,image,kind="website",extra=None):
+def page(template,title,description,url,image,kind="website",extra=None,image_info=None):
     template = re.sub(r'<meta\s+(?:property|name)="(?:og:[^"]+|twitter:[^"]+|cm-(?:article-slug|listing-id|listing-type|assessment-id))"[^>]*>\s*','',template,flags=re.I)
     template = re.sub(r'<link\s+rel="canonical"[^>]*>\s*','',template,flags=re.I)
     template = re.sub(r'<meta\s+name="description"[^>]*>\s*','',template,flags=re.I)
     template = re.sub(r'<title>.*?</title>',lambda _:f'<title>{esc(title)} | Corceptive Media</title>',template,count=1,flags=re.S|re.I)
-    return template.replace("</head>",f'<meta name="description" content="{esc(description)}">\n'+metadata(url,title,description,image,kind,extra)+"\n</head>",1)
+    return template.replace("</head>",f'<meta name="description" content="{esc(description)}">\n'+metadata(url,title,description,image,kind,extra,image_info)+"\n</head>",1)
 def token(value):
     value = str(value or "")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_&-]{0,159}",value): raise ValueError("Invalid public ID: "+value)
@@ -157,8 +188,8 @@ def main():
         title = str(item["title"])
         desc = str(item.get("excerpt") or "")
         url = ORIGIN+"/mind-to-market/article/"+quote(slug,safe="")+"/"
-        image = picture("article-"+slug,title,"Mind to Market",item.get("image_url"))
-        write(folder/slug/"index.html",page(template,title,desc,url,image,"article",{"cm-article-slug":slug}))
+        image, image_info = article_cover("article-"+slug,item.get("image_url"))
+        write(folder/slug/"index.html",page(template,title,desc,url,image,"article",{"cm-article-slug":slug},image_info))
     clean_old(folder,old_manifest(manifest,[]),article_items.keys())
     write(manifest,json.dumps(sorted(article_items),indent=2)+"\n")
     folder = ROOT/"careers/opportunity"
