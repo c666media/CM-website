@@ -364,8 +364,8 @@ body header.cm-careers-header .menu{display:none!important;background:transparen
             var API = 'https://script.google.com/macros/s/AKfycbwN2yoH-MHqysBi1cJEYj_f1iKbkYgCDHmMvCkzgttRS0uDkLGopfIhR6oPuwZlhqDecQ/exec';
 
             var params = new URLSearchParams(location.search);
-            var type = params.get('type') || '';
-            var id = params.get('id') || '';
+            var type = document.querySelector('meta[name="cm-listing-type"]')?.content || params.get('type') || '';
+            var id = document.querySelector('meta[name="cm-listing-id"]')?.content || params.get('id') || '';
             var root = document.getElementById('root');
 
             function esc(v) {

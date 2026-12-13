@@ -98,8 +98,7 @@
       '</span></div><h2>' + esc(title) + '</h2><p>' + esc(description) +
       '</p><div class="chips">' + tags.map(function (tag) {
         return '<span>' + esc(tag) + '</span>';
-      }).join('') + '</div><a class="listing-link" href="../opportunity/?type=' +
-      encodeURIComponent(type) + '&id=' + encodeURIComponent(id) +
+      }).join('') + '</div><a class="listing-link" href="' + esc(detailURL(id)) +
       '">View opportunity <b>↗</b></a></article>';
 }
 
@@ -181,7 +180,7 @@
       showError(message);
     }
 
-    window[callback] = function (response) {
+    window[callback] = async function (response) {
       if (finished) return;
       finished = true;
       cleanup();
@@ -192,6 +191,7 @@
         return;
       }
 
+      await shareReady;
       allItems = response.items.slice();
       if (search) search.disabled = false;
       renderResults();
