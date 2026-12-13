@@ -58,6 +58,19 @@ def wrap(draw, title, font, width):
         else: line = trial
     if line: lines.append(line)
     return lines
+def approved_career_image(category):
+    # Fixed editorial artwork, outside the generated-image cleanup directory.
+    if category not in ("careers", "internships", "projects", "early-career"):
+        return None
+    asset = ROOT / "assets" / "social" / (category + ".jpg")
+    if not asset.is_file():
+        return None
+    with Image.open(asset) as image:
+        if image.format != "JPEG" or image.size != (1200, 630):
+            print(f"::warning::Invalid social artwork {asset}; retaining generated fallback")
+            return None
+    return ORIGIN + "/assets/social/" + asset.name
+
 def picture(key, title, category, cover):
     source = local_cover(cover)
     logo_bytes = LOGO.read_bytes()
@@ -163,7 +176,7 @@ def main():
             desc = str(item.get("short_description") or "")
             url = ORIGIN+"/careers/opportunity/"+kind+"/"+quote(ident,safe="")+"/"
             category = {"internships":"Internship opportunities","projects":"Learning & certifications","early-career":"Early-career opportunities"}[kind]
-            image = picture("career-"+kind+"-"+ident,title,category,"/careers/career-hero.webp")
+            image = approved_career_image(kind) or picture("career-"+kind+"-"+ident,title,category,"/careers/career-hero.webp")
             write(folder/kind/ident/"index.html",page(template,title,desc,url,image,extra={"cm-listing-id":ident,"cm-listing-type":kind}))
             result[kind].append(ident)
         clean_old(folder/kind,prior.get(kind,[]),result[kind])
@@ -191,7 +204,8 @@ def main():
         ("careers/projects/","Learning & Certifications","Explore guided industry projects and independent assessments.","/careers/career-hero.webp"),
         ("careers/early-career/","Early-Career Opportunities","Explore early-career opportunities with Corceptive Media.","/careers/career-hero.webp")]:
         path = ROOT/route/"index.html"
-        image = picture("page-"+route.strip("/").replace("/","-"),title,"Corceptive Media",cover)
+        category = {"careers/":"careers","careers/internships/":"internships","careers/projects/":"projects","careers/early-career/":"early-career"}.get(route)
+        image = approved_career_image(category) or picture("page-"+route.strip("/").replace("/","-"),title,"Corceptive Media",cover)
         write(path,page(path.read_text(encoding="utf-8"),title,desc,ORIGIN+"/"+route,image))
     # Only generated images in this dedicated folder are managed here.
     for file in IMAGE_DIR.glob("*.jpg"):

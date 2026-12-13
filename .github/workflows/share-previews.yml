@@ -9,6 +9,7 @@ on:
       - '.github/workflows/share-previews.yml'
       - 'scripts/build_share_previews.py'
       - 'mind-to-market/images/**'
+      - 'assets/social/**'
       - 'mind-to-market/article/index.html'
       - 'careers/opportunity/index.html'
       - 'assessment/detail/index.html'
