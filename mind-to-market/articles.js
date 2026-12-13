@@ -36,9 +36,12 @@
         }
     }
 
+    let shareSlugs = new Set();
+    const shareReady = fetch(BASE + 'article/share-index.json', {cache:'no-cache'})
+        .then(r => r.ok ? r.json() : []).then(rows => { if(Array.isArray(rows)) shareSlugs = new Set(rows); }).catch(()=>{});
     function articleURL(item) {
-        return BASE + 'article/?slug=' +
-            encodeURIComponent(item.slug);
+        return BASE + 'article/' + (shareSlugs.has(item.slug)
+            ? encodeURIComponent(item.slug) + '/' : '?slug=' + encodeURIComponent(item.slug));
     }
 
     function loadAPI(params, success, failure) {
@@ -237,7 +240,8 @@
         const resize = () => { if (ready) reset(); };
         if (mobile.addEventListener) mobile.addEventListener('change',resize);
         else mobile.addListener(resize);
-        loadAPI({action:'list'},response => {
+        loadAPI({action:'list'},async response => {
+            await shareReady;
             items = Array.isArray(response.items) ? response.items : [];
             featured = response.featured || null;
             renderFeatured(featured);
@@ -572,9 +576,7 @@ function renderArticleSignature(root, author) {
 
         if (!root) return;
 
-        const slug = new URLSearchParams(
-            location.search
-        ).get('slug');
+        const slug = document.querySelector('meta[name="cm-article-slug"]')?.content || new URLSearchParams(location.search).get('slug');
 
         if (!slug) {
             root.textContent = 'Article not found.';
@@ -584,8 +586,8 @@ function renderArticleSignature(root, author) {
         loadAPI(
             { action: 'article', slug: slug },
 
-            response => {
-
+            async response => {
+                await shareReady;
                 const item = response.article;
 
                 if (!item) {
@@ -601,6 +603,7 @@ function renderArticleSignature(root, author) {
                 ).content = item.excerpt || '';
 
                 const image = safeImage(item.image_url);
+                const shareURL = new URL(articleURL(item),location.origin).href;
 
                 root.innerHTML = `
 
@@ -655,7 +658,7 @@ ${image ? `
                             </p>
 
                             <a class="share-button"
-                               href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(location.href)}"
+                               href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareURL)}"
                                target="_blank"
                                rel="noopener noreferrer">
                                 Share on LinkedIn &rarr;
@@ -697,7 +700,7 @@ renderArticleSignature(
                     .addEventListener('click', async event => {
                         try {
                             await navigator.clipboard.writeText(
-                                location.href
+                                shareURL
                             );
                             event.target.textContent =
                                 'Link copied';
