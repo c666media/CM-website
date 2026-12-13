@@ -6,6 +6,7 @@ import io
 import json
 import re
 from pathlib import Path
+from collections import Counter
 from urllib.parse import urlencode, urlparse, unquote, urljoin, quote
 from urllib.request import Request, urlopen
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -152,8 +153,12 @@ def main():
     result = {}
     for kind,items in career_items.items():
         result[kind] = []
+        counts = Counter(token(item.get("listing_id") or item.get("slug")) for item in items)
         for item in items:
             ident = token(item.get("listing_id") or item.get("slug"))
+            if counts[ident] > 1:
+                print(f"::warning::Duplicate {kind} listing ID {ident}; excluding its ambiguous share page")
+                continue
             title = str(item.get("title") or "Opportunity")
             desc = str(item.get("short_description") or "")
             url = ORIGIN+"/careers/opportunity/"+kind+"/"+quote(ident,safe="")+"/"
