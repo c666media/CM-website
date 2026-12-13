@@ -21,3 +21,29 @@ body .booking-card .booking-button{background:var(--cm-crystal-wine) padding-box
 /* Card actions: slightly larger touch targets without changing the cards themselves. */
 body :is(.listing,.co-card,.service-card,.article-card) :is(a.listing-link,a.co-btn,a.btn,a.cta,a.cta-button,a.service-card-link){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px!important;padding:11px 20px!important;font-size:12px!important;line-height:1.4;max-width:100%;text-align:center;white-space:normal}
 body a.listing-link{align-self:flex-start}
+
+/* Keep CTA labels and arrows together. Booking flow deliberately excluded. */
+body :is(a.btn,button.btn,a.co-btn,button.co-btn,a.cta,button.cta,a.cta-button,button.cta-button,a.hero-link,a.share-button,button.copy-button,button.submit-button,button.another-message,button.submit,button#submit,button[type="submit"],button.mtm-more,a.listing-link,a.service-card-link):not(.booking-button):not(.booking-card *):not([hidden]){
+  white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;flex-wrap:nowrap!important;
+}
+body :is(.side-card,.listing,.co-card,.service-card,.article-card,.cm-service-card) :is(a.btn,button.btn,a.co-btn,button.co-btn,a.cta,a.cta-button,a.listing-link,a.service-card-link):not(.booking-button):not(.booking-card *){
+  padding-inline:clamp(8px,1.1vw,16px)!important;
+  font-size:clamp(9px,.75vw,12px)!important;letter-spacing:.025em!important;
+  gap:6px;line-height:1.4;text-align:center;
+}
+body :is(a.btn,button.btn,a.co-btn,a.cta,a.cta-button,a.listing-link,a.service-card-link):not(.booking-button):not(.booking-card *) > :is(b,span,svg):last-child{flex-shrink:0}
+@media(max-width:480px){
+ body :is(a.btn,button.btn,a.co-btn,button.co-btn,a.cta,a.cta-button,a.listing-link,a.service-card-link,button.submit-button,button.another-message):not(.booking-button):not(.booking-card *){
+   padding-inline:12px!important;letter-spacing:.015em!important;
+ }
+ body :is(.side-card,.listing,.co-card,.service-card,.article-card,.cm-service-card) :is(a.btn,button.btn,a.co-btn,a.cta,a.cta-button,a.listing-link,a.service-card-link):not(.booking-button):not(.booking-card *){font-size:10px!important;padding-inline:8px!important}
+}
+/* Mind to Market hero: comfortable pill, stable arrow spacing and burgundy primary. */
+body a.hero-link[href="#insights"]:not([hidden]){
+ display:inline-flex!important;align-items:center;justify-content:center;gap:10px!important;
+ width:max-content;max-width:100%;min-height:46px!important;padding:12px 22px!important;
+ font-size:12px!important;line-height:1.4!important;letter-spacing:.025em;
+ background:var(--cm-crystal-wine) padding-box,var(--cm-crystal-rim) border-box!important;
+ color:#fff9f1!important;
+}
+body a.hero-link[href="#insights"]:is(:hover,:focus-visible){color:#fff9f1!important;gap:10px!important}
