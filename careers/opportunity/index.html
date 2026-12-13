@@ -492,7 +492,7 @@ body header.cm-careers-header .menu{display:none!important;background:transparen
                 if (!isEarly && Number.isFinite(amount) && amount > 0 && /^[A-Z]{3}$/.test(currency)) {
                     try { fee = new Intl.NumberFormat('en', {style:'currency',currency:currency,currencyDisplay:'code'}).format(amount); } catch (_) {}
                 }
-                var feeEnquiry = 'mailto:support@corceptivemedia.com?subject=' + encodeURIComponent('Programme fee enquiry — ' + (item.listing_id || id) + ' — ' + (item.title || 'Programme')) + '&body=' + encodeURIComponent('Hello Corceptive Media,\n\nI am interested in ' + (item.title || 'this programme') + ' (' + (item.listing_id || id) + ').\nDisplayed fee: ' + fee + '\nPlease confirm eligibility, availability, final fee and payment instructions by email.\n\nName: ');
+                var feeEnquiry = '/contact/?interest=' + encodeURIComponent('programme ' + (item.listing_id || id) + ' — ' + (item.title || 'Programme') + ' — displayed fee: ' + fee + '. Please confirm eligibility, availability, final fee and private payment instructions') + '#contact-form';
 
                 var category = isEarly
                     ? 'Early-career opportunity'
@@ -634,7 +634,7 @@ body header.cm-careers-header .menu{display:none!important;background:transparen
 
                             '<aside class="side-card">' +
                                 '<h3>Take the next step.</h3>' +
-                                (fee ? '<p><strong>Programme fee: ' + esc(fee) + '</strong></p><p>Contact our team by email for fee confirmation and private payment instructions. Applying does not require payment on this website.</p><a class="btn" href="' + esc(feeEnquiry) + '">Enquire about payment ↗</a>' : '') +
+                                (fee ? '<p><strong>Programme fee: ' + esc(fee) + '</strong></p><p>Contact our team for fee confirmation and private payment instructions by email. Applying does not require payment on this website.</p><a class="btn" href="' + esc(feeEnquiry) + '">Enquire about programme ↗</a>' : '') +
 
                                 '<p>' +
                                     'Review the details above. Use the link below to apply or contact the Corceptive Media team with questions about this listing.' +

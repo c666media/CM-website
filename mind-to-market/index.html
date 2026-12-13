@@ -2240,7 +2240,7 @@ document.querySelector('#booking-button')
                 config.confirmation_email ||
                 'support@corceptivemedia.com';
 
-            email.href = 'mailto:' + address;
+            email.href = '/contact/?interest=' + encodeURIComponent('Discovery Call payment confirmation') + '#contact-form';
 
             email.textContent = address;
 
