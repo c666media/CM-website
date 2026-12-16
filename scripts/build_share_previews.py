@@ -175,7 +175,7 @@ def old_manifest(path, default):
     return json.loads(path.read_text()) if path.exists() else default
 def main():
     # All feeds must succeed before publication; never replace a catalogue with an API error.
-    article_data = api(ARTICLE_API,action="list")
+    article_data = api(ARTICLE_API,action="list",_ts=str(int(__import__("time").time())))
     article_items = article_data["items"] + ([article_data["featured"]] if isinstance(article_data.get("featured"),dict) else [])
     article_items = {token(x["slug"]):x for x in article_items if x.get("slug") and x.get("title")}
     career_items = {k:api(CAREER_API,action="list",type=k)["items"] for k in ("internships","projects","early-career")}
@@ -190,7 +190,38 @@ def main():
         url = ORIGIN+"/mind-to-market/article/"+quote(slug,safe="")+"/"
         image, image_info = article_cover("article-"+slug,item.get("image_url"))
         write(folder/slug/"index.html",page(template,title,desc,url,image,"article",{"cm-article-slug":slug},image_info))
-    clean_old(folder,old_manifest(manifest,[]),article_items.keys())
+    # A stale or incomplete catalogue must not silently remove a live share URL.
+    # Verify absent entries against the public article detail endpoint before pruning.
+    prior_articles = old_manifest(manifest, [])
+    for slug in sorted(set(prior_articles) - set(article_items)):
+        try:
+            callback = "cmShareFeed"
+            url = ARTICLE_API + "?" + urlencode({"action":"article","slug":slug,"callback":callback,"_ts":str(int(__import__("time").time()))})
+            with urlopen(Request(url, headers={"User-Agent":"CorceptiveSharePublisher/1.0","Cache-Control":"no-cache"}), timeout=60) as response:
+                raw = response.read(8_000_000).decode("utf-8").strip()
+            if raw.startswith(callback + "("):
+                raw = raw[len(callback)+1:].rstrip(";").rstrip()
+                if not raw.endswith(")"): raise ValueError("Malformed JSONP")
+                raw = raw[:-1]
+            detail = json.loads(raw)
+            item = detail.get("article")
+            if detail.get("ok") is True and isinstance(item,dict) and item.get("slug") == slug and item.get("title"):
+                article_items[slug] = item
+                title = str(item["title"])
+                desc = str(item.get("excerpt") or "")
+                url = ORIGIN+"/mind-to-market/article/"+quote(slug,safe="")+"/"
+                image, image_info = article_cover("article-"+slug,item.get("image_url"))
+                write(folder/slug/"index.html",page(template,title,desc,url,image,"article",{"cm-article-slug":slug},image_info))
+                print(f"::warning::Recovered {slug} from article detail; list feed omitted it")
+            elif detail.get("ok") is not True:
+                error = str(detail.get("error") or detail.get("message") or "").lower()
+                if not any(x in error for x in ("not found", "not published", "unpublished")):
+                    raise ValueError("Cannot confirm article removal: "+slug)
+            elif item is not None:
+                raise ValueError("Unexpected article detail: "+slug)
+        except Exception as exc:
+            raise RuntimeError("Refusing to prune article without reliable detail: "+slug) from exc
+    clean_old(folder,prior_articles,article_items.keys())
     write(manifest,json.dumps(sorted(article_items),indent=2)+"\n")
     folder = ROOT/"careers/opportunity"
     template = (folder/"index.html").read_text(encoding="utf-8")
