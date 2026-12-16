@@ -1788,6 +1788,43 @@ body > header::after {
 <meta name="twitter:title" content="Mind to Market">
 <meta name="twitter:description" content="Perspectives on consumer psychology, perception and markets.">
 <meta name="twitter:image" content="https://corceptivemedia.com/assets/share/page-mind-to-market-6663cdef7006.jpg">
+<style id="mtm-category-crystal-halo">
+/* Category filters: approved secondary Crystal Halo, with a stronger selected state. */
+.insights .filters{gap:10px;padding:5px 4px 9px}
+.insights .filters button.filter[data-filter]{
+ position:relative;isolation:isolate;box-sizing:border-box;
+ border:1.5px solid transparent;border-radius:999px;
+ background:var(--cm-crystal-glass) padding-box,var(--cm-crystal-rim) border-box;
+ color:#4a1e2b;min-height:40px;padding:10px 16px;
+ font-weight:700;white-space:nowrap;line-height:1.4;
+ box-shadow:0 0 3px #fff,0 0 9px #ffca7355,0 3px 8px #53232a14,inset 0 1px 2px #fff9;
+ transition:transform .2s,box-shadow .2s,filter .2s;
+}
+.insights .filters button.filter[data-filter]::before{
+ content:"";position:absolute;top:-1px;left:16%;width:32%;height:1px;
+ background:linear-gradient(90deg,transparent,#fff,transparent);
+ box-shadow:0 0 4px #fff3bd;pointer-events:none
+}
+.insights .filters button.filter[data-filter].active{
+ background:linear-gradient(145deg,#f5e2c7,#e5c49b) padding-box,var(--cm-crystal-rim) border-box;
+ color:#4a1e2b;font-weight:800;
+ box-shadow:0 0 0 1px #a5753e,0 0 12px #ffc86d88,inset 0 1px 3px #fff9,inset 0 -2px 4px #b9874a44;
+}
+@media(hover:hover) and (pointer:fine){
+ .insights .filters button.filter[data-filter]:hover{
+  transform:translateY(-1px);filter:brightness(1.04);
+  box-shadow:0 0 4px #fff,0 0 13px #ffca7399,0 5px 10px #53232a20;
+ }
+}
+.insights .filters button.filter[data-filter]:focus-visible{outline:2px solid #71333e;outline-offset:3px}
+@media(max-width:760px){
+ .insights .filters{padding:5px 4px 10px;gap:8px}
+ .insights .filters button.filter[data-filter]{flex-shrink:0;min-height:40px;padding:9px 13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .insights .filters button.filter[data-filter]{transition:none;transform:none!important}
+}
+</style>
 </head>
 
 <body>
