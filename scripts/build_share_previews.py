@@ -120,7 +120,7 @@ def picture(key, title, category, cover):
 
 
 def article_cover(key, cover):
-    """Publish artwork alone, preserving its proportions, with truthful image metadata."""
+    """Publish original artwork as a 1200x630 crawler-friendly JPEG without logo overlays."""
     value = str(cover or "").strip()
     source = local_cover(value) if value else None
     if source is None and value:
@@ -134,18 +134,19 @@ def article_cover(key, cover):
     if source is None:
         return ORIGIN + "/Corceptive_Media_Logo.png", {}
     raw = source.read_bytes()
-    digest = hashlib.sha256(b"cm-cover-only-v1" + raw).hexdigest()[:12]
+    digest = hashlib.sha256(b"cm-cover-only-v2-1200x630" + raw).hexdigest()[:12]
     name = key + "-cover-" + digest + ".jpg"
     target = IMAGE_DIR / name
     ACTIVE_IMAGES.add(name)
     if not target.exists():
         with Image.open(io.BytesIO(raw)) as original:
             art = ImageOps.exif_transpose(original).convert("RGB")
-            art.thumbnail((1600,1600), Image.Resampling.LANCZOS)
+            art = ImageOps.fit(art, (1200, 630), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
             art.save(target, format="JPEG", quality=93, optimize=True)
     with Image.open(target) as art:
         width, height = art.size
     return ORIGIN + "/assets/share/" + name, {
+        "og:image:secure_url":ORIGIN + "/assets/share/" + name,
         "og:image:width":str(width), "og:image:height":str(height), "og:image:type":"image/jpeg"
     }
 
