@@ -603,7 +603,9 @@ function renderArticleSignature(root, author) {
                 ).content = item.excerpt || '';
 
                 const image = safeImage(item.image_url);
-                const shareURL = new URL(articleURL(item),location.origin).href;
+                const canonicalArticle = document.querySelector('link[rel="canonical"]')?.href;
+                const shareURL = document.querySelector('meta[name="cm-article-slug"]')?.content === item.slug && canonicalArticle
+                    ? canonicalArticle : new URL(articleURL(item),location.origin).href;
 
                 root.innerHTML = `
 
@@ -732,7 +734,8 @@ renderArticleSignature(
                 shareButton.addEventListener('click', async () => {
                     if (canShare()) {
                         try {
-                            await navigator.share({title: item.title, url: shareURL});
+                            // Share only the resolved article URL; Android receivers handle titles inconsistently.
+                            await navigator.share({url: shareURL});
                             return;
                         } catch (error) {
                             if (error && error.name === 'AbortError') return;
