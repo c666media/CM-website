@@ -203,11 +203,10 @@
             return selected === 'all' || categories[item.category] === selected;
         }
         function filtered() {
-            // On the default view the featured article has its own card.
-            // On a category view include it in results and hide the feature.
-            const browsing = selected !== 'all';
-            if (featuredSection) featuredSection.hidden = browsing || !featured;
-            return pool().filter(item => matches(item) && (browsing || !featured || item.slug !== featured.slug));
+            // The editorial feature is independent of category filters.
+            // Filters apply only to the article grid; avoid duplicating the feature.
+            if (featuredSection) featuredSection.hidden = !featured;
+            return pool().filter(item => matches(item) && (!featured || item.slug !== featured.slug));
         }
         function applyFilter(append = false) {
             if (!ready) return;
