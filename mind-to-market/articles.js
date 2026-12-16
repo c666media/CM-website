@@ -657,15 +657,10 @@ ${image ? `
                                 Understand the market.
                             </p>
 
-                            <a class="share-button"
-                               href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareURL)}"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                Share on LinkedIn &rarr;
-                            </a>
-
-                            <button class="copy-button"
-                                    id="copy-article">
+                            <button class="share-button btn"
+                                    type="button"
+                                    id="share-article"
+                                    aria-live="polite">
                                 Copy article link
                             </button>
 
@@ -696,19 +691,55 @@ renderArticleSignature(
     item.author
 );
 
-                document.querySelector('#copy-article')
-                    .addEventListener('click', async event => {
-                        try {
-                            await navigator.clipboard.writeText(
-                                shareURL
-                            );
-                            event.target.textContent =
-                                'Link copied';
-                        } catch {
-                            event.target.textContent =
-                                'Copy the URL from your browser';
+                const shareButton = document.querySelector('#share-article');
+                const mobileScreen = window.matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)');
+                const canShare = () => mobileScreen.matches && typeof navigator.share === 'function'
+                    && (!navigator.canShare || navigator.canShare({url: shareURL}));
+                let feedbackTimer;
+                const resetLabel = () => {
+                    clearTimeout(feedbackTimer);
+                    shareButton.textContent = canShare() ? 'Share article' : 'Copy article link';
+                };
+                resetLabel();
+                if (mobileScreen.addEventListener) mobileScreen.addEventListener('change', resetLabel);
+                else if (mobileScreen.addListener) mobileScreen.addListener(resetLabel);
+
+                async function copyArticleLink() {
+                    try {
+                        await navigator.clipboard.writeText(shareURL);
+                    } catch {
+                        // Legacy clipboard fallback, with a selectable URL if copy is blocked.
+                        const field = document.createElement('textarea');
+                        field.value = shareURL;
+                        field.style.cssText = 'position:fixed;left:-9999px;top:0';
+                        document.body.appendChild(field);
+                        field.select();
+                        let copied = false;
+                        try { copied = document.execCommand('copy'); } catch {}
+                        field.remove();
+                        shareButton.focus();
+                        if (!copied) {
+                            window.prompt('Copy article link:', shareURL);
+                            resetLabel();
+                            return;
                         }
-                    });
+                    }
+                    clearTimeout(feedbackTimer);
+                    shareButton.textContent = 'Link copied ✓';
+                    feedbackTimer = setTimeout(resetLabel, 2000);
+                }
+
+                shareButton.addEventListener('click', async () => {
+                    if (canShare()) {
+                        try {
+                            await navigator.share({title: item.title, url: shareURL});
+                            return;
+                        } catch (error) {
+                            if (error && error.name === 'AbortError') return;
+                        }
+                    }
+                    await copyArticleLink();
+                });
             },
 
             () => {
