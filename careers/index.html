@@ -1613,13 +1613,20 @@ body header.cm-careers-header::after {
     border-radius: inherit;
     pointer-events: none;
 
-    /* Partners ribbon's gold-to-champagne edge, reduced to 1px. */
     background:
-        linear-gradient(90deg, transparent, #f0ad6d, #fff6d6, #efab6a, transparent)
-            top center / 86% 1px no-repeat,
-        linear-gradient(90deg, transparent, #f0ad6d, #fff6d6, #efab6a, transparent)
-            bottom center / 86% 1px no-repeat;
-    filter: drop-shadow(0 0 1px #f39a5740);
+        linear-gradient(
+            90deg,
+            transparent,
+            #fffdf5,
+            transparent
+        ) top center / 85% 2px no-repeat,
+
+        linear-gradient(
+            90deg,
+            transparent,
+            #fff1c5,
+            transparent
+        ) bottom center / 85% 2px no-repeat;
 }
 
 
@@ -1723,6 +1730,55 @@ body .op-card.assessments:hover .assessment-card-cta span{transform:translateX(5
 <style id="careers-primary-hover-fix">
 body .hero a.btn.btn-primary:is(:hover,:focus-visible,:active){color:#fff9f1!important;-webkit-text-fill-color:#fff9f1!important;background:var(--cm-crystal-wine) padding-box,var(--cm-crystal-rim) border-box!important}
 body .hero a.btn.btn-primary:is(:hover,:focus-visible,:active) span{color:inherit!important;-webkit-text-fill-color:inherit!important}
+</style>
+<style id="careers-featured-project-card">
+/* Careers overview: mirror the homepage's persistent middle-card orange light.
+   Existing hover/focus and all other cards retain their original styling. */
+body .op-card.projects:not(:hover):not(:focus-visible) {
+  z-index: 3 !important;
+  border-color: rgba(238,126,65,.9) !important;
+  box-shadow:
+    0 0 0 1px rgba(238,126,65,.28),
+    0 0 18px rgba(244,105,43,.22),
+    0 -6px 17px -7px rgba(244,105,43,.22),
+    0 14px 27px -10px rgba(244,105,43,.32) !important;
+}
+body .op-card.projects:not(:hover):not(:focus-visible)::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: -7px !important;
+  right: -7px !important;
+  top: -9px !important;
+  bottom: -17px !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  border-radius: 22px !important;
+  background: radial-gradient(ellipse at 50% 70%,
+    rgba(244,105,43,.2) 0%, rgba(244,105,43,.13) 42%,
+    rgba(244,105,43,.05) 68%, transparent 84%) !important;
+  filter: blur(15px) !important;
+  opacity: .95 !important;
+}
+body .op-card.projects:not(:hover):not(:focus-visible)::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: 2% !important;
+  right: 2% !important;
+  height: 88px !important;
+  bottom: -46px !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse at center,
+    rgba(244,105,43,.62) 0%, rgba(244,105,43,.4) 30%,
+    rgba(244,105,43,.2) 54%, rgba(244,105,43,.08) 70%,
+    transparent 86%) !important;
+  filter: blur(18px) !important;
+  opacity: 1 !important;
+  animation: none !important;
+}
 </style>
 <meta name="description" content="Explore internships, practical projects and early-career opportunities.">
 <link rel="canonical" href="https://corceptivemedia.com/careers/">
