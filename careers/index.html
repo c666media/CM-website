@@ -1732,10 +1732,22 @@ body .hero a.btn.btn-primary:is(:hover,:focus-visible,:active){color:#fff9f1!imp
 body .hero a.btn.btn-primary:is(:hover,:focus-visible,:active) span{color:inherit!important;-webkit-text-fill-color:inherit!important}
 </style>
 <style id="careers-featured-project-card">
-/* Careers overview: mirror the homepage's persistent middle-card orange light.
-   Existing hover/focus and all other cards retain their original styling. */
-body .op-card.projects:not(:hover):not(:focus-visible) {
-  z-index: 3 !important;
+/* Mirror the homepage: an outer, transparent wrapper carries the glow.
+   The opaque card is painted above it, so orange never overlays the card face. */
+body .career-project-glow-shell {
+  position: relative;
+  z-index: 3;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  min-width: 0;
+  overflow: visible;
+}
+body .career-project-glow-shell > .op-card.projects {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+body .career-project-glow-shell > .op-card.projects:not(:hover):not(:focus-visible) {
   border-color: rgba(238,126,65,.9) !important;
   box-shadow:
     0 0 0 1px rgba(238,126,65,.28),
@@ -1743,48 +1755,43 @@ body .op-card.projects:not(:hover):not(:focus-visible) {
     0 -6px 17px -7px rgba(244,105,43,.22),
     0 14px 27px -10px rgba(244,105,43,.32) !important;
 }
-body .op-card.projects:not(:hover):not(:focus-visible)::before {
-  content: "" !important;
-  display: block !important;
-  position: absolute !important;
-  left: -7px !important;
-  right: -7px !important;
-  top: -9px !important;
-  bottom: -17px !important;
-  z-index: -1 !important;
-  pointer-events: none !important;
-  border-radius: 22px !important;
+body .career-project-glow-shell > .op-card.projects::before,
+body .career-project-glow-shell > .op-card.projects::after {
+  content: none !important;
+  display: none !important;
+}
+body .career-project-glow-shell::before {
+  content: "";
+  position: absolute;
+  inset: -9px -7px -17px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 22px;
   background: radial-gradient(ellipse at 50% 70%,
     rgba(244,105,43,.2) 0%, rgba(244,105,43,.13) 42%,
-    rgba(244,105,43,.05) 68%, transparent 84%) !important;
-  filter: blur(15px) !important;
-  opacity: .95 !important;
+    rgba(244,105,43,.05) 68%, transparent 84%);
+  filter: blur(15px);
+  opacity: .95;
 }
-body .op-card.projects:not(:hover):not(:focus-visible)::after {
-  content: "" !important;
-  display: block !important;
-  position: absolute !important;
-  left: 2% !important;
-  right: 2% !important;
-  top: auto !important;
-  width: auto !important;
-  height: 88px !important;
-  bottom: -46px !important;
-  z-index: -1 !important;
-  pointer-events: none !important;
-  border-radius: 50% !important;
+body .career-project-glow-shell::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  top: auto;
+  width: auto;
+  height: 88px;
+  bottom: -46px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
   background: radial-gradient(ellipse at center,
     rgba(244,105,43,.62) 0%, rgba(244,105,43,.4) 30%,
     rgba(244,105,43,.2) 54%, rgba(244,105,43,.08) 70%,
-    transparent 86%) !important;
-  filter: blur(18px) !important;
-  opacity: 1 !important;
-  animation: none !important;
-}
-/* The legacy generic pseudo element has top/width constraints; reset them on hover too. */
-body .op-card.projects:is(:hover,:focus-visible)::after {
-  top: auto !important;
-  width: auto !important;
+    transparent 86%);
+  filter: blur(18px);
+  opacity: 1;
+  animation: none;
 }
 /* Match the homepage's actual 74px clearance below the featured card row. */
 @media (min-width: 901px) {
@@ -1825,7 +1832,7 @@ body .op-card.projects:is(:hover,:focus-visible)::after {
 <div class="section-head"><div class="section-title"><h2>Choose your path.</h2><span class="section-rule"></span></div></div>
 <div class="op-grid">
 <a class="op-card internships" href="/careers/internships/"><div class="op-image"><div class="op-image-clip"><img src="/careers-glass-internship-2026.webp" alt="Clear glass globe with a graduation cap, representing internship programmes"></div></div><div class="op-card-content"><span class="op-meta">01 / LEARN</span><h3>Internship programmes</h3><p>Develop practical skills through guided assignments, defined outcomes and structured feedback.</p><span class="op-card-arrow" aria-hidden="true">→</span></div></a>
-<a class="op-card projects" href="/careers/projects/"><div class="op-image"><div class="op-image-clip"><img src="/careers-glass-live-projects-2026.webp" alt="Transparent glass certificate with a gold seal, representing learning and certifications"></div></div><div class="op-card-content"><span class="op-meta">02 / STEP-UP</span><h3>Learning & Certifications</h3><p>Work through focused assignments and courses to help build your portfolio.</p><span class="op-card-arrow" aria-hidden="true">→</span></div></a>
+<div class="career-project-glow-shell"><a class="op-card projects" href="/careers/projects/"><div class="op-image"><div class="op-image-clip"><img src="/careers-glass-live-projects-2026.webp" alt="Transparent glass certificate with a gold seal, representing learning and certifications"></div></div><div class="op-card-content"><span class="op-meta">02 / STEP-UP</span><h3>Learning & Certifications</h3><p>Work through focused assignments and courses to help build your portfolio.</p><span class="op-card-arrow" aria-hidden="true">→</span></div></a></div>
 <a class="op-card early" href="/careers/early-career/"><div class="op-image"><div class="op-image-clip"><img src="/careers-glass-open-roles-2026.webp" alt="Crystal glass chess knight on a reflective plinth, representing career opportunities"></div></div><div class="op-card-content"><span class="op-meta">03 / ADVANCE</span><h3>Career Opportunities</h3><p>Discover professional pathways aligned with your interests and skills.</p><span class="op-card-arrow" aria-hidden="true">→</span></div></a>
 <a class="op-card assessments" href="/assessment/"><div class="op-card-content"><span class="op-meta">04 / VALIDATE</span><h3>Skill Assessments</h3><p>Validate your skills through practical, industry-relevant assignments and earn a verifiable professional credential upon passing.</p><span class="assessment-card-cta">Explore Assessments <span aria-hidden="true">→</span></span></div><div class="op-image"><div class="op-image-clip"><img src="/careers-assessment-trophy-certificate.webp" alt="Gold trophy beside a rolled professional certificate tied with a burgundy ribbon" loading="lazy" width="1800" height="767"></div></div></a>
 </div>
