@@ -1,0 +1,730 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fffaf4">
+
+    <title>ServiceNow Platform &amp; Workflow Intern | Corceptive Media</title>
+    <link rel="icon" type="image/x-icon" href="https://corceptivemedia.com/cmfavicon.ico" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        :root {
+            --cream: #fffaf4;
+            --pale: #f7efe5;
+            --wine: #4a1e2b;
+            --ink: #2c2224;
+            --muted: #766b68;
+            --orange: #e56b2f;
+            --gold: #c9a84c;
+            --line: #e5d8cb;
+
+            --serif: 'Cormorant Garamond', Georgia, serif;
+            --sans: 'Manrope', Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font-family: var(--sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .wrap {
+            width: min(1080px, 88vw);
+            margin: auto;
+        }
+
+        .eyebrow {
+            font-size: 9px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: var(--orange);
+            font-weight: 800;
+        }
+
+        /* Header */
+
+        header {
+            height: 74px;
+            background: #fffdf9;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav {
+            width: min(1280px, 90vw);
+            height: 100%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--wine);
+            font: 600 23px var(--serif);
+        }
+
+        .brand img {
+            width: 39px;
+            height: 39px;
+            object-fit: contain;
+        }
+
+        .back {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--orange);
+        }
+
+        /* Hero */
+
+        .hero {
+            background: linear-gradient(110deg, #fffaf4, #f7ede3);
+            border-bottom: 1px solid var(--line);
+            padding: 52px 0 46px;
+        }
+
+        .hero h1 {
+            font: 600 clamp(42px, 5.4vw, 66px)/.95 var(--serif);
+            letter-spacing: -.025em;
+            color: var(--wine);
+            margin: 14px 0 10px;
+            max-width: 850px;
+        }
+
+        .lead {
+            font-size: 14px;
+            line-height: 1.85;
+            color: var(--muted);
+            max-width: 760px;
+        }
+
+        .meta {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-top: 19px;
+        }
+
+        .chip {
+            padding: 8px 10px;
+            background: #f2e6db;
+            color: #6b4f4a;
+            font-size: 8px;
+            letter-spacing: .04em;
+        }
+
+        /* Content layout */
+
+        .content {
+            padding: 43px 0 75px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 265px;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .main-card,
+        .side-card {
+            background: #fffdf9;
+            border: 1px solid var(--line);
+            padding: 27px;
+        }
+
+        .main-card section + section {
+            margin-top: 25px;
+            padding-top: 22px;
+            border-top: 1px solid var(--line);
+        }
+
+        .main-card h2 {
+            font: 600 27px var(--serif);
+            color: var(--wine);
+            margin: 0 0 12px;
+            line-height: 1.2;
+        }
+
+        /* Opportunity descriptions and responsibilities */
+
+        .main-card p,
+        .main-card li {
+            font-size: 14px;
+            line-height: 1.85;
+            color: #6d625d;
+        }
+
+        .main-card ul {
+            padding-left: 18px;
+            margin: 0;
+        }
+
+        /* Sidebar */
+
+        .side-card {
+            position: sticky;
+            top: 22px;
+            background: #fbf3eb;
+        }
+
+        .side-card h3 {
+            font: 600 27px/1 var(--serif);
+            color: var(--wine);
+            margin: 0 0 10px;
+        }
+
+        .side-card p {
+            font-size: 10px;
+            line-height: 1.8;
+            color: var(--muted);
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--orange);
+            color: white;
+            padding: 14px 15px;
+            margin-top: 16px;
+            font-size: 8px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+        }
+
+        .btn:hover {
+            background: var(--wine);
+        }
+
+        .source-link {
+            display: inline-block;
+            margin-top: 11px;
+            font-size: 9px;
+            font-weight: 800;
+            color: var(--orange);
+        }
+
+        .tiny {
+            font-size: 8px !important;
+            color: #91847a !important;
+            margin-top: 13px;
+        }
+
+        /* Loading and error states */
+
+        .state {
+            margin: 55px auto;
+            background: #fffdf9;
+            border: 1px solid var(--line);
+            padding: 34px;
+            max-width: 680px;
+            text-align: center;
+        }
+
+        .state h2 {
+            font: 600 32px var(--serif);
+            color: var(--wine);
+            margin: 0 0 9px;
+        }
+
+        .state p {
+            font-size: 11px;
+            line-height: 1.8;
+            color: var(--muted);
+        }
+
+        .state .btn {
+            display: inline-flex;
+            margin-top: 14px;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 700px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .side-card {
+                position: static;
+            }
+
+            .hero {
+                padding: 42px 0;
+            }
+
+            .content {
+                padding: 29px 0 55px;
+            }
+
+            .main-card,
+            .side-card {
+                padding: 22px;
+            }
+        }
+    
+/* Shared Careers header: match the main Careers page and remain fixed at the top while scrolling. */
+.cm-careers-header{height:78px!important;min-height:78px;background:#fffaf4f2!important;border-bottom:1px solid #eadfd4!important;position:sticky!important;top:0!important;z-index:1000!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.cm-careers-header .nav{height:100%;width:min(1380px,92vw);margin:auto;padding:0;display:flex;align-items:center;justify-content:space-between;gap:25px;background:transparent}
+.cm-careers-header .brand{display:flex;align-items:center;gap:11px;color:#4a1e2b;font:inherit}
+.cm-careers-header .brand img{width:43px;height:43px;object-fit:contain}
+.cm-careers-header .brand span{font:600 27px 'Cormorant Garamond',Georgia,serif;letter-spacing:.005em;color:#4a1e2b}
+.cm-careers-header .navlinks{display:flex;align-items:center;gap:29px}
+.cm-careers-header .navlinks a{font:800 10px 'Manrope',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5b4c4b;text-decoration:none}
+.cm-careers-header .navlinks a:hover,.cm-careers-header .navlinks a[aria-current=page]{color:#e56b2f}
+.cm-careers-header .menu{display:none;background:transparent;border:1px solid #e5d8cb;padding:10px 13px;color:#4a1e2b;font:800 10px 'Manrope',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+@media(max-width:680px){.cm-careers-header .nav{width:92vw}.cm-careers-header .brand img{width:39px;height:39px}.cm-careers-header .brand span{font-size:23px}.cm-careers-header .menu{display:block}.cm-careers-header .navlinks{display:none;position:absolute;top:78px;left:0;right:0;padding:13px 6vw 22px;background:rgba(255,250,244,.98);border-bottom:1px solid #eadfd4;box-shadow:0 12px 24px rgba(74,30,43,.08);flex-direction:column;align-items:stretch;gap:0}.cm-careers-header .navlinks.open{display:flex}.cm-careers-header .navlinks a{padding:14px 0;border-bottom:1px solid #eadfd4}.cm-careers-header .navlinks a:last-child{border-bottom:0}}
+
+/* Corceptive Careers shared floating glass header — consistent and sticky on every Careers route. */
+body header.cm-careers-header{
+  position:sticky!important;top:14px!important;left:auto!important;right:auto!important;transform:none!important;
+  display:block!important;width:min(1380px,94vw)!important;height:76px!important;min-height:76px!important;
+  margin:14px auto 0!important;padding:0!important;z-index:1000!important;
+  border:1px solid rgba(255,255,255,.9)!important;border-radius:16px!important;
+  background:rgba(255,250,244,.82)!important;
+  box-shadow:0 12px 34px rgba(28,10,21,.16),inset 0 1px rgba(255,255,255,.92)!important;
+  backdrop-filter:blur(20px) saturate(145%)!important;-webkit-backdrop-filter:blur(20px) saturate(145%)!important;
+}
+body header.cm-careers-header .nav{height:100%!important;width:94%!important;margin:0 auto!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:25px!important;background:transparent!important;}
+body header.cm-careers-header .brand{display:flex!important;align-items:center!important;gap:11px!important;color:#4a1e2b!important;text-decoration:none!important;}
+body header.cm-careers-header .brand img{width:43px!important;height:43px!important;object-fit:contain!important;}
+body header.cm-careers-header .brand span{font:600 27px 'Cormorant Garamond',Georgia,serif!important;letter-spacing:.005em!important;color:#4a1e2b!important;}
+body header.cm-careers-header .navlinks{display:flex!important;align-items:center!important;gap:29px!important;}
+body header.cm-careers-header .navlinks a{font:800 10px 'Manrope',Arial,sans-serif!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:#5b4c4b!important;text-decoration:none!important;}
+body header.cm-careers-header .navlinks a:hover,body header.cm-careers-header .navlinks a[aria-current=page]{color:#e56b2f!important;}
+body header.cm-careers-header .menu{display:none!important;background:transparent!important;border:1px solid #e5d8cb!important;border-radius:4px!important;padding:10px 13px!important;color:#4a1e2b!important;font:800 10px 'Manrope',Arial,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;}
+@media(max-width:680px){
+ body header.cm-careers-header{width:94vw!important;height:68px!important;min-height:68px!important;top:8px!important;margin-top:8px!important;border-radius:13px!important;}
+ body header.cm-careers-header .brand img{width:37px!important;height:37px!important;}
+ body header.cm-careers-header .brand span{font-size:22px!important;}
+ body header.cm-careers-header .menu{display:block!important;}
+ body header.cm-careers-header .navlinks{display:none!important;position:absolute!important;top:calc(100% + 8px)!important;left:0!important;right:0!important;width:100%!important;padding:13px 6vw 20px!important;background:rgba(255,250,244,.97)!important;border:1px solid #eadfd4!important;border-radius:12px!important;box-shadow:0 12px 28px rgba(28,10,21,.14)!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;}
+ body header.cm-careers-header .navlinks.open{display:flex!important;}
+ body header.cm-careers-header .navlinks a{padding:13px 0!important;border-bottom:1px solid #eadfd4!important;}
+ body header.cm-careers-header .navlinks a:last-child{border-bottom:0!important;}
+}
+</style>
+<link rel="stylesheet" href="/careers/careers-typography.css?v=20261108-1">
+<link rel="stylesheet" href="/assets/services-dropdown.css?v=5">
+<script defer src="/assets/services-dropdown.js?v=2"></script>
+<link rel="preload" as="image" href="/careers/career-hero.webp">
+<link rel="stylesheet" href="/careers/career-detail-glass.css?v=1">
+<link rel="stylesheet" href="/assets/crystal-halo.css?v=1">
+<meta name="description" content="Configure and support enterprise workflows, ticketing processes, and platform development within ServiceNow.">
+<link rel="canonical" href="https://corceptivemedia.com/careers/opportunity/internships/INT-073/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Corceptive Media">
+<meta property="og:title" content="ServiceNow Platform &amp; Workflow Intern">
+<meta property="og:description" content="Configure and support enterprise workflows, ticketing processes, and platform development within ServiceNow.">
+<meta property="og:url" content="https://corceptivemedia.com/careers/opportunity/internships/INT-073/">
+<meta property="og:image" content="https://corceptivemedia.com/assets/social/internships.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ServiceNow Platform &amp; Workflow Intern">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ServiceNow Platform &amp; Workflow Intern">
+<meta name="twitter:description" content="Configure and support enterprise workflows, ticketing processes, and platform development within ServiceNow.">
+<meta name="twitter:image" content="https://corceptivemedia.com/assets/social/internships.jpg">
+<meta name="cm-listing-id" content="INT-073">
+<meta name="cm-listing-type" content="internships">
+</head>
+
+<body>
+
+    <header class="cm-careers-header"><div class="nav"><a class="brand" href="/" aria-label="Corceptive Media home"><img src="/Corceptive_Media_Logo.png" alt=""><span>Corceptive Media</span></a><button class="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button><nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="/">Home</a><details class="cm-services-menu"><summary>Services</summary><div class="cm-services-dropdown"><a href="/digitalmarketing/">Digital Marketing</a><a href="/performancemarketing/">Performance Marketing</a></div></details><a href="/about">About</a><details class="cm-services-menu cm-careers-menu"><summary aria-label="Careers options"><a class="cm-careers-overview" href="/careers/">Careers</a></summary><div class="cm-services-dropdown"><a href="/careers/internships/">Internships</a><a href="/careers/projects/">Learnings &amp; Certification</a><a href="/assessment/">Skill Assessments</a><a href="/careers/early-career/">Career Opportunities</a></div></details><a href="/contact">Contact</a></nav></div></header>
+
+    <main id="root" class="career-detail">
+        <div class="state">
+            <h2>Loading opportunity…</h2>
+            <p>Retrieving the latest published details.</p>
+        </div>
+    </main>
+<footer class="career-detail-footer">© Corceptive Media. All rights reserved.</footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            var API = 'https://script.google.com/macros/s/AKfycbwN2yoH-MHqysBi1cJEYj_f1iKbkYgCDHmMvCkzgttRS0uDkLGopfIhR6oPuwZlhqDecQ/exec';
+
+            var params = new URLSearchParams(location.search);
+            var type = document.querySelector('meta[name="cm-listing-type"]')?.content || params.get('type') || '';
+            var id = document.querySelector('meta[name="cm-listing-id"]')?.content || params.get('id') || '';
+            var root = document.getElementById('root');
+
+            function esc(v) {
+                return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+                    return {
+                        '&': '&amp;',
+                        '<': '&lt;',
+                        '>': '&gt;',
+                        '"': '&quot;',
+                        "'": '&#39;'
+                    }[c];
+                });
+            }
+
+            function safeUrl(value) {
+                var s = String(value || '').trim();
+
+                if (!s) return '';
+
+                try {
+                    var u = new URL(s, location.origin);
+
+                    return (u.protocol === 'https:' || u.protocol === 'http:')
+                        ? u.href
+                        : '';
+
+                } catch (e) {
+                    return '';
+                }
+            }
+
+            function request() {
+                return new Promise(function (resolve, reject) {
+                    var callback = 'cmCareerDetailCallback';
+                    var script = document.createElement('script');
+                    var url = new URL(API);
+                    var timer;
+
+                    url.searchParams.set('action', 'detail');
+                    url.searchParams.set('type', type);
+                    url.searchParams.set('id', id);
+                    url.searchParams.set('prefix', callback);
+
+                    function cleanup() {
+                        clearTimeout(timer);
+                        script.remove();
+
+                        try {
+                            delete window[callback];
+                        } catch (e) {
+                            window[callback] = undefined;
+                        }
+                    }
+
+                    window[callback] = function (response) {
+                        cleanup();
+
+                        if (response && response.ok === true && response.item) {
+                            resolve(response.item);
+                        } else {
+                            reject(new Error(
+                                response && response.error ||
+                                'This opportunity is no longer available.'
+                            ));
+                        }
+                    };
+
+                    script.onerror = function () {
+                        cleanup();
+                        reject(new Error('The Careers service could not be reached.'));
+                    };
+
+                    timer = setTimeout(function () {
+                        cleanup();
+                        reject(new Error('The request timed out.'));
+                    }, 12000);
+
+                    script.src = url.toString();
+                    document.head.appendChild(script);
+                });
+            }
+
+            function parts(value) {
+                return value
+                    ? String(value)
+                        .split(/\n|\||;/)
+                        .map(function (s) {
+                            return s.trim();
+                        })
+                        .filter(Boolean)
+                    : [];
+            }
+
+            function section(label, value, list) {
+                if (
+                    value === undefined ||
+                    value === null ||
+                    String(value).trim() === ''
+                ) {
+                    return '';
+                }
+
+                if (list) {
+                    var items = parts(value);
+
+                    return items.length
+                        ? '<section><h2>' + esc(label) + '</h2><ul>' +
+                            items.map(function (x) {
+                                return '<li>' + esc(x) + '</li>';
+                            }).join('') +
+                            '</ul></section>'
+                        : '';
+                }
+
+                return '<section><h2>' + esc(label) + '</h2><p>' +
+                    esc(value).replace(/\n/g, '<br>') +
+                    '</p></section>';
+            }
+
+            function render(item) {
+                var isEarly = type === 'early-career';
+                var amount = Number(item.programme_fee), currency = String(item.currency || '').trim().toUpperCase();
+                var fee = '';
+                if (!isEarly && Number.isFinite(amount) && amount > 0 && /^[A-Z]{3}$/.test(currency)) {
+                    try { fee = new Intl.NumberFormat('en', {style:'currency',currency:currency,currencyDisplay:'code'}).format(amount); } catch (_) {}
+                }
+                var feeEnquiry = '/contact/?interest=' + encodeURIComponent('programme ' + (item.listing_id || id) + ' — ' + (item.title || 'Programme') + ' — displayed fee: ' + fee + '. Please confirm eligibility, availability, final fee and private payment instructions') + '#contact-form';
+
+                var category = isEarly
+                    ? 'Early-career opportunity'
+                    : type === 'projects'
+                        ? 'Project experience'
+                        : 'Internship programme';
+
+                var summary = [
+                    item.employer,
+                    item.duration,
+                    item.work_mode,
+                    item.location,
+                    item.experience_level,
+                    item.employment_type
+                ].filter(Boolean).slice(0, 5);
+
+                var details = section(
+                    'About this opportunity',
+                    item.full_description || item.short_description,
+                    false
+                );
+
+                details += section(
+                    isEarly ? 'Requirements' : 'Who can apply',
+                    item.requirements || item.eligibility,
+                    true
+                );
+
+                details += section(
+                    type === 'projects'
+                        ? 'Expected deliverables'
+                        : 'Responsibilities',
+                    item.deliverables || item.responsibilities,
+                    true
+                );
+
+                details += section(
+                    'Skills and experience',
+                    item.skills,
+                    true
+                );
+
+                details += section(
+                    'Learning outcomes',
+                    item.learning_outcomes,
+                    true
+                );
+
+                details += section(
+                    'Guidance and supervision',
+                    item.supervision,
+                    true
+                );
+
+                var timing = [
+                    item.duration,
+                    item.start_date
+                        ? 'Start date: ' + item.start_date
+                        : '',
+                    item.application_deadline
+                        ? 'Application deadline: ' + item.application_deadline
+                        : ''
+                ].filter(Boolean).join('\n');
+
+                details += section(
+                    'Programme details',
+                    timing,
+                    false
+                );
+
+                details += section(
+                    type === 'projects' ? 'Programme enrollment' : 'Compensation',
+                    item.compensation_details ||
+                    item.salary_range ||
+                    item.compensation_type,
+                    false
+                );
+
+                details += section(
+                    'Programme fee',
+                    fee,
+                    false
+                );
+
+                // Corceptive internships and projects use the shared application form.
+                // Early-career listings retain the employer's external application route.
+                var externalDestination = safeUrl(item.external_application_url);
+                var legacyDestination = safeUrl(item.application_url);
+                var destination = isEarly
+                    ? (externalDestination || legacyDestination || '/careers/apply/?type=' +
+                        encodeURIComponent(type) + '&id=' + encodeURIComponent(item.listing_id || id))
+                    : '/careers/apply/?type=' + encodeURIComponent(type) +
+                        '&id=' + encodeURIComponent(item.listing_id || id);
+
+                var actionText = isEarly && externalDestination
+                    ? 'Apply on employer website ↗'
+                    : 'Apply now ↗';
+
+                var source = safeUrl(item.source_url);
+
+                root.innerHTML =
+                    '<section class="hero">' +
+                        '<div class="wrap"><div class="hero-copy">' +
+                            '<p class="eyebrow">Careers / ' +
+                                esc(category) +
+                            '</p>' +
+
+                            '<h1>' +
+                                esc(item.title || 'Opportunity details') +
+                            '</h1>' +
+
+                            '<p class="lead">' +
+                                esc(
+                                    item.short_description ||
+                                    'Review the details and next steps for this opportunity.'
+                                ) +
+                            '</p>' +
+
+                            '<div class="meta">' +
+                                summary.map(function (x) {
+                                    return '<span class="chip">' +
+                                        esc(x) +
+                                        '</span>';
+                                }).join('') +
+
+                                '<span class="chip">' +
+                                    esc(item.effective_status || 'Open') +
+                                '</span>' +
+                            '</div>' +
+                        '</div></div>' +
+                    '</section>' +
+
+                    '<section class="content">' +
+                        '<div class="wrap layout">' +
+
+                            '<article class="main-card">' +
+                                details +
+                            '</article>' +
+
+                            '<aside class="side-card">' +
+                                '<h3>Take the next step.</h3>' +
+                                (fee ? '<p><strong>Programme fee: ' + esc(fee) + '</strong></p><p>Contact our team for fee confirmation and private payment instructions by email. Applying does not require payment on this website.</p><a class="btn" href="' + esc(feeEnquiry) + '">Enquire about programme ↗</a>' : '') +
+
+                                '<p>' +
+                                    'Review the details above. Use the link below to apply or contact the Corceptive Media team with questions about this listing.' +
+                                '</p>' +
+
+                                '<a class="btn" href="' +
+                                    esc(destination) +
+                                    '" ' +
+                                    (
+                                        destination !== '/contact'
+                                            ? 'target="_blank" rel="noopener noreferrer"'
+                                            : ''
+                                    ) +
+                                '>' +
+                                    esc(actionText) +
+                                '</a>' +
+
+                                (
+                                    source
+                                        ? '<a class="source-link" href="' +
+                                            esc(source) +
+                                            '" target="_blank" rel="noopener noreferrer">' +
+                                            'View original listing ↗</a>'
+                                        : ''
+                                ) +
+
+                                '<p class="tiny">Reference: ' +
+                                    esc(item.listing_id || item.title || 'Careers opportunity') +
+                                '</p>' +
+                            '</aside>' +
+
+                        '</div>' +
+                        '<div class="wrap">' +
+                            '<a class="back" href="/careers/' + esc(type) + '/">← Return to opportunities</a>' +
+                            '<section class="closing"><h2>Ready to take the next step?</h2><p>Explore more opportunities or get in touch with our team.</p><a class="btn" href="/careers/' + esc(type) + '/">Browse opportunities →</a></section>' +
+                        '</div>' +
+                    '</section>';
+
+                document.title =
+                    (item.title || 'Opportunity') +
+                    ' | Corceptive Media Careers';
+            }
+
+            if (
+                !['internships', 'projects', 'early-career'].includes(type) ||
+                !id
+            ) {
+                root.innerHTML =
+                    '<div class="state">' +
+                        '<h2>Opportunity not found</h2>' +
+                        '<p>The requested listing link is incomplete or invalid.</p>' +
+                        '<a class="btn" href="/careers/">Return to Careers</a>' +
+                    '</div>';
+
+                return;
+            }
+
+            request()
+                .then(render)
+                .catch(function (error) {
+                    root.innerHTML =
+                        '<div class="state">' +
+                            '<h2>Opportunity not available</h2>' +
+                            '<p>' +
+                                esc(
+                                    error.message ||
+                                    'This listing may have closed or been unpublished.'
+                                ) +
+                            '</p>' +
+                            '<a class="btn" href="/careers/">Return to Careers</a>' +
+                        '</div>';
+                });
+
+        })();
+    </script>
+
+
+<script>(function(){var header=document.querySelector('.cm-careers-header');if(!header)return;var menu=header.querySelector('.menu'),nav=header.querySelector('.navlinks');if(!menu||!nav)return;menu.addEventListener('click',function(){var open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close':'Menu';});nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu';});});})();</script>
+</body>
+</html>
