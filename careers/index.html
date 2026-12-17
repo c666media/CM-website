@@ -1613,20 +1613,13 @@ body header.cm-careers-header::after {
     border-radius: inherit;
     pointer-events: none;
 
+    /* Partners ribbon's gold-to-champagne edge, reduced to 1px. */
     background:
-        linear-gradient(
-            90deg,
-            transparent,
-            #fffdf5,
-            transparent
-        ) top center / 85% 2px no-repeat,
-
-        linear-gradient(
-            90deg,
-            transparent,
-            #fff1c5,
-            transparent
-        ) bottom center / 85% 2px no-repeat;
+        linear-gradient(90deg, transparent, #f0ad6d, #fff6d6, #efab6a, transparent)
+            top center / 86% 1px no-repeat,
+        linear-gradient(90deg, transparent, #f0ad6d, #fff6d6, #efab6a, transparent)
+            bottom center / 86% 1px no-repeat;
+    filter: drop-shadow(0 0 1px #f39a5740);
 }
 
 
