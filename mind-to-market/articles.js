@@ -37,8 +37,13 @@
     }
 
     let shareSlugs = new Set();
-    const shareReady = fetch(BASE + 'article/share-index.json', {cache:'no-cache'})
-        .then(r => r.ok ? r.json() : []).then(rows => { if(Array.isArray(rows)) shareSlugs = new Set(rows); }).catch(()=>{});
+    function refreshShareIndex() {
+        return fetch(BASE + 'article/share-index.json', {cache:'no-store'})
+            .then(r => r.ok ? r.json() : null)
+            .then(rows => { if (Array.isArray(rows)) shareSlugs = new Set(rows); })
+            .catch(()=>{});
+    }
+    const shareReady = refreshShareIndex();
     function articleURL(item) {
         return BASE + 'article/' + (shareSlugs.has(item.slug)
             ? encodeURIComponent(item.slug) + '/' : '?slug=' + encodeURIComponent(item.slug));
@@ -603,8 +608,14 @@ function renderArticleSignature(root, author) {
 
                 const image = safeImage(item.image_url);
                 const canonicalArticle = document.querySelector('link[rel="canonical"]')?.href;
-                const shareURL = document.querySelector('meta[name="cm-article-slug"]')?.content === item.slug && canonicalArticle
-                    ? canonicalArticle : new URL(articleURL(item),location.origin).href;
+                // The query-string reader is a browsing fallback, not a social share URL.
+                // Share only a generated article page with crawler-readable metadata.
+                const resolveShareURL = () => {
+                    if (document.querySelector('meta[name="cm-article-slug"]')?.content === item.slug && canonicalArticle) return canonicalArticle;
+                    if (!shareSlugs.has(item.slug)) return null;
+                    return new URL(BASE + 'article/' + encodeURIComponent(item.slug) + '/', location.origin).href;
+                };
+                let shareURL = resolveShareURL();
 
                 root.innerHTML = `
 
@@ -694,16 +705,32 @@ renderArticleSignature(
 
                 const shareButton = document.querySelector('#share-article');
                 const mobileScreen = window.matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)');
-                const canShare = () => mobileScreen.matches && typeof navigator.share === 'function'
+                const canShare = () => !!shareURL && mobileScreen.matches && typeof navigator.share === 'function'
                     && (!navigator.canShare || navigator.canShare({url: shareURL}));
                 let feedbackTimer;
                 const resetLabel = () => {
                     clearTimeout(feedbackTimer);
-                    shareButton.textContent = canShare() ? 'Share article' : 'Copy article link';
+                    shareButton.textContent = !shareURL ? 'Share preview preparing…' : canShare() ? 'Share article' : 'Copy article link';
                 };
                 resetLabel();
                 if (mobileScreen.addEventListener) mobileScreen.addEventListener('change', resetLabel);
                 else if (mobileScreen.addListener) mobileScreen.addListener(resetLabel);
+
+                let readinessTimer;
+                let readinessChecks = 0;
+                async function refreshShareURL() {
+                    await refreshShareIndex();
+                    shareURL = resolveShareURL();
+                    if (shareURL && readinessTimer) clearInterval(readinessTimer);
+                    resetLabel();
+                    return shareURL;
+                }
+                if (!shareURL) {
+                    readinessTimer = setInterval(async () => {
+                        if (++readinessChecks >= 6) clearInterval(readinessTimer);
+                        await refreshShareURL();
+                    }, 20000);
+                }
 
                 async function copyArticleLink() {
                     try {
@@ -731,6 +758,18 @@ renderArticleSignature(
                 }
 
                 shareButton.addEventListener('click', async () => {
+                    if (!shareURL) {
+                        shareButton.textContent = 'Checking share preview…';
+                        if (!(await refreshShareURL())) {
+                            shareButton.textContent = 'Preview not ready — try again shortly';
+                            clearTimeout(feedbackTimer);
+                            feedbackTimer = setTimeout(resetLabel, 4000);
+                        } else {
+                            // A second tap keeps mobile native sharing within a user gesture.
+                            shareButton.textContent = canShare() ? 'Share article — tap again' : 'Copy article link — tap again';
+                        }
+                        return;
+                    }
                     if (canShare()) {
                         try {
                             // Share only the resolved article URL; Android receivers handle titles inconsistently.
