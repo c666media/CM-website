@@ -573,6 +573,152 @@ function renderArticleSignature(root, author) {
 }
 
     
+    // Use the same live discovery configuration as the catalogue.
+    function initialiseArticleDiscovery() {
+        const trigger = document.querySelector('#article-discovery-button');
+        const dialog = document.querySelector('#article-discovery-dialog');
+        if (!trigger || !dialog || typeof dialog.showModal !== 'function') return;
+        const title = document.querySelector('#article-discovery-title');
+        const content = document.querySelector('#article-discovery-content');
+        let requestId = 0;
+
+        dialog.querySelector('.close-dialog').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+            if (event.target === dialog) {
+                const rect = dialog.getBoundingClientRect();
+                if (event.clientX < rect.left || event.clientX > rect.right ||
+                    event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+            }
+        });
+
+        trigger.addEventListener('click', async event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            event.preventDefault();
+            if (dialog.open) return;
+            const request = ++requestId;
+            title.textContent = 'Discovery Session';
+            content.textContent = 'Loading consultation details...';
+            dialog.showModal();
+
+        try {
+
+            const response = await fetch(
+                '/config/discovery-call.json',
+                { cache: 'no-store' }
+            );
+
+            if (!response.ok) {
+                throw new Error('Configuration unavailable');
+            }
+
+            const config = await response.json();
+            if (request !== requestId) return;
+
+            title.textContent =
+                '$' + config.price + ' ' +
+                config.currency + ' — ' +
+                config.duration_minutes + ' minutes';
+
+            content.replaceChildren();
+
+            const introduction = document.createElement('p');
+
+            introduction.textContent =
+                'A private conversation about your business, marketing objectives and opportunities for growth.';
+
+            content.appendChild(introduction);
+
+            const payment = document.createElement('a');
+
+            payment.className = 'discovery-payment-button';
+
+            payment.textContent = 'Pay securely with PayPal ↗';
+
+            let paymentURL = null;
+
+            try {
+
+                const url = new URL(config.payment_url);
+
+                if (
+                    url.protocol === 'https:' &&
+                    (
+                        url.hostname === 'paypal.com' ||
+                        url.hostname.endsWith('.paypal.com')
+                    )
+                ) {
+                    paymentURL = url.href;
+                }
+
+            } catch (error) {}
+
+            if (config.enabled && paymentURL) {
+
+                payment.href = paymentURL;
+                payment.target = '_blank';
+                payment.rel = 'noopener noreferrer';
+
+            } else {
+
+                payment.textContent =
+                    'Payments opening soon';
+
+                payment.setAttribute(
+                    'aria-disabled', 'true'
+                );
+
+            }
+
+            content.appendChild(payment);
+
+            const instructions = document.createElement('div');
+
+            instructions.className = 'discovery-instructions';
+
+            const heading = document.createElement('strong');
+
+            heading.textContent = 'After your payment';
+
+            const message = document.createElement('p');
+
+            message.textContent =
+                'Please email your payment screenshot or PayPal transaction ID to:';
+
+            const email = document.createElement('a');
+
+            const address =
+                config.confirmation_email ||
+                'support@corceptivemedia.com';
+
+            email.href = '/contact/?interest=' + encodeURIComponent('Discovery Call payment confirmation') + '#contact-form';
+
+            email.textContent = address;
+
+            const followup = document.createElement('p');
+
+            followup.textContent =
+                'Our team will verify your payment and personally get in touch to coordinate a suitable date and time for your session.';
+
+            instructions.append(
+                heading,
+                message,
+                email,
+                followup
+            );
+
+            content.appendChild(instructions);
+
+        } catch (error) {
+            if (request !== requestId) return;
+
+            content.textContent =
+                'Consultation bookings are temporarily unavailable. Please try again later.';
+
+        }
+
+        });
+    }
+
     function initialiseArticle() {
 
         const root =
@@ -682,8 +828,8 @@ ${image ? `
 
                             <p>$55 USD · 45 minutes</p>
 
-                            <a class="booking-button"
-                               href="${BASE}#discovery">
+                            <a class="booking-button" id="article-discovery-button"
+                               aria-haspopup="dialog" href="${BASE}#discovery">
                                 Book a Discovery call
                             </a>
 
@@ -702,6 +848,8 @@ renderArticleSignature(
     document.getElementById('formatted-article'),
     item.author
 );
+
+                initialiseArticleDiscovery();
 
                 const shareButton = document.querySelector('#share-article');
                 const mobileScreen = window.matchMedia('(max-width: 767px), (hover: none) and (pointer: coarse)');

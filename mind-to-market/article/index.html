@@ -1186,6 +1186,98 @@ body > header::after {
 @media(min-width:901px){
 body > header > a.back-link {font-size:14px!important;font-weight:700!important;letter-spacing:.10em!important;line-height:1.5!important}
 }
+
+/* Discovery popup — matching the Mind to Market catalogue. */
+#article-discovery-dialog {
+    width: min(680px, 92vw);
+    max-height: 85vh;
+    overflow-y: auto;
+    border: 1px solid white;
+    border-radius: 22px;
+    background: #fff9f2;
+    padding: 36px;
+    color: var(--wine);
+}
+
+#article-discovery-dialog::backdrop {
+    background: rgba(45,24,24,.35);
+    backdrop-filter: blur(6px);
+}
+
+#article-discovery-dialog h2 {
+    font-size: 42px;
+    margin: 20px 0;
+}
+
+#article-discovery-dialog p {
+    color: var(--muted);
+    line-height: 1.85;
+}
+
+#article-discovery-dialog .close-dialog {
+    display: block;
+    margin-left: auto;
+    border: 0;
+    background: none;
+    color: var(--wine);
+    font-size: 24px;
+}
+#article-discovery-dialog .discovery-payment-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 16px 22px;
+    margin: 24px 0;
+    background: #4a1e2b;
+    color: #fffaf4;
+    border-radius: 8px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-decoration: none;
+    transition: background .25s ease;
+}
+
+#article-discovery-dialog .discovery-payment-button:hover {
+    background: #653044;
+}
+
+#article-discovery-dialog .discovery-payment-button[aria-disabled="true"] {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+#article-discovery-dialog .discovery-instructions {
+    border-top: 1px solid #e5d8cb;
+    padding-top: 20px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+#article-discovery-dialog .discovery-instructions strong {
+    display: block;
+    color: #4a1e2b;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+#article-discovery-dialog .discovery-instructions p {
+    margin: 8px 0;
+    color: #796b63;
+}
+
+#article-discovery-dialog .discovery-instructions a {
+    color: #ad532b;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+#article-discovery-dialog {font-size:15px;line-height:1.7}
+#article-discovery-dialog h2 {line-height:1.03;letter-spacing:-.035em}
+#article-discovery-dialog p {margin:0}
+#article-discovery-dialog .discovery-instructions p {margin:8px 0}
+@media(max-width:760px){#article-discovery-dialog{padding:24px}#article-discovery-dialog h2{font-size:34px}}
 </style>
 
 <link rel="stylesheet" href="/assets/crystal-halo.css?v=1">
@@ -1227,7 +1319,14 @@ body > header > a.back-link {font-size:14px!important;font-weight:700!important;
     &copy; Corceptive Media. All rights reserved.
 </footer>
 
-<script src="/mind-to-market/articles.js?v=9" defer></script>
+<dialog id="article-discovery-dialog" aria-labelledby="article-discovery-title">
+    <button type="button" class="close-dialog" aria-label="Close discovery session">&times;</button>
+    <div class="meta">Private Discovery Session</div>
+    <h2 id="article-discovery-title"></h2>
+    <div id="article-discovery-content"></div>
+</dialog>
+
+<script src="/mind-to-market/articles.js?v=10" defer></script>
 
 </body>
 </html>
