@@ -5,10 +5,12 @@ import html
 import io
 import json
 import re
+import time
 from pathlib import Path
 from collections import Counter
 from urllib.parse import urlencode, urlparse, unquote, urljoin, quote
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,11 +30,28 @@ def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists() or path.read_text(encoding="utf-8") != text:
         path.write_text(text, encoding="utf-8")
+def fetch_public_feed(url, headers):
+    # Only retry idempotent GETs on transient errors. Permanent HTTP errors surface immediately.
+    for attempt in range(3):
+        try:
+            with urlopen(Request(url, headers=headers), timeout=60) as response:
+                return response.read(8_000_000).decode("utf-8").strip()
+        except HTTPError as exc:
+            if exc.code not in (408, 429) and not 500 <= exc.code < 600:
+                raise
+            if attempt == 2:
+                raise
+        except (URLError, TimeoutError, ConnectionError):
+            if attempt == 2:
+                raise
+        delay = 2 ** (attempt + 1)
+        print(f"::warning::Temporary CMS connection failure; retrying in {delay}s")
+        time.sleep(delay)
+
 def api(endpoint, **params):
     callback = "cmShareFeed"
     url = endpoint + "?" + urlencode({**params, "callback": callback})
-    with urlopen(Request(url, headers={"User-Agent":"CorceptiveSharePublisher/1.0"}), timeout=60) as response:
-        raw = response.read(8_000_000).decode("utf-8").strip()
+    raw = fetch_public_feed(url, {"User-Agent":"CorceptiveSharePublisher/1.0"})
     if raw.startswith(callback + "("):
         raw = raw[len(callback)+1:].rstrip(";").rstrip()
         if not raw.endswith(")"): raise ValueError("Malformed JSONP")
@@ -198,8 +217,7 @@ def main():
         try:
             callback = "cmShareFeed"
             url = ARTICLE_API + "?" + urlencode({"action":"article","slug":slug,"callback":callback,"_ts":str(int(__import__("time").time()))})
-            with urlopen(Request(url, headers={"User-Agent":"CorceptiveSharePublisher/1.0","Cache-Control":"no-cache"}), timeout=60) as response:
-                raw = response.read(8_000_000).decode("utf-8").strip()
+            raw = fetch_public_feed(url, {"User-Agent":"CorceptiveSharePublisher/1.0","Cache-Control":"no-cache"})
             if raw.startswith(callback + "("):
                 raw = raw[len(callback)+1:].rstrip(";").rstrip()
                 if not raw.endswith(")"): raise ValueError("Malformed JSONP")
