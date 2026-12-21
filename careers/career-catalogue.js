@@ -56,12 +56,12 @@
 
   function showEmpty() {
     info.textContent = '0 published opportunities';
-    list.innerHTML = '<div class="empty"><div class="empty-mark">✧</div><h2>New opportunities are on the way.</h2><p>There are no published listings in this category at the moment. Check back soon or contact our team with your area of interest.</p><a class="btn" href="/contact">Contact our team ↗</a></div>';
+    list.innerHTML = '<div class="empty"><div class="empty-mark">✧</div><h2>New opportunities are on the way.</h2><p>There are no published listings in this category at the moment. Check back soon or contact our team with your area of interest.</p><a class="btn" href="/contact/">Contact our team ↗</a></div>';
   }
 
   function showError(message) {
     info.textContent = 'Listings temporarily unavailable';
-    list.innerHTML = '<div class="empty"><div class="empty-mark">!</div><h2>We couldn’t load the opportunities.</h2><p>' + esc(message || 'Please refresh the page shortly. You can also contact our team for assistance.') + '</p><a class="btn" href="/contact">Contact our team ↗</a></div>';
+    list.innerHTML = '<div class="empty"><div class="empty-mark">!</div><h2>We couldn’t load the opportunities.</h2><p>' + esc(message || 'Please refresh the page shortly. You can also contact our team for assistance.') + '</p><a class="btn" href="/contact/">Contact our team ↗</a></div>';
   }
 
   function programmeFee(item) {
