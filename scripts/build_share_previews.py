@@ -177,6 +177,10 @@ def metadata(url,title,description,image,kind="website",extra=None,image_info=No
         tags.append(f'<meta name="{k}" content="{esc(v)}">')
     return "\n".join(tags)
 def page(template,title,description,url,image,kind="website",extra=None,image_info=None):
+    # Only generated, confirmed public article pages are indexable. The shared
+    # query-string reader and non-article templates retain their original rules.
+    if kind == "article" and extra and extra.get("cm-article-slug"):
+        template = template.replace('<meta name="robots" content="noindex, follow">', '<meta name="robots" content="index, follow">', 1)
     template = re.sub(r'<meta\s+(?:property|name)="(?:og:[^"]+|twitter:[^"]+|cm-(?:article-slug|listing-id|listing-type|assessment-id))"[^>]*>\s*','',template,flags=re.I)
     template = re.sub(r'<link\s+rel="canonical"[^>]*>\s*','',template,flags=re.I)
     template = re.sub(r'<meta\s+name="description"[^>]*>\s*','',template,flags=re.I)
