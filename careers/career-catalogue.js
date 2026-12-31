@@ -68,7 +68,7 @@
     if (type === 'early-career') return '';
     var amount = Number(item.programme_fee), currency = String(item.currency || '').trim().toUpperCase();
     if (!(amount > 0) || !Number.isFinite(amount) || !/^[A-Z]{3}$/.test(currency)) return '';
-    try { return new Intl.NumberFormat('en', {style:'currency',currency:currency,currencyDisplay:'code'}).format(amount); } catch (_) { return ''; }
+    try { return new Intl.NumberFormat('en', {style:'currency',currency:currency,currencyDisplay:'code'}).format(amount) + ' (taxes included; no additional charges)'; } catch (_) { return ''; }
   }
 
   function chips(item) {

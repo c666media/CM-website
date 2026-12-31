@@ -616,7 +616,7 @@ function renderArticleSignature(root, author) {
 
             title.textContent =
                 '$' + config.price + ' ' +
-                config.currency + ' — ' +
+                config.currency + ' (taxes included; no additional charges) — ' +
                 config.duration_minutes + ' minutes';
 
             content.replaceChildren();

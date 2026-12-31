@@ -78,3 +78,6 @@
         init();
     }
 })();
+
+/* Public policy links for existing directory pages. */
+(function(){if(document.querySelector('script[src^="/assets/legal-footer.js"]'))return;var s=document.createElement('script');s.src='/assets/legal-footer.js?v=1';s.defer=true;document.head.appendChild(s);})();
